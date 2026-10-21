@@ -1,0 +1,1575 @@
+[
+  {
+    "id": "bolsa-estruturada-preta",
+    "nome": "Bolsa Estruturada Preta",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-estruturada-preta.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "estruturada",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "bolsa-grande-marrom-estampada",
+    "nome": "Bolsa Grande Marrom Estampada",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-grande-marrom-estampada.jpg",
+    "tags": {
+      "estilo": [
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "marrom",
+    "subtipo": "grande",
+    "estampa": true,
+    "marcante": true
+  },
+  {
+    "id": "bolsa-pequena-estampada-marrom",
+    "nome": "Bolsa Pequena Marrom Estampada",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-pequena-estampada-marrom.jpg",
+    "tags": {
+      "estilo": [
+        "tradicional",
+        "elegante",
+        "romantico"
+      ],
+      "contexto": [
+        "passeios",
+        "shopping",
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "marrom",
+    "subtipo": "pequena",
+    "estampa": true,
+    "marcante": true
+  },
+  {
+    "id": "bolsa-tote-marrom-couro",
+    "nome": "Bolsa Tote Marrom de Couro",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-tote-marrom-couro.jpg",
+    "tags": {
+      "estilo": [
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "marrom",
+    "subtipo": "tote",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "bolsa-clutches-preta",
+    "nome": "Bolsa Clutches Preta",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-preta.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "clutch",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "bolsa-grande-preta-corino",
+    "nome": "Bolsa Grande Preta de Corino",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-grande-preta-corino.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "grande",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "bolsa-clutches-branca",
+    "nome": "Bolsa Clutches Branca",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-branca.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "clutch",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "bolsa-clutches-preta-corino-brilhante",
+    "nome": "Bolsa Clutches Preta de Corino Brilhante",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-preta-corino-brilhante.jpg",
+    "tags": {
+      "estilo": [
+        "elegante"
+      ],
+      "contexto": [
+        "bares",
+        "restaurantes",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "clutch",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "bolsa-tote-branca-com-alca-marrom",
+    "nome": "Bolsa Tote Branca com Alça Marrom",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-tote-branca-com-alca-marrom.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "tote",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "bolsa-tote-bege-escuro",
+    "nome": "Bolsa Tote Bege Escuro",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-tote-bege-escuro.jpg",
+    "tags": {
+      "estilo": [
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "bege",
+    "subtipo": "tote",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "bolsa-transversal-esportiva",
+    "nome": "Bolsa Transversal Esportiva",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-transversal-esportiva.jpg",
+    "tags": {
+      "estilo": [
+        "esportivo"
+      ],
+      "contexto": [
+        "passeios",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "bege",
+    "subtipo": "transversal",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "bolsa-statement-colorida",
+    "nome": "Bolsa Statement Colorida",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-statement-colorida.jpg",
+    "tags": {
+      "estilo": [
+        "criativo"
+      ],
+      "contexto": [
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "colorida"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "colorido",
+    "subtipo": "statement",
+    "estampa": false,
+    "marcante": true
+  },
+  {
+    "id": "bolsa-franjas-boho",
+    "nome": "Bolsa com Franjas",
+    "categoria": "bolsa",
+    "imageUrl": "/catalogo/bolsa/bolsa-franjas-boho.jpg",
+    "tags": {
+      "estilo": [
+        "romantico",
+        "criativo"
+      ],
+      "contexto": [
+        "passeios",
+        "bares"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "marrom",
+    "subtipo": "franjas",
+    "estampa": false,
+    "marcante": true
+  },
+  {
+    "id": "calca-reta-preta-alfaiataria",
+    "nome": "Calça Reta Preta Alfaiataria",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-reta-preta-alfaiataria.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "alfaiataria",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-reta-cinza-alfaiataria",
+    "nome": "Calça Reta Cinza Alfaiataria",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-reta-cinza-alfaiataria.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "cinza",
+    "subtipo": "alfaiataria",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-couro-marrom",
+    "nome": "Calça de Couro Marrom",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-couro-marrom.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "passeios",
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "marrom",
+    "subtipo": "couro",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-reta-preta-basica",
+    "nome": "Calça Reta Preta Básica",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-reta-preta-basica.jpg",
+    "tags": {
+      "estilo": [
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "reta",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-jeans-wide-leg-azul",
+    "nome": "Calça Jeans Wide Leg Azul",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-azul.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "jeans",
+    "subtipo": "wide-leg",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-jeans-mom-lavagem-media",
+    "nome": "Calça Jeans Mom Lavagem Média",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-mom-lavagem-media.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "jeans",
+    "subtipo": "mom",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-jeans-pantalona-lavagem-media",
+    "nome": "Calça Jeans Pantalona Lavagem Média",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-pantalona-lavagem-media.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "jeans",
+    "subtipo": "pantalona",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-jeans-lavagem-clara",
+    "nome": "Calça Jeans Lavagem Clara",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-lavagem-clara.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "jeans",
+    "subtipo": "jeans",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-jeans-wide-leg-branca",
+    "nome": "Calça Jeans Wide Leg Branca",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-branca.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "wide-leg",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-jeans-wide-leg-lavagem-media-rasgada",
+    "nome": "Calça Jeans Wide Leg Lavagem Média Rasgada",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-media-rasgada.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "jeans",
+    "subtipo": "wide-leg",
+    "estampa": false,
+    "marcante": true
+  },
+  {
+    "id": "calca-jeans-reta-lavagem-clara",
+    "nome": "Calça Jeans Reta Lavagem Clara",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-reta-lavagem-clara.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "jeans",
+    "subtipo": "reta",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-jeans-wide-leg-lavagem-escura",
+    "nome": "Calça Jeans Wide Leg Lavagem Escura",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-escura.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "jeans",
+    "subtipo": "wide-leg",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-jeans-wide-leg-lavagem-media-com-listras",
+    "nome": "Calça Jeans Wide Leg Lavagem Média com Listras",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-media-com-listras.jpg",
+    "tags": {
+      "estilo": [
+        "criativo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "jeans",
+    "subtipo": "listrada",
+    "estampa": false,
+    "marcante": true
+  },
+  {
+    "id": "calca-com-listras",
+    "nome": "Calça com Listras",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-com-listras.jpg",
+    "tags": {
+      "estilo": [
+        "romantico",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "azul",
+    "subtipo": "listrada",
+    "estampa": false,
+    "marcante": true
+  },
+  {
+    "id": "calca-moletom-esportiva",
+    "nome": "Calça Moletom Esportiva",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-moletom-esportiva.jpg",
+    "tags": {
+      "estilo": [
+        "esportivo"
+      ],
+      "contexto": [
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "cinza",
+    "subtipo": "moletom",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-wide-leg-marrom-costuras-brancas",
+    "nome": "Calça Wide Leg Marrom Costuras Brancas",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-wide-leg-marrom-costuras-brancas.jpg",
+    "tags": {
+      "estilo": [
+        "criativo",
+        "elegante"
+      ],
+      "contexto": [
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "marrom",
+    "subtipo": "wide-leg",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-jeans-wide-leg-branca-costura-marrom",
+    "nome": "Calça Jeans Branca com Costura Marrom",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-branca-costura-marrom.jpg",
+    "tags": {
+      "estilo": [
+        "criativo",
+        "elegante"
+      ],
+      "contexto": [
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "wide-leg",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "calca-fluida-estampada",
+    "nome": "Calça Fluida Estampada",
+    "categoria": "calca",
+    "imageUrl": "/catalogo/calca/calca-fluida-estampada.jpg",
+    "tags": {
+      "estilo": [
+        "romantico",
+        "criativo"
+      ],
+      "contexto": [
+        "passeios",
+        "bares"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "colorido",
+    "subtipo": "fluida",
+    "estampa": true,
+    "marcante": true
+  },
+  {
+    "id": "camiseta-branca-basica",
+    "nome": "Camiseta Branca Básica",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/camiseta-branca-basica.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "basica",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "camiseta-t-shirt-preta",
+    "nome": "Camiseta T-Shirt Preta",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/camiseta-t-shirt-preta.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "basica",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "body-preto-basico",
+    "nome": "Body Preto Básico",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/body-preto-basico.jpg",
+    "tags": {
+      "estilo": [
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "body",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "camiseta-t-shirt-marrom",
+    "nome": "Camiseta T-Shirt Marrom",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/camiseta-t-shirt-marrom.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "marrom",
+    "subtipo": "basica",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "camiseta-listrada-branca",
+    "nome": "Camiseta Listrada Branca",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/camiseta-listrada-branca.jpg",
+    "tags": {
+      "estilo": [
+        "tradicional"
+      ],
+      "contexto": [
+        "restaurantes",
+        "shopping"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "listrada",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "camiseta-estampada-kingdom-verde",
+    "nome": "Camiseta Estampada Verde",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/camiseta-estampada-kingdom-verde.jpg",
+    "tags": {
+      "estilo": [
+        "criativo"
+      ],
+      "contexto": [
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "colorida"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "verde",
+    "subtipo": "estampada",
+    "estampa": true,
+    "marcante": true
+  },
+  {
+    "id": "camiseta-estampada-cerejas-bege",
+    "nome": "Camiseta com Estampa de Cerejas Bege",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/camiseta-estampada-cerejas-bege.jpg",
+    "tags": {
+      "estilo": [
+        "romantico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "bege",
+    "subtipo": "estampada",
+    "estampa": true,
+    "marcante": true
+  },
+  {
+    "id": "top-tomara-que-caia-bege-romantico",
+    "nome": "Top Tomara que Caia Bege Romantico",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/top-tomara-que-caia-bege-romantico.jpg",
+    "tags": {
+      "estilo": [
+        "romantico",
+        "criativo"
+      ],
+      "contexto": [
+        "bares",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "bege",
+    "subtipo": "top",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "camiseta-preta-time-oversize",
+    "nome": "Camiseta Preta Time Oversize",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/camiseta-preta-time-oversize.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "oversize",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "camiseta-vermelha-time-oversize",
+    "nome": "Camiseta Vermelha Time Oversize",
+    "categoria": "camiseta",
+    "imageUrl": "/catalogo/camiseta/camiseta-vermelha-time-oversize.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios"
+      ],
+      "paleta": [
+        "colorida"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "vermelho",
+    "subtipo": "oversize",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "casaco-blazer-preto",
+    "nome": "Blazer Preto Estruturado",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/casaco-blazer-preto.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "blazer",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "sobretudo-bege-tradicional",
+    "nome": "Sobretudo Bege Tradicional",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/sobretudo-bege-tradicional.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "bege",
+    "subtipo": "sobretudo",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "camisa-branca-tradicional",
+    "nome": "Camisa Branca Tradicional",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/camisa-branca-tradicional.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "camisa",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "casaco-couro-preto",
+    "nome": "Casaco de Couro Preto",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/casaco-couro-preto.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "restaurantes",
+        "passeios",
+        "bares",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "couro",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "sueter-listrado-meio-ziper",
+    "nome": "Suéter listrado com meio zíper",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/sueter-listrado-meio-ziper.jpg",
+    "tags": {
+      "estilo": [
+        "romantico",
+        "tradicional"
+      ],
+      "contexto": [
+        "restaurantes",
+        "passeios",
+        "shopping",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "sueter",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "casaco-cardigan-bege-longo-tradicional",
+    "nome": "Cardigan Bege Largo Tradicional",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/casaco-cardigan-bege-longo-tradicional.jpg",
+    "tags": {
+      "estilo": [
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "bege",
+    "subtipo": "cardigan-longo",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "casaco-cardigan-bege-curto-basico",
+    "nome": "Cardigan Bege Curto Básico",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/casaco-cardigan-bege-curto-basico.jpg",
+    "tags": {
+      "estilo": [
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "bege",
+    "subtipo": "cardigan-curto",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "casaco-jeans-lavagem-clara",
+    "nome": "Jeans com Lavagem Clara",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/casaco-jeans-lavagem-clara.jpg",
+    "tags": {
+      "estilo": [
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "jeans",
+    "subtipo": "jeans",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "casaco-corta-vento-esportivo",
+    "nome": "Jaqueta Corta-Vento Esportiva",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/casaco-corta-vento-esportivo.jpg",
+    "tags": {
+      "estilo": [
+        "esportivo"
+      ],
+      "contexto": [
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "corta-vento",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "casaco-azul-bege",
+    "nome": "Casaco Azul com Bege",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/casaco-azul-bege.jpg",
+    "tags": {
+      "estilo": [
+        "criativo"
+      ],
+      "contexto": [
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "colorida",
+        "colorida"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "azul",
+    "subtipo": "jaqueta",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "cardigan-lacos-romantico",
+    "nome": "Cardigan com Laços Romântico",
+    "categoria": "casaco",
+    "imageUrl": "/catalogo/casaco/cardigan-lacos-romantico.jpg",
+    "tags": {
+      "estilo": [
+        "romantico"
+      ],
+      "contexto": [
+        "passeios",
+        "bares"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "cinza",
+    "subtipo": "cardigan",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "tenis-branco-casual",
+    "nome": "Tênis Branco Casual",
+    "categoria": "tenis",
+    "imageUrl": "/catalogo/tenis/tenis-branco-casual.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "casual",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "tenis-preto-casual",
+    "nome": "Tênis Preto Casual",
+    "categoria": "tenis",
+    "imageUrl": "/catalogo/tenis/tenis-preto-casual.jpg",
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "casual",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "mocassim-preto-basico",
+    "nome": "Mocassim Preto",
+    "categoria": "tenis",
+    "imageUrl": "/catalogo/tenis/mocassim-preto-basico.jpg",
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "mocassim",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "tenis-performance-esportivo",
+    "nome": "Tênis Esportivo Performance",
+    "categoria": "tenis",
+    "imageUrl": "/catalogo/tenis/tenis-performance-esportivo.jpg",
+    "tags": {
+      "estilo": [
+        "esportivo"
+      ],
+      "contexto": [
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "azul",
+    "subtipo": "esportivo",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "tenis-colorido",
+    "nome": "Tênis Colorido",
+    "categoria": "tenis",
+    "imageUrl": "/catalogo/tenis/tenis-colorido.jpg",
+    "tags": {
+      "estilo": [
+        "criativo",
+        "romantico"
+      ],
+      "contexto": [
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "colorida"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "colorido",
+    "subtipo": "colorido",
+    "estampa": false,
+    "marcante": true
+  },
+  {
+    "id": "tenis-azul-branco",
+    "nome": "Tênis Azul com branco",
+    "categoria": "tenis",
+    "imageUrl": "/catalogo/tenis/tenis-azul-branco.jpg",
+    "tags": {
+      "estilo": [
+        "criativo",
+        "romantico"
+      ],
+      "contexto": [
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "colorida"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "azul",
+    "subtipo": "colorido",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "vestido-midi-preto",
+    "nome": "Vestido Midi Preto",
+    "categoria": "vestido",
+    "imageUrl": "/catalogo/vestido/vestido-midi-preto.jpg",
+    "tags": {
+      "estilo": [
+        "elegante"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "midi",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "vestido-midi-vermelho",
+    "nome": "Vestido Midi Vermelho",
+    "categoria": "vestido",
+    "imageUrl": "/catalogo/vestido/vestido-midi-vermelho.jpg",
+    "tags": {
+      "estilo": [
+        "elegante"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "vermelho",
+    "subtipo": "midi",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "vestido-longo-azul",
+    "nome": "Vestido Longo Azul",
+    "categoria": "vestido",
+    "imageUrl": "/catalogo/vestido/vestido-longo-azul.jpg",
+    "tags": {
+      "estilo": [
+        "elegante"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "colorida"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "azul",
+    "subtipo": "longo",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "vestido-longo-azul-marinho",
+    "nome": "Vestido Longo Azul Marinho",
+    "categoria": "vestido",
+    "imageUrl": "/catalogo/vestido/vestido-longo-azul-marinho.jpg",
+    "tags": {
+      "estilo": [
+        "elegante"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "azul",
+    "subtipo": "longo",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "vestido-esportivo-confortavel",
+    "nome": "Vestido Esportivo Confortável",
+    "categoria": "vestido",
+    "imageUrl": "/catalogo/vestido/vestido-esportivo-confortavel.jpg",
+    "tags": {
+      "estilo": [
+        "esportivo"
+      ],
+      "contexto": [
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "preto",
+    "subtipo": "esportivo",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "vestido-branco-marrom-romantico",
+    "nome": "Vestido Branco com Detalhes em Marrom",
+    "categoria": "vestido",
+    "imageUrl": "/catalogo/vestido/vestido-branco-marrom-romantico.jpg",
+    "tags": {
+      "estilo": [
+        "romantico"
+      ],
+      "contexto": [
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "romantico",
+    "estampa": false,
+    "marcante": false
+  },
+  {
+    "id": "vestido-branco-romantico",
+    "nome": "Vestido Branco Romântico",
+    "categoria": "vestido",
+    "imageUrl": "/catalogo/vestido/vestido-branco-romantico.jpg",
+    "tags": {
+      "estilo": [
+        "romantico",
+        "basico"
+      ],
+      "contexto": [
+        "passeios",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "linkCompra": null,
+    "cor": "branco",
+    "subtipo": "romantico",
+    "estampa": false,
+    "marcante": false
+  }
+]
