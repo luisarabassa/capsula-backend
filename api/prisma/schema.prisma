@@ -1,0 +1,109 @@
+// Banco do Projeto Cápsula
+// Depois de mudar este arquivo: npm run db:migrate -- --name descricao-da-mudanca
+
+generator client {
+  // gera JavaScript em node_modules/@prisma/client (o projeto é JS, não TypeScript)
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // a URL fica no prisma.config.ts (DATABASE_URL do .env)
+  provider = "postgresql"
+}
+
+// mesmas categorias das COTAS em capsula.js
+enum Categoria {
+  bolsa
+  calca
+  camiseta
+  casaco
+  tenis
+  vestido
+}
+
+// RF001, RF002, RNF005
+model Usuario {
+  id              String    @id @default(uuid()) @db.Uuid
+  nome            String
+  // HMAC-SHA256 do e-mail normalizado: permite buscar no login sem guardar o e-mail aberto
+  emailHash       String    @unique
+  // e-mail cifrado com AES-256-GCM, só para exibir na conta
+  emailCifrado    String
+  telefoneCifrado String?
+  senhaHash       String
+  criadoEm        DateTime  @default(now())
+  atualizadoEm    DateTime  @updatedAt
+  capsulas        Capsula[]
+
+  @@map("usuarios")
+}
+
+// catálogo (preenchido pelo seed a partir de data/catalogo.json)
+model Peca {
+  id         String        @id // slug do catálogo, ex.: bolsa-estruturada-preta
+  nome       String
+  categoria  Categoria
+  imageUrl   String
+  linkCompra String?
+  cor        String
+  subtipo    String
+  estampa    Boolean       @default(false)
+  marcante   Boolean       @default(false)
+  estilos    String[]
+  contextos  String[]
+  paletas    String[]
+  // peça retirada do catálogo continua existindo para as cápsulas antigas
+  ativa      Boolean       @default(true)
+  capsulas   CapsulaPeca[]
+
+  @@index([categoria])
+  @@map("pecas")
+}
+
+// cada geração vira uma cápsula; usuarioId nulo = anônima (ainda não salva)
+model Capsula {
+  id           String        @id @default(uuid()) @db.Uuid
+  usuarioId    String?       @db.Uuid
+  usuario      Usuario?      @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  // HMAC do IP (LGPD): usado no limite de gerações por IP
+  ipHash       String
+
+  // respostas do questionário (RF005)
+  estilos      String[]
+  contextos    String[]
+  paleta       String
+  consumo      String[]
+
+  explicacao   String
+  fallback     Boolean       @default(false)
+  modeloIA     String?
+  duracaoMs    Int?
+  tokensUsados Int?
+
+  nome         String?
+  salvaEm      DateTime?
+  // link de compartilhamento (RF013, RNF006)
+  shareToken   String?       @unique
+
+  criadoEm     DateTime      @default(now())
+  atualizadoEm DateTime      @updatedAt
+  itens        CapsulaPeca[]
+
+  @@index([ipHash, criadoEm]) // contagem do limite por IP
+  @@index([usuarioId, criadoEm]) // "Minhas cápsulas" e limpeza das anônimas
+  @@map("capsulas")
+}
+
+// as 12 peças de uma cápsula; trocar uma peça (chatbot, RF012) = atualizar pecaId
+model CapsulaPeca {
+  capsulaId String  @db.Uuid
+  capsula   Capsula @relation(fields: [capsulaId], references: [id], onDelete: Cascade)
+  posicao   Int
+  pecaId    String
+  peca      Peca    @relation(fields: [pecaId], references: [id], onDelete: Restrict)
+
+  @@id([capsulaId, posicao])
+  @@unique([capsulaId, pecaId])
+  @@index([pecaId])
+  @@map("capsula_pecas")
+}
