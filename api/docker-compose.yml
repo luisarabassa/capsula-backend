@@ -1,0 +1,27 @@
+# Postgres local para desenvolvimento.
+# Subir:   docker compose up -d
+# Parar:   docker compose down        (os dados continuam no volume)
+# Zerar:   docker compose down -v     (apaga o banco; depois rode migrate + seed de novo)
+# Usuário e senha abaixo são só para o banco local, nunca para staging/produção.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: capsula-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: capsula
+      POSTGRES_PASSWORD: capsula
+      POSTGRES_DB: capsula
+    ports:
+      # porta 5433 no Windows para não brigar com um Postgres instalado na 5432
+      - "5433:5432"
+    volumes:
+      - capsula-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U capsula -d capsula"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  capsula-pgdata:
