@@ -4,11 +4,26 @@
     "start": "node server.js",
     "dev": "node server.js",
     "enriquecer:catalogo": "node scripts/enriquecer-catalogo.mjs",
-    "pesquisar:modelos": "node scripts/listar-modelos.mjs"
+    "pesquisar:modelos": "node scripts/listar-modelos.mjs",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:limpar": "node scripts/limpar-anonimas.mjs"
   },
   "dependencies": {
-    "cors": "latest",
-    "dotenv": "latest",
-    "express": "latest"
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  },
+  "engines": {
+    "node": "^20.19 || ^22.12 || >=24.0"
   }
 }
