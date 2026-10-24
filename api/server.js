@@ -1,12 +1,18 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+import { prisma } from "./db/prisma.js";
+import { carregarCatalogo } from "./db/pecas.js";
+import { salvarGeracao, limparAnonimas } from "./db/capsulas.js";
+import { limiteGeracao } from "./middlewares/limiteGeracao.js";
 import { COTAS, TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques, montarCapsula } from "./capsula.js";
 
 const app = express();
+
+// quantos proxies existem na frente do servidor (0 no seu computador, 1 no staging atrás
+// do proxy da hospedagem). Com o valor certo, req.ip é o IP real do usuário; com um valor
+// alto demais, qualquer um forjaria o IP pelo cabeçalho X-Forwarded-For e fugiria do limite.
+app.set("trust proxy", Number(process.env.TRUST_PROXY) || 0);
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.OPENROUTER_API_KEY;
 
@@ -15,10 +21,13 @@ const API_KEY = process.env.OPENROUTER_API_KEY;
 // da lista; se um deles sair do ar, a tentativa seguinte já usa o próximo. Se não houver nada no .env,
 // usa o roteador "openrouter/free", que sorteia um modelo gratuito a cada chamada
 // (e às vezes sorteia um modelo que não serve, como um classificador de segurança).
-const MODELOS = (process.env.OPENROUTER_MODELS || "")
+const MODELOS_CONFIGURADOS = (process.env.OPENROUTER_MODELS || "")
   .split(",")
   .map((m) => m.trim())
   .filter(Boolean);
+
+// modelos em uso de fato: os do .env menos os que saíram do OpenRouter (ver verificarModelos)
+let MODELOS = [...MODELOS_CONFIGURADOS];
 
 // limites pensados pro RNF001 (cápsula em menos de 40 segundos no total)
 const ORCAMENTO_MS = 36000;    // tempo total que a IA pode usar; passou disso, entra o fallback
@@ -26,11 +35,21 @@ const MAX_TENTATIVAS = 4;      // cada tentativa usa o próximo modelo da lista
 const TIMEOUT_MS = 18000;      // por tentativa (limitado pelo que sobrou do orçamento)
 const MAX_TOKENS = 1500;       // folga pra modelos que "pensam" antes de responder
 
-// carrega o catálogo uma única vez, quando o servidor sobe
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const catalogo = JSON.parse(
-  fs.readFileSync(path.join(__dirname, "data", "catalogo.json"), "utf-8")
-);
+// carrega o catálogo do banco uma única vez, quando o servidor sobe, e guarda em memória:
+// cada geração usa essa cópia e não consulta o banco (RNF010).
+// O data/catalogo.json só é usado pelo seed (npm run db:seed) para preencher a tabela.
+let catalogo;
+try {
+  catalogo = await carregarCatalogo();
+} catch (erro) {
+  console.error("Erro: não foi possível ler o catálogo do banco. O Postgres está rodando (docker compose up -d) e a migração foi aplicada (npm run db:migrate)?");
+  console.error(erro.message);
+  process.exit(1);
+}
+if (catalogo.length === 0) {
+  console.error("Erro: a tabela de peças está vazia. Rode npm run db:seed.");
+  process.exit(1);
+}
 const idsValidos = new Set(catalogo.map((item) => item.id));
 
 if (!API_KEY) {
@@ -197,7 +216,7 @@ async function obterEscolhaDaIA(prompt) {
       }
 
       console.log(`[IA] ok | modelo: ${data.model} | ${Date.now() - inicio} ms | ${ids.length} ids válidos`);
-      return { ids, explicacao: resultado.explicacao || null, uso: data.usage ?? null };
+      return { ids, explicacao: resultado.explicacao || null, uso: data.usage ?? null, modelo: data.model ?? modelo };
     } catch (erro) {
       ultimoErro = erro;
       console.warn(`[IA] tentativa ${tentativa}/${MAX_TENTATIVAS} (${modelo}) falhou em ${Date.now() - inicio} ms: ${erro.message}`);
@@ -211,7 +230,8 @@ function explicacaoFallback({ estilos, contextos, paleta }) {
   return `Selecionamos as peças do catálogo com mais afinidade com o seu perfil: estilo ${estilos.join(" e ")}, ambientes como ${contextos.join(", ")} e paleta ${paleta}.`;
 }
 
-app.post("/api/capsula/gerar", async (req, res) => {
+app.post("/api/capsula/gerar", limiteGeracao, async (req, res) => {
+  const inicio = Date.now();
   try {
     const { estilos, contextos, paleta, consumo = [] } = req.body;
 
@@ -227,6 +247,9 @@ app.post("/api/capsula/gerar", async (req, res) => {
     if (!Array.isArray(consumo)) {
       return res.status(400).json({ erro: "Campo 'consumo' deve ser uma lista." });
     }
+    if (![...estilos, ...contextos, ...consumo].every((valor) => typeof valor === "string")) {
+      return res.status(400).json({ erro: "As listas devem conter apenas textos." });
+    }
 
     const perfil = { estilos, contextos, paleta };
     const prompt = montarPrompt({ ...perfil, consumo });
@@ -234,6 +257,7 @@ app.post("/api/capsula/gerar", async (req, res) => {
     let idsDaIA = [];
     let explicacao;
     let uso = null;
+    let modeloIA = null;
     let fallback = false;
 
     try {
@@ -241,6 +265,7 @@ app.post("/api/capsula/gerar", async (req, res) => {
       idsDaIA = escolha.ids;
       explicacao = escolha.explicacao;
       uso = escolha.uso;
+      modeloIA = escolha.modelo;
     } catch (erroIA) {
       // a IA falhou nas tentativas: monta a cápsula só pelas regras (afinidade, variedade
       // e cores), assim o usuário nunca fica sem resultado (RNF011)
@@ -252,35 +277,77 @@ app.post("/api/capsula/gerar", async (req, res) => {
     // a escolha da IA ganha um bônus, mas a cápsula final sempre passa pelas regras
     // de composição, variedade e harmonia de cores (capsula.js)
     const itens = montarCapsula(catalogo, idsDaIA, perfil);
+    explicacao = explicacao || explicacaoFallback(perfil);
 
-    res.json({ itens, explicacao, fallback, uso });
+    // grava a geração (anônima). Se o banco falhar, a pessoa recebe a cápsula mesmo assim,
+    // só não vai conseguir salvá-la depois (id nulo)
+    let id = null;
+    try {
+      id = await salvarGeracao({
+        ipHash: req.ipHash,
+        perfil,
+        consumo,
+        explicacao,
+        fallback,
+        modeloIA,
+        duracaoMs: Date.now() - inicio,
+        tokensUsados: uso?.total_tokens ?? null,
+        itens
+      });
+    } catch (erroBanco) {
+      console.error("[banco] não foi possível gravar a geração:", erroBanco.message);
+    }
+
+    res.json({ id, itens, explicacao, fallback, uso });
 
   } catch (erro) {
     res.status(500).json({ erro: "Erro interno no servidor.", detalhe: erro.message });
   }
 });
 
-// avisa na subida se algum modelo do .env não existe mais no OpenRouter
-// (os slugs gratuitos mudam toda semana)
+// confere no OpenRouter quais modelos do .env ainda existem (os slugs gratuitos mudam com
+// frequência) e tira da lista os que sumiram. Se nenhum sobrar, usa o roteador openrouter/free.
+// Roda ao subir e a cada 24 h; um modelo que voltar a existir volta para a lista.
+// Sem rede ou com a lista indisponível, mantém os modelos como estão.
 async function verificarModelos() {
-  if (MODELOS.length === 0) return;
+  if (MODELOS_CONFIGURADOS.length === 0) return;
   try {
     const resposta = await fetch("https://openrouter.ai/api/v1/models", {
       signal: AbortSignal.timeout(8000)
     });
+    if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
     const { data } = await resposta.json();
     const existentes = new Set(data.map((modelo) => modelo.id));
-    for (const modelo of MODELOS) {
-      if (!existentes.has(modelo)) {
-        console.warn(`[IA] AVISO: o modelo "${modelo}" não existe (mais) no OpenRouter. Confira o slug no .env.`);
-      }
+
+    const ativos = MODELOS_CONFIGURADOS.filter((modelo) => existentes.has(modelo));
+    const removidos = MODELOS_CONFIGURADOS.filter((modelo) => !existentes.has(modelo));
+
+    for (const modelo of removidos) {
+      console.warn(`[IA] AVISO: o modelo "${modelo}" não existe (mais) no OpenRouter e foi tirado da lista. Atualize o .env quando puder.`);
     }
-  } catch {
-    // sem rede ou lista indisponível: segue sem verificar
+    if (ativos.length === 0) {
+      console.warn("[IA] AVISO: nenhum modelo do .env existe mais; usando o roteador openrouter/free até o .env ser atualizado.");
+    }
+    if (ativos.join() !== MODELOS.join()) {
+      MODELOS = ativos;
+      console.log(`[IA] modelos em uso: ${MODELOS.length > 0 ? MODELOS.join(", ") : "openrouter/free"}`);
+    }
+  } catch (erro) {
+    console.warn("[IA] não foi possível conferir a lista de modelos do OpenRouter:", erro.message);
   }
 }
 
-app.listen(PORT, () => {
+// no Express 5, se a porta não abrir (ex.: já tem outro servidor nela), o erro chega
+// aqui no callback em vez de derrubar o processo; sem esta checagem ele "sobe" e fecha calado
+app.listen(PORT, (erro) => {
+  if (erro) {
+    if (erro.code === "EADDRINUSE") {
+      console.error(`Erro: a porta ${PORT} já está em uso. Feche o outro servidor (outro terminal com npm run dev) ou mude PORT no .env.`);
+    } else {
+      console.error("Erro ao iniciar o servidor:", erro.message);
+    }
+    process.exit(1);
+  }
   console.log(`Servidor da API rodando em http://localhost:${PORT}`);
   console.log(
     MODELOS.length > 0
@@ -288,4 +355,29 @@ app.listen(PORT, () => {
       : "Nenhum OPENROUTER_MODELS no .env: usando o roteador openrouter/free"
   );
   verificarModelos();
+  setInterval(verificarModelos, 24 * 60 * 60 * 1000).unref();
+  agendarLimpeza();
 });
+
+// apaga as cápsulas anônimas antigas ao subir e depois a cada 24 h (LGPD)
+function agendarLimpeza() {
+  const dias = Number(process.env.DIAS_RETENCAO_ANONIMAS) || 7;
+  const limpar = async () => {
+    try {
+      const apagadas = await limparAnonimas(dias);
+      if (apagadas > 0) console.log(`[limpeza] ${apagadas} cápsula(s) anônima(s) com mais de ${dias} dias apagada(s).`);
+    } catch (erro) {
+      console.error("[limpeza] falhou:", erro.message);
+    }
+  };
+  limpar();
+  setInterval(limpar, 24 * 60 * 60 * 1000).unref();
+}
+
+// fecha a conexão com o banco ao parar o servidor (Ctrl+C ou desligamento no staging)
+for (const sinal of ["SIGINT", "SIGTERM"]) {
+  process.on(sinal, async () => {
+    await prisma.$disconnect();
+    process.exit(0);
+  });
+}
