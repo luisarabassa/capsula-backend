@@ -23,19 +23,39 @@ enum Categoria {
 
 // RF001, RF002, RNF005
 model Usuario {
-  id              String    @id @default(uuid()) @db.Uuid
-  nome            String
+  id                String             @id @default(uuid()) @db.Uuid
+  nome              String
   // HMAC-SHA256 do e-mail normalizado: permite buscar no login sem guardar o e-mail aberto
-  emailHash       String    @unique
+  emailHash         String             @unique
   // e-mail cifrado com AES-256-GCM, só para exibir na conta
-  emailCifrado    String
-  telefoneCifrado String?
-  senhaHash       String
-  criadoEm        DateTime  @default(now())
-  atualizadoEm    DateTime  @updatedAt
-  capsulas        Capsula[]
+  emailCifrado      String
+  telefoneCifrado   String?
+  senhaHash         String
+  // última faixa etária respondida no questionário (preenche a próxima vez); ver faixas.js
+  faixaEtaria       String?
+  // vai dentro do token da sessão; trocar ou redefinir a senha soma 1 e derruba as outras sessões
+  versaoSessao      Int                @default(0)
+  criadoEm          DateTime           @default(now())
+  atualizadoEm      DateTime           @updatedAt
+  capsulas          Capsula[]
+  tokensRedefinicao TokenRedefinicao[]
 
   @@map("usuarios")
+}
+
+// "esqueci minha senha": link de uso único, válido por 30 min.
+// Só o hash SHA-256 do token fica no banco; o token aberto vai apenas no link do e-mail.
+model TokenRedefinicao {
+  id        String    @id @default(uuid()) @db.Uuid
+  usuarioId String    @db.Uuid
+  usuario   Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiraEm  DateTime
+  usadoEm   DateTime?
+  criadoEm  DateTime  @default(now())
+
+  @@index([usuarioId])
+  @@map("tokens_redefinicao")
 }
 
 // catálogo (preenchido pelo seed a partir de data/catalogo.json)
@@ -68,7 +88,8 @@ model Capsula {
   // HMAC do IP (LGPD): usado no limite de gerações por IP
   ipHash       String
 
-  // respostas do questionário (RF005)
+  // respostas do questionário (RF005); faixaEtaria nula nas cápsulas anteriores a essa pergunta
+  faixaEtaria  String?
   estilos      String[]
   contextos    String[]
   paleta       String
