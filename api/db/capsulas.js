@@ -5,10 +5,11 @@ const HORA_MS = 60 * 60 * 1000;
 const DIA_MS = 24 * HORA_MS;
 
 // grava uma geração (anônima: usuarioId fica nulo até a pessoa salvar) com as peças na ordem
-export async function salvarGeracao({ ipHash, perfil, consumo, explicacao, fallback, modeloIA, duracaoMs, tokensUsados, itens }) {
+export async function salvarGeracao({ ipHash, faixaEtaria, perfil, consumo, explicacao, fallback, modeloIA, duracaoMs, tokensUsados, itens }) {
   const capsula = await prisma.capsula.create({
     data: {
       ipHash,
+      faixaEtaria,
       estilos: perfil.estilos,
       contextos: perfil.contextos,
       paleta: perfil.paleta,
@@ -56,4 +57,23 @@ export async function limparAnonimas(dias) {
     where: { usuarioId: null, criadoEm: { lt: limite } }
   });
   return count;
+}
+
+// liga uma cápsula anônima à conta da pessoa. Só vale para cápsula ainda não salva e
+// gerada há menos de 24 h. Devolve "salva", "ja-salva" (já era desta pessoa) ou "nao-encontrada".
+export async function salvarNaConta(capsulaId, usuarioId, nome) {
+  const { count } = await prisma.capsula.updateMany({
+    where: { id: capsulaId, usuarioId: null, criadoEm: { gte: new Date(Date.now() - DIA_MS) } },
+    data: { usuarioId, salvaEm: new Date(), nome: nome ?? null }
+  });
+  if (count === 1) {
+    // a faixa respondida nesta cápsula vira a do perfil (vem preenchida no próximo questionário)
+    const { faixaEtaria } = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { faixaEtaria: true } });
+    if (faixaEtaria) await prisma.usuario.update({ where: { id: usuarioId }, data: { faixaEtaria } });
+    return "salva";
+  }
+
+  // clicar em Salvar duas vezes (ou voltar do login) não deve dar erro
+  const existente = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { usuarioId: true } });
+  return existente?.usuarioId === usuarioId ? "ja-salva" : "nao-encontrada";
 }
