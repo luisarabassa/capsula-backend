@@ -6,7 +6,7 @@ Projeto desenvolvido para a disciplina de Projeto de Desenvolvimento 2 (Análise
 
 ## Como funciona
 
-1. O front-end envia o perfil para `POST /api/capsula/gerar`.
+1. O front-end envia o perfil para `POST /api/capsula/gerar`. A faixa etária é a primeira pergunta do questionário: a IA usa para ajustar modelagens e propostas, mas o estilo declarado tem prioridade. Para quem está logado, a faixa fica no perfil e vem preenchida na próxima vez.
 2. Antes de gerar, a API confere o **limite de gerações por IP** (padrão: 5 por hora e 20 por dia). Passou do limite, a resposta é `429` com o tempo de espera.
 3. A API monta um prompt com o perfil e o catálogo de peças e consulta um modelo de linguagem pelo [OpenRouter](https://openrouter.ai).
 4. A resposta da IA é validada: só são aceitos ids que existem no catálogo.
@@ -37,7 +37,7 @@ npm install
 cp .env.example .env     # no Windows (PowerShell): Copy-Item .env.example .env
 ```
 
-Edite o `.env`: coloque a chave do OpenRouter, os modelos e gere um valor para `IP_SALT`:
+Edite o `.env`: coloque a chave do OpenRouter, os modelos e gere um valor diferente para cada segredo (`IP_SALT`, `JWT_SECRET`, `EMAIL_HASH_KEY` e `DADOS_CRYPTO_KEY`):
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
@@ -69,11 +69,50 @@ No dia a dia, basta o Docker estar ligado e rodar `npm run dev`.
 | `LIMITE_GERACAO_DIA` | Não | Gerações por IP por dia (padrão: `20`) |
 | `DIAS_RETENCAO_ANONIMAS` | Não | Dias que uma cápsula não salva fica no banco (padrão: `7`) |
 | `TRUST_PROXY` | Não | Quantos proxies existem na frente da API: `0` local, `1` atrás do proxy da hospedagem. Um valor alto demais permite forjar o IP e fugir do limite |
+| `JWT_SECRET` | Sim | Segredo (mín. 32 caracteres) que assina o token da sessão. Trocar derruba todos os logins |
+| `EMAIL_HASH_KEY` | Sim | Segredo (mín. 32 caracteres) do hash do e-mail usado no login. **Não troque depois de ter contas** |
+| `DADOS_CRYPTO_KEY` | Sim | Chave AES-256 (64 caracteres hexadecimais) que cifra e-mail e telefone. **Não troque depois de ter contas** |
+| `FRONT_URL` | Não | Endereço do front, para o CORS e o link do e-mail de redefinição (padrão: `http://localhost:5173`) |
+| `NODE_ENV` | Não | `production` no staging: cookie só por HTTPS e respostas de erro sem detalhe técnico |
+| `SMTP_HOST`, `SMTP_PORT` | Não | Servidor de e-mail (padrão: Gmail, `smtp.gmail.com`, porta `465`) |
+| `SMTP_USER`, `SMTP_PASS` | Não | Conta e senha de app do e-mail. Sem elas, o link de redefinição de senha só aparece no terminal |
+| `EMAIL_REMETENTE` | Não | Remetente exibido (padrão: `Cápsula <SMTP_USER>`) |
 | `PORT` | Não | Porta do servidor (padrão: `3000`) |
 
 Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `npm run pesquisar:modelos`.
 
-## Endpoint
+## Endpoints
+
+| Rota | Login | O que faz |
+|---|---|---|
+| `POST /api/capsula/gerar` | Não | Gera uma cápsula (detalhes abaixo) |
+| `POST /api/auth/cadastro` | Não | `nome`, `email`, `telefone` (opcional), `senha` → cria a conta e já entra |
+| `POST /api/auth/login` | Não | `email`, `senha` → entra |
+| `POST /api/auth/logout` | Não | Sai (apaga o cookie) |
+| `GET /api/auth/eu` | Não | `{ usuario }` da pessoa logada, ou `{ usuario: null }` |
+| `POST /api/auth/esqueci-senha` | Não | `email` → envia o link de redefinição (resposta sempre igual) |
+| `POST /api/auth/redefinir-senha` | Não | `token`, `novaSenha` → grava a senha nova e derruba todas as sessões |
+| `PATCH /api/conta` | Sim | `nome`, `email`, `telefone`, `faixaEtaria` (só os campos enviados; `telefone: ""` apaga) |
+| `PATCH /api/conta/senha` | Sim | `senhaAtual`, `novaSenha` → troca a senha e derruba as outras sessões |
+| `DELETE /api/conta` | Sim | `senha` → apaga a conta e as cápsulas salvas |
+| `POST /api/capsulas/:id/salvar` | Sim | `nome` (opcional) → salva na conta uma cápsula gerada há menos de 24 h |
+
+Todas as requisições que enviam dados (`POST`, `PATCH`, `DELETE`) precisam do cabeçalho `Content-Type: application/json`, mesmo sem corpo (mande `{}`); sem ele, a resposta é `415`.
+
+### Contas e sessão
+
+- **Sessão:** cookie `sessao` (httpOnly, `SameSite=Lax`, `Secure` em produção) com um JWT válido por 7 dias. O JavaScript da página não consegue ler o token. No front, use `fetch` com `credentials: "include"`; no desenvolvimento, o proxy do Vite deixa front e API no mesmo endereço. No staging, o front precisa repassar `/api` para a API (mesmo domínio) para o cookie funcionar.
+- **Trocar ou redefinir a senha** aumenta `versaoSessao` do usuário: os tokens emitidos antes deixam de valer (as outras sessões caem).
+- **Senha:** bcrypt (custo 12), de 8 a 72 caracteres.
+- **E-mail e telefone (RNF005):** o e-mail é guardado como HMAC-SHA256 (`emailHash`, usado no login) e cifrado com AES-256-GCM (`emailCifrado`, para exibir na conta). O telefone é guardado só cifrado.
+- **Esqueci a senha:** link com token aleatório de uso único, válido por 30 min. O banco guarda só o hash do token. Pedir um link novo invalida o anterior.
+- **Mensagens:** o login responde sempre "E-mail ou senha incorretos.", exista ou não a conta. O cadastro avisa quando o e-mail já tem conta (`409`).
+- **Limites por IP** (na memória do servidor; reiniciar zera): login 10 tentativas erradas a cada 15 min (as rotas de trocar senha e excluir conta entram na mesma conta), cadastro 5 por hora, esqueci a senha 3 por hora. Passou do limite: `429` com `tenteNovamenteEmSegundos`.
+- **Erros de validação** voltam com `400` e uma mensagem por campo:
+
+```json
+{ "erro": "Confira os dados enviados.", "campos": { "email": "E-mail inválido.", "senha": "A senha precisa ter pelo menos 8 caracteres." } }
+```
 
 ### `POST /api/capsula/gerar`
 
@@ -81,6 +120,7 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 
 | Campo | Tipo | Obrigatório | Valores |
 |---|---|---|---|
+| `faixaEtaria` | texto | Sim | `18a24`, `25a34`, `35a44`, `45a54`, `55a64`, `65mais` |
 | `estilos` | lista de texto | Sim | `basico`, `tradicional`, `elegante`, `esportivo`, `criativo`, `romantico` |
 | `contextos` | lista de texto | Sim | `trabalho`, `faculdade`, `restaurantes`, `shopping`, `bares`, `passeios` |
 | `paleta` | texto | Sim | `neutra`, `contraste`, `colorida` |
@@ -88,6 +128,7 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 
 ```json
 {
+  "faixaEtaria": "25a34",
   "estilos": ["basico", "criativo"],
   "contextos": ["passeios", "bares"],
   "paleta": "contraste",
@@ -158,7 +199,8 @@ PostgreSQL 17 com [Prisma](https://www.prisma.io) 7 (ORM e migrações). Localme
 | `pecas` | Catálogo de peças, preenchido pelo seed. Tags em colunas de lista (`estilos`, `contextos`, `paletas`). Peça retirada do catálogo fica com `ativa = false` |
 | `capsulas` | Cada geração: respostas do questionário, explicação, se usou fallback, modelo, tempo e tokens. `usuarioId` vazio = cápsula anônima (ainda não salva) |
 | `capsula_pecas` | As 12 peças de cada cápsula, na ordem |
-| `usuarios` | Contas (usada a partir da fase de login). E-mail guardado como hash (para o login) e cifrado (para exibir); senha com hash |
+| `usuarios` | Contas. E-mail guardado como hash (para o login) e cifrado (para exibir); telefone cifrado; senha com bcrypt; `versaoSessao` para derrubar sessões |
+| `tokens_redefinicao` | Links de "esqueci minha senha" (só o hash do token, validade e quando foi usado) |
 
 O schema fica em `prisma/schema.prisma` e as migrações em `prisma/migrations/`. Para mudar o banco, edite o schema e rode `npm run db:migrate -- --name descricao-da-mudanca`, depois `npm run db:generate`.
 
@@ -167,6 +209,8 @@ O schema fica em `prisma/schema.prisma` e as migrações em `prisma/migrations/`
 **Privacidade (LGPD):**
 - O IP nunca é gravado em texto puro, só um hash (HMAC-SHA256 com o `IP_SALT`).
 - Cápsulas anônimas com mais de `DIAS_RETENCAO_ANONIMAS` dias são apagadas automaticamente, quando a API sobe e a cada 24 h. Para rodar na hora: `npm run db:limpar`.
+- Na mesma limpeza saem os links de redefinição de senha vencidos ou já usados.
+- Excluir a conta apaga também as cápsulas salvas.
 
 ## A cápsula
 
@@ -222,15 +266,28 @@ Comandos do Docker: `docker compose stop` / `start` para desligar e ligar o banc
 
 ```
 api/
-├── server.js                 # rota, prompt, comunicação com o OpenRouter e agendamentos
+├── server.js                 # configuração do Express, rotas e agendamentos
+├── ia.js                     # prompt, comunicação com o OpenRouter e rodízio de modelos
 ├── capsula.js                # motor de regras que monta a cápsula
+├── faixas.js                 # faixas etárias aceitas no questionário
+├── email.js                  # envio de e-mail (link de redefinição de senha)
+├── routes/
+│   ├── auth.js               # cadastro, login, logout, eu, esqueci/redefinir senha
+│   ├── conta.js              # editar perfil, trocar senha, excluir conta
+│   ├── capsulas.js           # gerar e salvar cápsula
+│   └── esquemas.js           # validação das entradas (Zod)
 ├── db/
 │   ├── prisma.js             # conexão única com o banco
 │   ├── pecas.js              # leitura do catálogo
-│   ├── capsulas.js           # gravação das gerações, contagem por IP e limpeza
-│   └── cripto.js             # hash do IP
+│   ├── capsulas.js           # gravação das gerações, contagem por IP, salvar e limpeza
+│   ├── usuarios.js           # contas, senhas e links de redefinição
+│   └── cripto.js             # hash do IP e do e-mail, cifra AES-256-GCM
 ├── middlewares/
-│   └── limiteGeracao.js      # limite de gerações por IP
+│   ├── limiteGeracao.js      # limite de gerações por IP
+│   ├── limites.js            # limites de login, cadastro e esqueci a senha
+│   ├── sessao.js             # cookie de sessão (JWT) e exigirLogin
+│   ├── validar.js            # aplica os esquemas do Zod
+│   └── erros.js              # JSON obrigatório, 404 e tratador de erros
 ├── prisma/
 │   ├── schema.prisma         # tabelas
 │   ├── migrations/           # histórico de mudanças do banco
@@ -250,7 +307,9 @@ Outras pastas do repositório: `ia/cnn` (classificador de peças de roupa com Py
 - **`Erro: a porta 3000 já está em uso`:** já existe outro servidor rodando (outro terminal com `npm run dev`). Feche-o ou, no PowerShell, rode `netstat -ano | findstr :3000` e `taskkill /PID <número> /F`.
 - **`Erro: não foi possível ler o catálogo do banco`:** o PostgreSQL não está rodando ou as tabelas não existem. Rode `docker compose up -d` e `npm run db:deploy`.
 - **`Erro: a tabela de peças está vazia`:** rode `npm run db:seed`.
-- **`Erro: configure IP_SALT no .env`:** gere o valor com o comando da seção de instalação.
+- **`Erro: configure IP_SALT no .env`** (ou `JWT_SECRET`, `EMAIL_HASH_KEY`, `DADOS_CRYPTO_KEY`): gere o valor com o comando da seção de instalação.
+- **Login funciona mas a pessoa "cai" logo em seguida:** o front precisa chamar a API pelo mesmo endereço (proxy `/api`) e com `credentials: "include"`.
+- **`415` em alguma rota:** faltou o cabeçalho `Content-Type: application/json`.
 - **`[IA] AVISO: o modelo "..." não existe (mais)`:** o modelo gratuito saiu do ar e foi tirado do rodízio. Rode `npm run pesquisar:modelos` e atualize `OPENROUTER_MODELS` quando puder.
 - **Erro 429 nos logs da IA:** o provedor do modelo está com o limite estourado. O rodízio tenta o próximo modelo. Cadastrar uma chave própria do provedor (BYOK) nas configurações do OpenRouter reduz esse problema.
 - **`Resposta vazia da IA` com `finish_reason: length`:** o modelo gastou os tokens "pensando". Prefira modelos do tipo instruct, sem raciocínio.
@@ -258,8 +317,10 @@ Outras pastas do repositório: `ia/cnn` (classificador de peças de roupa com Py
 
 ## Limitações conhecidas e próximos passos
 
-- Ainda sem cadastro e login: as cápsulas são gravadas, mas ainda não podem ser salvas numa conta, listadas ou compartilhadas.
+- As cápsulas já podem ser salvas na conta, mas ainda não listadas nem compartilhadas.
+- O catálogo é voltado ao público feminino nesta versão (a cápsula sempre tem vestido e bolsa). Peças masculinas e uma pergunta de gênero ficam como evolução.
+- Os limites de login e cadastro ficam na memória: com mais de uma instância da API, cada uma conta separado.
 - O limite de gerações é só por IP e os valores atuais são provisórios. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
 - Ainda não há testes automatizados (meta do projeto: cobertura acima de 80%) nem ambiente de staging.
-- Planejado: cadastro e login, salvar, listar e compartilhar cápsulas, restringir o CORS, validar as entradas com Zod e integrar o chatbot de ajuste da cápsula.
+- Planejado: listar e compartilhar cápsulas, validar a rota de geração com Zod e integrar o chatbot de ajuste da cápsula.
