@@ -270,16 +270,26 @@ Cada peça tem:
 
 | Campo | Descrição |
 |---|---|
-| `id`, `nome`, `categoria` | Identificação (`bolsa`, `calca`, `camiseta`, `casaco`, `tenis`, `vestido`) |
+| `id` | Identificador fixo, igual ao nome da foto. Não mude depois que a peça estiver em cápsulas salvas |
+| `nome` | Nome padronizado: tipo + modelo ou detalhe + cor exata (ex.: "Bolsa Bowling de Verniz Vermelho-Vinho") |
+| `categoria` | Grupo da composição da cápsula: `bolsa`, `calca` (calças e saias), `camiseta` (camisetas, blusas, regatas, body e top), `casaco` (jaquetas, blazer, cardigãs, suéter, camisas e sobretudos), `tenis` (tênis, botas, mocassim e saltos) e `vestido` |
+| `tipo` | O que a peça é de fato: saia, blusa, regata, bota, scarpin etc. |
+| `subtipo` | Modelo (ex.: `wide-leg`, `meia-lua`, `retro`). O motor evita repetir o mesmo modelo dentro da categoria |
+| `cor` | Família de cor usada pelo motor: `preto`, `branco`, `bege`, `marrom`, `cinza`, `jeans` (neutras) ou `azul`, `vermelho`, `verde`, `colorido` (destaque). Off-white conta como `branco`; creme e areia, como `bege` |
+| `corDetalhe` | Tom exato (off-white, vinho, azul-marinho, caramelo...) |
+| `material` | Tecido ou material (cetim, linho, couro sintético, tricô...) |
+| `modelagem` | Forma e caimento (ajustada, ampla, oversize, evasê...) |
+| `comprimento` | Comprimento da peça (cropped, regular, midi, longo...); vazio em bolsas e calçados |
+| `estampa` | `true` se a estampa domina a peça (zebra, monograma, floral). Listra fina clássica não conta |
+| `marcante` | `true` para peças de personalidade forte (franjas, rasgos, laços, babados, risca de giz) |
+| `tags` | `estilo` (`basico`, `tradicional`, `elegante`, `criativo`, `romantico`, `esportivo`), `contexto` (`trabalho`, `faculdade`, `restaurantes`, `bares`, `passeios`, `shopping`) e `paleta` (`neutra`, `contraste`, `colorida`), que ligam a peça às respostas do questionário |
+| `descricao` | Uma ou duas frases sobre a peça e com o que ela combina. Vai para a IA junto com os outros campos |
 | `imageUrl` | Caminho da imagem, servida pelo front-end em `public/catalogo/` |
-| `tags` | `estilo`, `contexto` e `paleta`, que ligam a peça às respostas do questionário |
-| `cor` | Cor principal (`preto`, `branco`, `bege`, `marrom`, `cinza`, `jeans`, `azul`, `vermelho`, `verde`, `colorido`) |
-| `subtipo` | Modelo da peça (por exemplo `oversize`, `wide-leg`, `mocassim`) |
-| `estampa` | `true` se a peça é estampada |
-| `marcante` | `true` para peças de personalidade forte (franjas, rasgos, cores vibrantes) |
 | `linkCompra` | Reservado para a evolução do projeto |
 
-O script `npm run enriquecer:catalogo` deduz `cor`, `subtipo`, `estampa` e `marcante` pelo id da peça. O resultado é um ponto de partida, então revise o arquivo à mão. O script faz um backup em `data/catalogo.json.bak` (ignorado pelo Git).
+As peças ficam em ordem de categoria, tipo e nome. `cor`, `subtipo`, `estampa`, `marcante` e as tags alimentam o motor de regras; todos os campos (menos `imageUrl` e `linkCompra`) vão para o prompt da IA.
+
+O script `npm run enriquecer:catalogo` deduz `cor`, `subtipo`, `estampa` e `marcante` pelo id da peça. Ele serve para peças novas e só preenche o que está vazio; o resultado é um ponto de partida, então revise à mão e preencha também os outros campos. O script faz um backup em `data/catalogo.json.bak` (ignorado pelo Git).
 
 ## Scripts
 
