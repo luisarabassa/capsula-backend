@@ -1,4 +1,5 @@
 // Acesso às tabelas "capsulas" e "capsula_pecas"
+import { randomBytes } from "node:crypto";
 import { prisma } from "./prisma.js";
 import { paraCatalogo } from "./pecas.js";
 
@@ -140,6 +141,8 @@ export async function buscarDoUsuario(capsulaId, usuarioId) {
       consumo: true,
       explicacao: true,
       fallback: true,
+      // null = não está compartilhada; o front monta o link /c/<shareToken>
+      shareToken: true,
       itens: { orderBy: { posicao: "asc" }, select: { peca: true } }
     }
   });
@@ -166,4 +169,63 @@ export async function renomearDoUsuario(capsulaId, usuarioId, nome) {
 export async function excluirDoUsuario(capsulaId, usuarioId) {
   const { count } = await prisma.capsula.deleteMany({ where: { id: capsulaId, usuarioId } });
   return count === 1;
+}
+
+// --- Compartilhar por link (RF013, RNF006) ---
+// O link leva um token aleatório de 256 bits (43 caracteres em base64url), e não o id da
+// cápsula: ninguém consegue adivinhar o link de outra cápsula nem chegar nela pelo id.
+
+// gera o token só quando a dona pede. Se a cápsula já está compartilhada, devolve o mesmo
+// token (clicar duas vezes não troca o link). Devolve null se a cápsula não for dela.
+export async function compartilharDoUsuario(capsulaId, usuarioId) {
+  const atual = await prisma.capsula.findFirst({
+    where: { id: capsulaId, usuarioId },
+    select: { shareToken: true }
+  });
+  if (!atual) return null;
+  if (atual.shareToken) return atual.shareToken;
+
+  const token = randomBytes(32).toString("base64url");
+  // "shareToken: null" no filtro: se dois cliques chegarem juntos, só o primeiro grava
+  const { count } = await prisma.capsula.updateMany({
+    where: { id: capsulaId, usuarioId, shareToken: null },
+    data: { shareToken: token }
+  });
+  if (count === 1) return token;
+
+  // outro clique gravou antes (ou a cápsula foi excluída nesse meio-tempo)
+  const depois = await prisma.capsula.findFirst({ where: { id: capsulaId, usuarioId }, select: { shareToken: true } });
+  return depois?.shareToken ?? null;
+}
+
+// apaga o token: o link para de funcionar na hora. Compartilhar de novo gera outro link.
+// Devolve false se a cápsula não for dela (já não compartilhada também devolve true).
+export async function pararDeCompartilharDoUsuario(capsulaId, usuarioId) {
+  const { count } = await prisma.capsula.updateMany({
+    where: { id: capsulaId, usuarioId },
+    data: { shareToken: null }
+  });
+  return count === 1;
+}
+
+// o que quem recebeu o link pode ver: nome, data, explicação e peças. Sem o id da cápsula,
+// sem as respostas do questionário (faixa etária, prioridades) e sem nada da dona.
+// Só cápsulas salvas numa conta (usuarioId preenchido) podem ser vistas por link.
+export async function buscarCompartilhada(token) {
+  const capsula = await prisma.capsula.findFirst({
+    where: { shareToken: token, usuarioId: { not: null } },
+    select: {
+      nome: true,
+      salvaEm: true,
+      explicacao: true,
+      itens: { orderBy: { posicao: "asc" }, select: { peca: true } }
+    }
+  });
+  if (!capsula) return null;
+
+  const { itens, ...resto } = capsula;
+  return {
+    ...resto,
+    itens: itens.map(({ peca }) => ({ ...paraCatalogo(peca), ativa: peca.ativa }))
+  };
 }

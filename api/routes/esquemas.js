@@ -78,3 +78,6 @@ export const salvarCapsula = z.object({ nome: nomeCapsula.optional() });
 export const renomearCapsula = z.object({ nome: nomeCapsula.nullable() });
 
 export const idCapsula = z.uuid();
+
+// token do link de compartilhamento: 32 bytes em base64url = 43 caracteres
+export const tokenCompartilhamento = z.string().regex(/^[A-Za-z0-9_-]{43}$/);

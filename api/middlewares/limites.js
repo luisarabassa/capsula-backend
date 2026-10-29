@@ -42,3 +42,11 @@ export const limiteEsqueciSenha = limite({
   maximo: 3,
   mensagem: "Muitos pedidos de redefinição de senha."
 });
+
+// página pública da cápsula compartilhada: folgado para quem abre o link várias vezes,
+// mas segura um robô tentando adivinhar links
+export const limiteCompartilhada = limite({
+  janelaMs: 15 * MINUTO,
+  maximo: 120,
+  mensagem: "Muitas cápsulas compartilhadas abertas a partir desta rede."
+});

@@ -1,6 +1,8 @@
-// Rotas das cápsulas: gerar (sem login); salvar, listar, ver, renomear e excluir (com login)
+// Rotas das cápsulas: gerar (sem login); salvar, listar, ver, renomear, excluir e
+// compartilhar (com login); ver uma cápsula compartilhada pelo link (sem login)
 import { Router } from "express";
 import { limiteGeracao } from "../middlewares/limiteGeracao.js";
+import { limiteCompartilhada } from "../middlewares/limites.js";
 import { exigirLogin } from "../middlewares/sessao.js";
 import { validar } from "../middlewares/validar.js";
 import * as esquemas from "./esquemas.js";
@@ -11,6 +13,9 @@ import {
   buscarDoUsuario,
   renomearDoUsuario,
   excluirDoUsuario,
+  compartilharDoUsuario,
+  pararDeCompartilharDoUsuario,
+  buscarCompartilhada,
   LIMITE_CAPSULAS_SALVAS
 } from "../db/capsulas.js";
 import { montarPrompt, obterEscolhaDaIA, explicacaoFallback } from "../ia.js";
@@ -19,6 +24,7 @@ import { faixaValida } from "../faixas.js";
 import { definirFaixaEtaria } from "../db/usuarios.js";
 
 const NAO_ENCONTRADA = { erro: "Cápsula não encontrada." };
+const LINK_INDISPONIVEL = { erro: "Este link não está mais disponível." };
 
 // id que nem é UUID não vai ao banco: responde 404 como uma cápsula que não existe
 function idValido(req, res, next) {
@@ -151,6 +157,33 @@ export function rotasCapsulas(catalogo) {
     const ok = await excluirDoUsuario(req.params.id, req.usuario.id);
     if (!ok) return res.status(404).json(NAO_ENCONTRADA);
     res.json({ ok: true });
+  });
+
+  // compartilhar por link (RF013): cria o token (ou devolve o que já existe)
+  rotas.post("/capsulas/:id/compartilhar", exigirLogin, idValido, async (req, res) => {
+    const shareToken = await compartilharDoUsuario(req.params.id, req.usuario.id);
+    if (!shareToken) return res.status(404).json(NAO_ENCONTRADA);
+    res.json({ shareToken });
+  });
+
+  // parar de compartilhar: apaga o token e o link deixa de funcionar na hora
+  rotas.delete("/capsulas/:id/compartilhar", exigirLogin, idValido, async (req, res) => {
+    const ok = await pararDeCompartilharDoUsuario(req.params.id, req.usuario.id);
+    if (!ok) return res.status(404).json(NAO_ENCONTRADA);
+    res.json({ ok: true });
+  });
+
+  // página pública do link: qualquer pessoa, sem login, só leitura (RNF006: nada da dona e
+  // nenhuma resposta do questionário). Token inválido, apagado ou que nunca existiu: mesmo 404.
+  rotas.get("/compartilhadas/:token", limiteCompartilhada, async (req, res) => {
+    // sem cache: quando a dona para de compartilhar, ninguém pode continuar vendo uma cópia guardada
+    res.set("Cache-Control", "no-store");
+    if (!esquemas.tokenCompartilhamento.safeParse(req.params.token).success) {
+      return res.status(404).json(LINK_INDISPONIVEL);
+    }
+    const capsula = await buscarCompartilhada(req.params.token);
+    if (!capsula) return res.status(404).json(LINK_INDISPONIVEL);
+    res.json(capsula);
   });
 
   return rotas;
