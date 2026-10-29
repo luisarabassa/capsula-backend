@@ -1,9 +1,0 @@
-node_modules/
-.runtime/
-datasets/
-.venv/
-__pycache__/
-*.pyc
-.env
-.DS_Store
-__MACOSX
