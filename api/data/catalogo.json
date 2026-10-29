@@ -1,185 +1,116 @@
 [
   {
-    "id": "bolsa-estruturada-preta",
-    "nome": "Bolsa Estruturada Preta",
+    "id": "bolsa-clutches-azul",
+    "nome": "Bolsa Baguete de Camurça Azul-Claro",
     "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-estruturada-preta.jpg",
-    "tags": {
-      "estilo": [
-        "elegante",
-        "tradicional"
-      ],
-      "contexto": [
-        "trabalho",
-        "restaurantes"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "estruturada",
+    "tipo": "bolsa",
+    "subtipo": "baguete",
+    "cor": "azul",
+    "corDetalhe": "azul-claro",
+    "material": "camurça",
+    "modelagem": "estruturada",
+    "comprimento": null,
     "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "bolsa-grande-marrom-estampada",
-    "nome": "Bolsa Grande Marrom Estampada",
-    "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-grande-marrom-estampada.jpg",
+    "marcante": false,
     "tags": {
       "estilo": [
-        "tradicional"
-      ],
-      "contexto": [
-        "trabalho",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "marrom",
-    "subtipo": "grande",
-    "estampa": true,
-    "marcante": true
-  },
-  {
-    "id": "bolsa-pequena-estampada-marrom",
-    "nome": "Bolsa Pequena Marrom Estampada",
-    "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-pequena-estampada-marrom.jpg",
-    "tags": {
-      "estilo": [
-        "tradicional",
-        "elegante",
+        "criativo",
         "romantico"
       ],
       "contexto": [
         "passeios",
         "shopping",
-        "restaurantes",
         "bares"
       ],
       "paleta": [
-        "neutra"
+        "colorida"
       ]
     },
-    "linkCompra": null,
-    "cor": "marrom",
-    "subtipo": "pequena",
-    "estampa": true,
-    "marcante": true
+    "descricao": "Bolsa baguete alongada em camurça azul-claro com duas alças de ombro. Ponto de cor suave que combina com jeans, branco e tons neutros.",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-azul.jpg",
+    "linkCompra": null
   },
   {
-    "id": "bolsa-tote-marrom-couro",
-    "nome": "Bolsa Tote Marrom de Couro",
+    "id": "bolsa-clutches-vermelha",
+    "nome": "Bolsa Bowling de Verniz Vermelho-Vinho",
     "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-tote-marrom-couro.jpg",
-    "tags": {
-      "estilo": [
-        "tradicional"
-      ],
-      "contexto": [
-        "trabalho",
-        "passeios",
-        "shopping"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "marrom",
-    "subtipo": "tote",
+    "tipo": "bolsa",
+    "subtipo": "bowling",
+    "cor": "vermelho",
+    "corDetalhe": "vermelho-vinho",
+    "material": "couro sintético envernizado",
+    "modelagem": "estruturada",
+    "comprimento": null,
     "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "bolsa-clutches-preta",
-    "nome": "Bolsa Clutches Preta",
-    "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-clutches-preta.jpg",
+    "marcante": false,
     "tags": {
       "estilo": [
-        "elegante",
-        "basico"
+        "criativo",
+        "elegante"
       ],
       "contexto": [
-        "trabalho",
+        "bares",
         "restaurantes",
         "shopping"
       ],
       "paleta": [
-        "neutra"
+        "contraste"
       ]
     },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "clutch",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Bolsa bowling estruturada em verniz vermelho-vinho, com bolsos frontais e duas alças de ombro. Visual retrô e ponto de cor elegante sobre looks pretos e neutros.",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-vermelha.jpg",
+    "linkCompra": null
   },
   {
     "id": "bolsa-grande-preta-corino",
-    "nome": "Bolsa Grande Preta de Corino",
+    "nome": "Bolsa Hobo Grande Preta",
     "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-grande-preta-corino.jpg",
-    "tags": {
-      "estilo": [
-        "elegante",
-        "basico"
-      ],
-      "contexto": [
-        "trabalho",
-        "restaurantes",
-        "shopping"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
+    "tipo": "bolsa",
+    "subtipo": "hobo",
     "cor": "preto",
-    "subtipo": "grande",
+    "corDetalhe": "preto com leve brilho",
+    "material": "couro sintético",
+    "modelagem": "macia",
+    "comprimento": null,
     "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "bolsa-clutches-branca",
-    "nome": "Bolsa Clutches Branca",
-    "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-clutches-branca.jpg",
+    "marcante": false,
     "tags": {
       "estilo": [
         "elegante",
-        "basico"
+        "basico",
+        "criativo"
       ],
       "contexto": [
         "trabalho",
-        "restaurantes",
-        "shopping"
+        "faculdade",
+        "shopping",
+        "restaurantes"
       ],
       "paleta": [
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "clutch",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Bolsa hobo grande e macia em couro sintético preto com leve brilho e alça única de ombro. Espaçosa e moderna, acompanha a rotina inteira.",
+    "imageUrl": "/catalogo/bolsa/bolsa-grande-preta-corino.jpg",
+    "linkCompra": null
   },
   {
     "id": "bolsa-clutches-preta-corino-brilhante",
-    "nome": "Bolsa Clutches Preta de Corino Brilhante",
+    "nome": "Bolsa Hobo de Verniz Preta",
     "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-clutches-preta-corino-brilhante.jpg",
+    "tipo": "bolsa",
+    "subtipo": "hobo",
+    "cor": "preto",
+    "corDetalhe": "preto brilhante",
+    "material": "couro sintético envernizado",
+    "modelagem": "macia",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
-        "elegante"
+        "elegante",
+        "criativo"
       ],
       "contexto": [
         "bares",
@@ -190,47 +121,97 @@
         "neutra"
       ]
     },
-    "linkCompra": null,
+    "descricao": "Bolsa hobo média de verniz preto, arredondada, com alça curta de ombro. O brilho dá um toque noturno e moderno a looks simples.",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-preta-corino-brilhante.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "bolsa-estruturada-preta",
+    "nome": "Bolsa Tote Estruturada Preta",
+    "categoria": "bolsa",
+    "tipo": "bolsa",
+    "subtipo": "estruturada",
     "cor": "preto",
-    "subtipo": "clutch",
+    "corDetalhe": "preto",
+    "material": "couro sintético",
+    "modelagem": "estruturada",
+    "comprimento": null,
     "estampa": false,
-    "marcante": false
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "faculdade",
+        "restaurantes",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Bolsa tote grande e estruturada em couro sintético preto liso, com alças longas de ombro. Cabe notebook e os itens do dia; curinga para trabalho e rotina.",
+    "imageUrl": "/catalogo/bolsa/bolsa-estruturada-preta.jpg",
+    "linkCompra": null
   },
   {
     "id": "bolsa-tote-branca-com-alca-marrom",
-    "nome": "Bolsa Tote Branca com Alça Marrom",
+    "nome": "Bolsa Tote de Lona Off-White com Alças Caramelo",
     "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-tote-branca-com-alca-marrom.jpg",
+    "tipo": "bolsa",
+    "subtipo": "tote",
+    "cor": "branco",
+    "corDetalhe": "off-white com alças e acabamento caramelo",
+    "material": "lona com couro",
+    "modelagem": "estruturada",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
+        "tradicional",
         "elegante",
-        "tradicional"
+        "basico"
       ],
       "contexto": [
         "trabalho",
-        "restaurantes"
+        "passeios",
+        "faculdade",
+        "shopping"
       ],
       "paleta": [
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "tote",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Bolsa tote grande de lona off-white com alças e acabamentos em couro caramelo. Clássica e com ar praiano, ótima para o dia e para carregar bastante coisa.",
+    "imageUrl": "/catalogo/bolsa/bolsa-tote-branca-com-alca-marrom.jpg",
+    "linkCompra": null
   },
   {
     "id": "bolsa-tote-bege-escuro",
-    "nome": "Bolsa Tote Bege Escuro",
+    "nome": "Bolsa Tote de Nylon Bege-Claro",
     "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-tote-bege-escuro.jpg",
+    "tipo": "bolsa",
+    "subtipo": "tote",
+    "cor": "bege",
+    "corDetalhe": "bege-claro com alças marrom-escuras",
+    "material": "nylon",
+    "modelagem": "estruturada",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
-        "basico"
+        "basico",
+        "tradicional"
       ],
       "contexto": [
         "faculdade",
+        "trabalho",
         "shopping",
         "passeios"
       ],
@@ -238,528 +219,274 @@
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "bege",
-    "subtipo": "tote",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Bolsa tote de nylon bege-claro com alças de mão marrom-escuras, alça transversal e bolsos laterais. Prática e espaçosa, pensada para faculdade e trabalho.",
+    "imageUrl": "/catalogo/bolsa/bolsa-tote-bege-escuro.jpg",
+    "linkCompra": null
   },
   {
     "id": "bolsa-transversal-esportiva",
-    "nome": "Bolsa Transversal Esportiva",
+    "nome": "Bolsa Transversal Pequena Off-White",
     "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-transversal-esportiva.jpg",
+    "tipo": "bolsa",
+    "subtipo": "transversal",
+    "cor": "branco",
+    "corDetalhe": "off-white",
+    "material": "nylon",
+    "modelagem": "estruturada",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
-        "esportivo"
+        "esportivo",
+        "basico"
       ],
       "contexto": [
         "passeios",
-        "faculdade"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "bege",
-    "subtipo": "transversal",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "bolsa-statement-colorida",
-    "nome": "Bolsa Statement Colorida",
-    "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-statement-colorida.jpg",
-    "tags": {
-      "estilo": [
-        "criativo"
-      ],
-      "contexto": [
-        "bares",
+        "faculdade",
         "shopping"
       ],
       "paleta": [
-        "colorida"
+        "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "colorido",
-    "subtipo": "statement",
-    "estampa": false,
-    "marcante": true
+    "descricao": "Bolsa transversal pequena de nylon off-white com alça larga de tecido. Deixa as mãos livres; visual esportivo para passeios e dias corridos.",
+    "imageUrl": "/catalogo/bolsa/bolsa-transversal-esportiva.jpg",
+    "linkCompra": null
   },
   {
-    "id": "bolsa-franjas-boho",
-    "nome": "Bolsa com Franjas",
+    "id": "bolsa-grande-couro-marrom",
+    "nome": "Bolsa de Mão Estruturada Marrom-Café",
     "categoria": "bolsa",
-    "imageUrl": "/catalogo/bolsa/bolsa-franjas-boho.jpg",
+    "tipo": "bolsa",
+    "subtipo": "grande",
+    "cor": "marrom",
+    "corDetalhe": "marrom-café",
+    "material": "couro",
+    "modelagem": "estruturada",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Bolsa de mão em couro granulado marrom-café, com alça de mão, cinto frontal e laterais em trapézio. Elegante e atemporal, para trabalho e jantares.",
+    "imageUrl": "/catalogo/bolsa/bolsa-grande-couro-marrom.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "bolsa-grande-marrom-estampada",
+    "nome": "Bolsa de Mão Grande Monograma Marrom",
+    "categoria": "bolsa",
+    "tipo": "bolsa",
+    "subtipo": "grande",
+    "cor": "marrom",
+    "corDetalhe": "marrom com monograma e alças caramelo",
+    "material": "couro sintético",
+    "modelagem": "estruturada",
+    "comprimento": null,
+    "estampa": true,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "tradicional",
+        "elegante"
+      ],
+      "contexto": [
+        "trabalho",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Bolsa de mão grande e estruturada com estampa de monograma em tons de marrom e alças de couro caramelo. Visual clássico e sofisticado para o dia a dia.",
+    "imageUrl": "/catalogo/bolsa/bolsa-grande-marrom-estampada.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "bolsa-clutches-branca-textura",
+    "nome": "Bolsa de Mão Trançada Off-White com Nó",
+    "categoria": "bolsa",
+    "tipo": "bolsa",
+    "subtipo": "trancada",
+    "cor": "branco",
+    "corDetalhe": "off-white",
+    "material": "couro sintético trançado",
+    "modelagem": "macia",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "romantico"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Bolsa de mão pequena em couro trançado off-white, com alça em nó. Textura sofisticada para jantares, eventos e saídas à noite.",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-branca-textura.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "bolsa-clutches-branca-lenco",
+    "nome": "Bolsa de Ombro Franzida Off-White com Lenço de Poá",
+    "categoria": "bolsa",
+    "tipo": "bolsa",
+    "subtipo": "ombro",
+    "cor": "branco",
+    "corDetalhe": "off-white com lenço creme de poá marrom",
+    "material": "couro sintético",
+    "modelagem": "macia",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
         "romantico",
-        "criativo"
-      ],
-      "contexto": [
-        "passeios",
-        "bares"
-      ],
-      "paleta": [
-        "contraste"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "marrom",
-    "subtipo": "franjas",
-    "estampa": false,
-    "marcante": true
-  },
-  {
-    "id": "calca-reta-preta-alfaiataria",
-    "nome": "Calça Reta Preta Alfaiataria",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-reta-preta-alfaiataria.jpg",
-    "tags": {
-      "estilo": [
-        "elegante",
-        "tradicional"
-      ],
-      "contexto": [
-        "trabalho",
-        "restaurantes"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "alfaiataria",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-reta-cinza-alfaiataria",
-    "nome": "Calça Reta Cinza Alfaiataria",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-reta-cinza-alfaiataria.jpg",
-    "tags": {
-      "estilo": [
-        "elegante",
-        "tradicional"
-      ],
-      "contexto": [
-        "trabalho",
-        "restaurantes"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "cinza",
-    "subtipo": "alfaiataria",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-couro-marrom",
-    "nome": "Calça de Couro Marrom",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-couro-marrom.jpg",
-    "tags": {
-      "estilo": [
-        "elegante",
-        "basico"
+        "elegante"
       ],
       "contexto": [
         "passeios",
         "restaurantes",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Bolsa de ombro franzida em couro sintético off-white, com lenço de poá amarrado na alça. Delicada e feminina, para passeios e almoços.",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-branca-lenco.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "bolsa-clutches-branca",
+    "nome": "Bolsa de Ombro Meia-Lua Off-White",
+    "categoria": "bolsa",
+    "tipo": "bolsa",
+    "subtipo": "meia-lua",
+    "cor": "branco",
+    "corDetalhe": "off-white",
+    "material": "couro sintético",
+    "modelagem": "estruturada",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico",
+        "romantico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Bolsa de ombro meia-lua off-white e lisa, com alça regulável. Clara e delicada, ilumina looks neutros e de verão.",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-branca.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "bolsa-clutches-preta",
+    "nome": "Bolsa de Ombro Meia-Lua Preta",
+    "categoria": "bolsa",
+    "tipo": "bolsa",
+    "subtipo": "meia-lua",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "couro sintético",
+    "modelagem": "estruturada",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "shopping",
         "bares"
       ],
       "paleta": [
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "marrom",
-    "subtipo": "couro",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-reta-preta-basica",
-    "nome": "Calça Reta Preta Básica",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-reta-preta-basica.jpg",
-    "tags": {
-      "estilo": [
-        "basico"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "reta",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-jeans-wide-leg-azul",
-    "nome": "Calça Jeans Wide Leg Azul",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-azul.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "jeans",
-    "subtipo": "wide-leg",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-jeans-mom-lavagem-media",
-    "nome": "Calça Jeans Mom Lavagem Média",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-mom-lavagem-media.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "jeans",
-    "subtipo": "mom",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-jeans-pantalona-lavagem-media",
-    "nome": "Calça Jeans Pantalona Lavagem Média",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-pantalona-lavagem-media.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "jeans",
-    "subtipo": "pantalona",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-jeans-lavagem-clara",
-    "nome": "Calça Jeans Lavagem Clara",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-lavagem-clara.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "jeans",
-    "subtipo": "jeans",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-jeans-wide-leg-branca",
-    "nome": "Calça Jeans Wide Leg Branca",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-branca.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "wide-leg",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-jeans-wide-leg-lavagem-media-rasgada",
-    "nome": "Calça Jeans Wide Leg Lavagem Média Rasgada",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-media-rasgada.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "criativo"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "jeans",
-    "subtipo": "wide-leg",
-    "estampa": false,
-    "marcante": true
-  },
-  {
-    "id": "calca-jeans-reta-lavagem-clara",
-    "nome": "Calça Jeans Reta Lavagem Clara",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-reta-lavagem-clara.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "jeans",
-    "subtipo": "reta",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-jeans-wide-leg-lavagem-escura",
-    "nome": "Calça Jeans Wide Leg Lavagem Escura",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-escura.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "jeans",
-    "subtipo": "wide-leg",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-jeans-wide-leg-lavagem-media-com-listras",
-    "nome": "Calça Jeans Wide Leg Lavagem Média com Listras",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-media-com-listras.jpg",
-    "tags": {
-      "estilo": [
-        "criativo",
-        "basico"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "jeans",
-    "subtipo": "listrada",
-    "estampa": false,
-    "marcante": true
-  },
-  {
-    "id": "calca-com-listras",
-    "nome": "Calça com Listras",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-com-listras.jpg",
-    "tags": {
-      "estilo": [
-        "romantico",
-        "criativo"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "azul",
-    "subtipo": "listrada",
-    "estampa": false,
-    "marcante": true
-  },
-  {
-    "id": "calca-moletom-esportiva",
-    "nome": "Calça Moletom Esportiva",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-moletom-esportiva.jpg",
-    "tags": {
-      "estilo": [
-        "esportivo"
-      ],
-      "contexto": [
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "cinza",
-    "subtipo": "moletom",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-wide-leg-marrom-costuras-brancas",
-    "nome": "Calça Wide Leg Marrom Costuras Brancas",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-wide-leg-marrom-costuras-brancas.jpg",
-    "tags": {
-      "estilo": [
-        "criativo",
-        "elegante"
-      ],
-      "contexto": [
-        "bares",
-        "shopping"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "marrom",
-    "subtipo": "wide-leg",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "calca-jeans-wide-leg-branca-costura-marrom",
-    "nome": "Calça Jeans Branca com Costura Marrom",
-    "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-branca-costura-marrom.jpg",
-    "tags": {
-      "estilo": [
-        "criativo",
-        "elegante"
-      ],
-      "contexto": [
-        "bares",
-        "shopping"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "wide-leg",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Bolsa de ombro em formato meia-lua, preta e lisa, com ferragens douradas e zíper. Compacta e versátil, vai do trabalho à noite.",
+    "imageUrl": "/catalogo/bolsa/bolsa-clutches-preta.jpg",
+    "linkCompra": null
   },
   {
     "id": "calca-fluida-estampada",
-    "nome": "Calça Fluida Estampada",
+    "nome": "Calça Fluida com Estampa Zebra Preta e Off-White",
     "categoria": "calca",
-    "imageUrl": "/catalogo/calca/calca-fluida-estampada.jpg",
+    "tipo": "calça",
+    "subtipo": "fluida",
+    "cor": "preto",
+    "corDetalhe": "preto e off-white",
+    "material": "viscose",
+    "modelagem": "ampla e fluida",
+    "comprimento": "longa",
+    "estampa": true,
+    "marcante": true,
     "tags": {
       "estilo": [
-        "romantico",
-        "criativo"
+        "criativo",
+        "romantico"
       ],
       "contexto": [
         "passeios",
-        "bares"
+        "bares",
+        "shopping"
       ],
       "paleta": [
         "contraste"
       ]
     },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "fluida",
-    "estampa": true,
-    "marcante": true
+    "descricao": "Calça fluida de cintura com elástico e estampa zebra em preto e off-white. Peça de impacto; pede partes de cima lisas em preto ou branco.",
+    "imageUrl": "/catalogo/calca/calca-fluida-estampada.jpg",
+    "linkCompra": null
   },
   {
-    "id": "camiseta-branca-basica",
-    "nome": "Camiseta Branca Básica",
-    "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/camiseta-branca-basica.jpg",
+    "id": "calca-jeans-pantalona-lavagem-media",
+    "nome": "Calça Jeans Flare Azul-Médio",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "pantalona",
+    "cor": "jeans",
+    "corDetalhe": "azul-médio",
+    "material": "jeans",
+    "modelagem": "ajustada no quadril e ampla na barra",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
         "basico",
@@ -767,30 +494,512 @@
       ],
       "contexto": [
         "faculdade",
+        "shopping",
         "passeios",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans de cintura alta, ajustada no quadril e abrindo levemente até a barra, em lavagem azul-médio. Alonga a silhueta; vai bem com salto ou tênis.",
+    "imageUrl": "/catalogo/calca/calca-jeans-pantalona-lavagem-media.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-wide-leg-branca",
+    "nome": "Calça Jeans Flare Off-White com Barra Desfiada",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "flare",
+    "cor": "branco",
+    "corDetalhe": "off-white",
+    "material": "jeans",
+    "modelagem": "ajustada no quadril e ampla na barra",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "elegante"
+      ],
+      "contexto": [
+        "passeios",
+        "shopping",
+        "restaurantes",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans off-white de cintura alta, flare, com barra desfiada. Clara e versátil, ilumina looks com tons terrosos e funciona bem no verão.",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-branca.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-mom-lavagem-media",
+    "nome": "Calça Jeans Mom Azul-Médio",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "mom",
+    "cor": "jeans",
+    "corDetalhe": "azul-médio",
+    "material": "jeans",
+    "modelagem": "reta folgada",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans mom de cintura alta, folgada e reta, em lavagem azul-médio. Clássica e confortável, combina com camisetas, tênis e jaquetas.",
+    "imageUrl": "/catalogo/calca/calca-jeans-mom-lavagem-media.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-wide-leg-branca-costura-marrom",
+    "nome": "Calça Jeans Pantacourt Off-White com Pespontos Caramelo",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "pantacourt",
+    "cor": "branco",
+    "corDetalhe": "off-white com pesponto caramelo",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "cropped (acima do tornozelo)",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "elegante"
+      ],
+      "contexto": [
+        "bares",
+        "shopping",
+        "passeios",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans off-white de cintura alta, pernas amplas e barra acima do tornozelo, com pespontos caramelo. Clara e sofisticada, combina com marrom e bege.",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-branca-costura-marrom.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-reta-lavagem-clara",
+    "nome": "Calça Jeans Reta Azul-Claro",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "reta",
+    "cor": "jeans",
+    "corDetalhe": "azul-claro",
+    "material": "jeans",
+    "modelagem": "reta",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans reta de cintura alta em lavagem azul-claro, comprimento no tornozelo. Clássica e fácil de combinar, funciona com quase tudo.",
+    "imageUrl": "/catalogo/calca/calca-jeans-reta-lavagem-clara.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-lavagem-clara",
+    "nome": "Calça Jeans Wide Leg Azul-Claro Estonada",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "wide-leg",
+    "cor": "jeans",
+    "corDetalhe": "azul-claro estonado com efeito vintage",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans wide leg de cintura alta em lavagem clara estonada, com efeito vintage. Casual e despojada para faculdade e passeios.",
+    "imageUrl": "/catalogo/calca/calca-jeans-lavagem-clara.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-wide-leg-lavagem-clara",
+    "nome": "Calça Jeans Wide Leg Azul-Claro Estonada de Cintura Alta",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "wide-leg",
+    "cor": "jeans",
+    "corDetalhe": "azul-claro estonado",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans wide leg de cintura alta em lavagem azul-claro estonada. Casual e confortável, combina com camisetas, regatas e tênis.",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-clara.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-wide-leg-lavagem-escura",
+    "nome": "Calça Jeans Wide Leg Azul-Escuro",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "wide-leg",
+    "cor": "jeans",
+    "corDetalhe": "azul-escuro (índigo)",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "faculdade",
+        "shopping",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans wide leg de cintura alta em lavagem azul-escuro, com vinco marcado. A lavagem escura deixa o jeans mais arrumado, até para o trabalho.",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-escura.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-wide-leg-lavagem-media-rasgada",
+    "nome": "Calça Jeans Wide Leg Rasgada Azul-Médio",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "wide-leg",
+    "cor": "jeans",
+    "corDetalhe": "azul-médio",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": true,
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans wide leg azul-médio com rasgo no joelho, despojada e jovem. Para looks casuais com camiseta, tênis ou coturno.",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-media-rasgada.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-wide-leg-lavagem-media-com-listras",
+    "nome": "Calça Jeans Wide Leg Risca de Giz com Barra Dobrada",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "listrada",
+    "cor": "jeans",
+    "corDetalhe": "azul-médio com riscas brancas",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": true,
+    "marcante": true,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans wide leg azul-médio com riscas de giz brancas e barra larga dobrada. Peça divertida e de personalidade; pede partes de cima lisas.",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-lavagem-media-com-listras.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-wide-leg-azul",
+    "nome": "Calça Jeans Wide Leg com Recortes Azul-Médio",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "wide-leg",
+    "cor": "jeans",
+    "corDetalhe": "azul-médio",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans azul-médio de cintura alta e pernas bem amplas, com recortes curvos na lateral e barra larga. Moderna e confortável para o dia a dia.",
+    "imageUrl": "/catalogo/calca/calca-jeans-wide-leg-azul.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-com-listras",
+    "nome": "Calça Listrada Azul-Claro com Cordão",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "listrada",
+    "cor": "azul",
+    "corDetalhe": "azul-claro com listras brancas",
+    "material": "algodão leve",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": true,
+    "marcante": true,
+    "tags": {
+      "estilo": [
+        "romantico",
+        "criativo"
+      ],
+      "contexto": [
+        "passeios",
+        "shopping",
+        "faculdade"
+      ],
+      "paleta": [
+        "colorida"
+      ]
+    },
+    "descricao": "Calça leve listrada em azul-claro e branco, com cós aparente e cordão. Estilo praiano e descontraído, para dias quentes e passeios.",
+    "imageUrl": "/catalogo/calca/calca-com-listras.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-branca-barra-dobrada",
+    "nome": "Calça Pantalona Branca com Cós Dobrado",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "pantalona",
+    "cor": "branco",
+    "corDetalhe": "branco",
+    "material": "malha",
+    "modelagem": "ampla e fluida",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "romantico"
+      ],
+      "contexto": [
+        "passeios",
+        "bares",
         "shopping"
       ],
       "paleta": [
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "basica",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Calça pantalona branca de malha, com cós alto dobrado e pernas amplas e fluidas. Leve e confortável, ótima para o verão com regatas e sandálias.",
+    "imageUrl": "/catalogo/calca/calca-branca-barra-dobrada.jpg",
+    "linkCompra": null
   },
   {
-    "id": "camiseta-t-shirt-preta",
-    "nome": "Camiseta T-Shirt Preta",
-    "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/camiseta-t-shirt-preta.jpg",
+    "id": "calca-reta-preta-basica",
+    "nome": "Calça Pantalona de Cetim Preta com Cós de Elástico",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "cetim",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "cetim",
+    "modelagem": "ampla e fluida",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
-        "basico",
-        "esportivo"
+        "elegante",
+        "basico"
       ],
       "contexto": [
+        "restaurantes",
+        "bares",
+        "passeios",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça de cetim preta com cós de elástico e pernas amplas e fluidas. Confortável e com brilho sutil, vai do trabalho ao bar com regata ou camisa.",
+    "imageUrl": "/catalogo/calca/calca-reta-preta-basica.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-couro-marrom",
+    "nome": "Calça Pantalona de Couro Sintético Marrom-Chocolate",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "couro",
+    "cor": "marrom",
+    "corDetalhe": "marrom-chocolate",
+    "material": "couro sintético",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "criativo"
+      ],
+      "contexto": [
+        "bares",
+        "restaurantes",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça pantalona de cintura alta em couro sintético marrom-chocolate, com recortes na frente. Moderna e marcante sem sair dos neutros, ótima à noite.",
+    "imageUrl": "/catalogo/calca/calca-couro-marrom.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-linho-clara",
+    "nome": "Calça Pantalona de Linho Areia com Cordão",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "linho",
+    "cor": "bege",
+    "corDetalhe": "areia (bege-claro)",
+    "material": "linho",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "romantico",
+        "basico"
+      ],
+      "contexto": [
+        "passeios",
+        "restaurantes",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça pantalona de linho areia, cintura alta com cordão amarrado. Fresca e elegante, ideal para o calor; combina com branco, marrom e preto.",
+    "imageUrl": "/catalogo/calca/calca-linho-clara.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-wide-leg-marrom-costuras-brancas",
+    "nome": "Calça Wide Leg Marrom-Café com Pespontos Brancos",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "wide-leg",
+    "cor": "marrom",
+    "corDetalhe": "marrom-café com pesponto branco",
+    "material": "sarja",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "basico"
+      ],
+      "contexto": [
+        "bares",
+        "shopping",
         "faculdade",
         "passeios"
       ],
@@ -798,529 +1007,1124 @@
         "neutra"
       ]
     },
-    "linkCompra": null,
+    "descricao": "Calça wide leg de sarja marrom-café com pespontos brancos em recortes curvos. Alternativa ao jeans com ar retrô; vai bem com branco, bege e preto.",
+    "imageUrl": "/catalogo/calca/calca-wide-leg-marrom-costuras-brancas.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-reta-preta-alfaiataria",
+    "nome": "Calça de Alfaiataria Reta Preta",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "alfaiataria",
     "cor": "preto",
-    "subtipo": "basica",
+    "corDetalhe": "preto",
+    "material": "alfaiataria",
+    "modelagem": "reta",
+    "comprimento": "longa",
     "estampa": false,
-    "marcante": false
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça de alfaiataria preta de cintura alta e pernas retas e longas. Base formal para trabalho e jantares; combina com blazer, camisa e saltos.",
+    "imageUrl": "/catalogo/calca/calca-reta-preta-alfaiataria.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-reta-cinza-alfaiataria",
+    "nome": "Calça de Alfaiataria com Pregas Cinza-Mescla",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "alfaiataria",
+    "cor": "cinza",
+    "corDetalhe": "cinza-mescla",
+    "material": "alfaiataria",
+    "modelagem": "reta ampla com pregas",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça de alfaiataria cinza-mescla com pregas na frente, cintura alta e perna reta ampla. Sóbria e sofisticada para o trabalho; vai bem com preto, branco e bege.",
+    "imageUrl": "/catalogo/calca/calca-reta-cinza-alfaiataria.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-moletom-esportiva",
+    "nome": "Calça de Moletom Cinza-Mescla",
+    "categoria": "calca",
+    "tipo": "calça",
+    "subtipo": "moletom",
+    "cor": "cinza",
+    "corDetalhe": "cinza-mescla claro",
+    "material": "moletom",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "basico"
+      ],
+      "contexto": [
+        "passeios",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça de moletom cinza-mescla claro com cordão e pernas amplas. Confortável para dias tranquilos, combina com camisetas e tênis.",
+    "imageUrl": "/catalogo/calca/calca-moletom-esportiva.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "saia-curta-jeans",
+    "nome": "Saia Curta Jeans Azul-Claro",
+    "categoria": "calca",
+    "tipo": "saia",
+    "subtipo": "saia-curta",
+    "cor": "jeans",
+    "corDetalhe": "azul-claro",
+    "material": "jeans",
+    "modelagem": "reta",
+    "comprimento": "curta (mini)",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Saia jeans curta e reta em lavagem azul-claro, de cintura média. Jovem e despojada para o calor, com camisetas, regatas e tênis.",
+    "imageUrl": "/catalogo/calca/saia-curta-jeans.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "saia-longa-preta",
+    "nome": "Saia Longa Evasê Preta",
+    "categoria": "calca",
+    "tipo": "saia",
+    "subtipo": "saia-longa",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "crepe",
+    "modelagem": "evasê",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Saia longa preta de cintura alta e caimento evasê. Versátil e elegante, funciona no trabalho com camisa e à noite com blusa ajustada.",
+    "imageUrl": "/catalogo/calca/saia-longa-preta.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "saia-longa-branca-cetim",
+    "nome": "Saia Midi de Cetim Off-White",
+    "categoria": "calca",
+    "tipo": "saia",
+    "subtipo": "saia-midi",
+    "cor": "branco",
+    "corDetalhe": "off-white perolado",
+    "material": "cetim",
+    "modelagem": "evasê",
+    "comprimento": "midi",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "romantico"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Saia midi de cetim off-white perolado, com caimento enviesado e barra levemente evasê. Elegante e romântica; vai bem com blusas pretas e malhas.",
+    "imageUrl": "/catalogo/calca/saia-longa-branca-cetim.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "blusa-branca-assimetrica",
+    "nome": "Blusa Assimétrica Drapeada Off-White",
+    "categoria": "camiseta",
+    "tipo": "blusa",
+    "subtipo": "assimetrica",
+    "cor": "branco",
+    "corDetalhe": "off-white",
+    "material": "malha",
+    "modelagem": "ajustada e drapeada",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "romantico"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Blusa off-white de um ombro só, com drapeado franzido e manga curta. Elegante e feminina; combina com alfaiataria, saias e jeans escuro.",
+    "imageUrl": "/catalogo/camiseta/blusa-branca-assimetrica.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "blusa-cavada-preta",
+    "nome": "Blusa Cavada Canelada Preta",
+    "categoria": "camiseta",
+    "tipo": "blusa",
+    "subtipo": "cavada",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha canelada",
+    "modelagem": "ajustada",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "elegante"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Blusa preta cavada de malha canelada, gola canoa e corpo ajustado. Básica e arrumada; vai bem com saias, alfaiataria e jeans.",
+    "imageUrl": "/catalogo/camiseta/blusa-cavada-preta.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "blusa-cavada-vermelha",
+    "nome": "Blusa Cavada Vermelho-Cereja",
+    "categoria": "camiseta",
+    "tipo": "blusa",
+    "subtipo": "cavada",
+    "cor": "vermelho",
+    "corDetalhe": "vermelho-cereja",
+    "material": "malha canelada",
+    "modelagem": "ajustada",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "criativo"
+      ],
+      "contexto": [
+        "bares",
+        "restaurantes"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "descricao": "Blusa cavada vermelho-cereja de malha canelada, gola canoa e corpo ajustado. Ponto de cor marcante sobre preto, jeans ou branco.",
+    "imageUrl": "/catalogo/camiseta/blusa-cavada-vermelha.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "blusa-preta-assimetrica",
+    "nome": "Blusa Cropped Ombro a Ombro Preta",
+    "categoria": "camiseta",
+    "tipo": "blusa",
+    "subtipo": "ombro-a-ombro",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha",
+    "modelagem": "ajustada e drapeada",
+    "comprimento": "cropped",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "basico"
+      ],
+      "contexto": [
+        "bares",
+        "shopping",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Blusa cropped preta caída em um ombro, de malha drapeada. Moderna e despojada; combina com wide leg, saia e calças de cintura alta.",
+    "imageUrl": "/catalogo/camiseta/blusa-preta-assimetrica.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "blusa-curta-preta-colo-aberto",
+    "nome": "Blusa Cropped Preta com Decote Quadrado e Manga Bufante",
+    "categoria": "camiseta",
+    "tipo": "blusa",
+    "subtipo": "decote-quadrado",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha texturizada",
+    "modelagem": "ajustada",
+    "comprimento": "cropped",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "romantico",
+        "elegante"
+      ],
+      "contexto": [
+        "bares",
+        "restaurantes",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Blusa cropped preta ajustada, com decote quadrado e mangas curtas bufantes. Romântica e feminina; fica ótima com calças e saias de cintura alta.",
+    "imageUrl": "/catalogo/camiseta/blusa-curta-preta-colo-aberto.jpg",
+    "linkCompra": null
   },
   {
     "id": "body-preto-basico",
-    "nome": "Body Preto Básico",
+    "nome": "Body Preto de Manga Longa com Decote Quadrado",
     "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/body-preto-basico.jpg",
-    "tags": {
-      "estilo": [
-        "basico"
-      ],
-      "contexto": [
-        "faculdade",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "preto",
+    "tipo": "body",
     "subtipo": "body",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha",
+    "modelagem": "ajustada",
+    "comprimento": "regular",
     "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "camiseta-t-shirt-marrom",
-    "nome": "Camiseta T-Shirt Marrom",
-    "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/camiseta-t-shirt-marrom.jpg",
+    "marcante": false,
     "tags": {
       "estilo": [
         "basico",
-        "esportivo"
+        "elegante"
       ],
       "contexto": [
         "faculdade",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "marrom",
-    "subtipo": "basica",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "camiseta-listrada-branca",
-    "nome": "Camiseta Listrada Branca",
-    "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/camiseta-listrada-branca.jpg",
-    "tags": {
-      "estilo": [
-        "tradicional"
-      ],
-      "contexto": [
-        "restaurantes",
-        "shopping"
-      ],
-      "paleta": [
-        "contraste"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "listrada",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "camiseta-estampada-kingdom-verde",
-    "nome": "Camiseta Estampada Verde",
-    "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/camiseta-estampada-kingdom-verde.jpg",
-    "tags": {
-      "estilo": [
-        "criativo"
-      ],
-      "contexto": [
-        "bares",
-        "shopping"
-      ],
-      "paleta": [
-        "colorida"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "verde",
-    "subtipo": "estampada",
-    "estampa": true,
-    "marcante": true
-  },
-  {
-    "id": "camiseta-estampada-cerejas-bege",
-    "nome": "Camiseta com Estampa de Cerejas Bege",
-    "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/camiseta-estampada-cerejas-bege.jpg",
-    "tags": {
-      "estilo": [
-        "romantico",
-        "esportivo"
-      ],
-      "contexto": [
-        "faculdade",
+        "passeios",
+        "trabalho",
         "bares"
       ],
       "paleta": [
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "bege",
-    "subtipo": "estampada",
-    "estampa": true,
-    "marcante": true
+    "descricao": "Body preto ajustado de manga longa e decote quadrado. Fica bem preso por dentro de calças e saias de cintura alta; vai do dia à noite.",
+    "imageUrl": "/catalogo/camiseta/body-preto-basico.jpg",
+    "linkCompra": null
   },
   {
-    "id": "top-tomara-que-caia-bege-romantico",
-    "nome": "Top Tomara que Caia Bege Romantico",
+    "id": "camiseta-preta-time-oversize",
+    "nome": "Camisa de Time Oversize Preta",
     "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/top-tomara-que-caia-bege-romantico.jpg",
+    "tipo": "camiseta",
+    "subtipo": "camisa-de-time",
+    "cor": "preto",
+    "corDetalhe": "preto com detalhes brancos",
+    "material": "poliéster (dry-fit)",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "criativo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camisa de time oversize preta com vivos e letreiro brancos, estilo blokecore. Despojada; combina com jeans, saia curta e tênis retrô.",
+    "imageUrl": "/catalogo/camiseta/camiseta-preta-time-oversize.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camiseta-vermelha-time-oversize",
+    "nome": "Camisa de Time Retrô Vinho com Gola Polo Creme",
+    "categoria": "camiseta",
+    "tipo": "camiseta",
+    "subtipo": "camisa-de-time",
+    "cor": "vermelho",
+    "corDetalhe": "vinho com gola e faixas creme",
+    "material": "poliéster (dry-fit)",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares"
+      ],
+      "paleta": [
+        "colorida",
+        "contraste"
+      ]
+    },
+    "descricao": "Camisa de time retrô vinho, com gola polo e faixas creme nas mangas e letreiro bordado. Ponto de cor esportivo; vai com jeans e tênis.",
+    "imageUrl": "/catalogo/camiseta/camiseta-vermelha-time-oversize.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camiseta-branca-basica",
+    "nome": "Camiseta Básica Branca",
+    "categoria": "camiseta",
+    "tipo": "camiseta",
+    "subtipo": "basica",
+    "cor": "branco",
+    "corDetalhe": "branco",
+    "material": "malha de algodão",
+    "modelagem": "ajustada",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camiseta branca básica de malha de algodão, gola careca e manga curta. Peça-base que combina com tudo: jeans, alfaiataria e saias.",
+    "imageUrl": "/catalogo/camiseta/camiseta-branca-basica.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camiseta-t-shirt-marrom",
+    "nome": "Camiseta Básica Marrom-Café Ajustada",
+    "categoria": "camiseta",
+    "tipo": "camiseta",
+    "subtipo": "basica",
+    "cor": "marrom",
+    "corDetalhe": "marrom-café",
+    "material": "malha",
+    "modelagem": "ajustada",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camiseta marrom-café básica e ajustada, gola careca e manga curta. Alternativa quente ao preto; combina com jeans, bege e branco.",
+    "imageUrl": "/catalogo/camiseta/camiseta-t-shirt-marrom.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camiseta-t-shirt-preta",
+    "nome": "Camiseta Básica Preta Ajustada",
+    "categoria": "camiseta",
+    "tipo": "camiseta",
+    "subtipo": "basica",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha",
+    "modelagem": "ajustada",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camiseta preta básica e ajustada ao corpo, gola careca e manga curta. Curinga para looks casuais e para arrumar com saia ou alfaiataria.",
+    "imageUrl": "/catalogo/camiseta/camiseta-t-shirt-preta.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camiseta-t-shirt-com-botoes-marrom",
+    "nome": "Camiseta Henley Marrom-Café com Botões",
+    "categoria": "camiseta",
+    "tipo": "camiseta",
+    "subtipo": "henley",
+    "cor": "marrom",
+    "corDetalhe": "marrom-café",
+    "material": "malha canelada",
+    "modelagem": "ajustada",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camiseta henley marrom-café ajustada, de malha canelada, com carcela de botões na gola. Básica com charme; combina com jeans e tons terrosos.",
+    "imageUrl": "/catalogo/camiseta/camiseta-t-shirt-com-botoes-marrom-fundo-branco.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camiseta-estampada-cerejas-bege",
+    "nome": "Camiseta Off-White com Estampa de Cerejas",
+    "categoria": "camiseta",
+    "tipo": "camiseta",
+    "subtipo": "estampada",
+    "cor": "bege",
+    "corDetalhe": "off-white com cerejas vermelhas",
+    "material": "malha de algodão",
+    "modelagem": "reta",
+    "comprimento": "regular",
+    "estampa": true,
+    "marcante": true,
     "tags": {
       "estilo": [
         "romantico",
         "criativo"
       ],
       "contexto": [
+        "faculdade",
+        "passeios",
         "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camiseta off-white de corte reto com estampa de cerejas vermelhas e laço no centro. Fofa e romântica; combina com jeans e saias.",
+    "imageUrl": "/catalogo/camiseta/camiseta-estampada-cerejas-bege.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camiseta-estampada-kingdom-verde",
+    "nome": "Camiseta Oversize Verde Estonada com Estampa Floral",
+    "categoria": "camiseta",
+    "tipo": "camiseta",
+    "subtipo": "estampada",
+    "cor": "verde",
+    "corDetalhe": "verde-musgo estonado com estampa creme",
+    "material": "malha de algodão",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": true,
+    "marcante": true,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
         "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "bege",
-    "subtipo": "top",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "camiseta-preta-time-oversize",
-    "nome": "Camiseta Preta Time Oversize",
-    "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/camiseta-preta-time-oversize.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "esportivo"
-      ],
-      "contexto": [
-        "faculdade",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "oversize",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "camiseta-vermelha-time-oversize",
-    "nome": "Camiseta Vermelha Time Oversize",
-    "categoria": "camiseta",
-    "imageUrl": "/catalogo/camiseta/camiseta-vermelha-time-oversize.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "esportivo"
-      ],
-      "contexto": [
-        "faculdade",
+        "bares",
         "passeios"
       ],
       "paleta": [
         "colorida"
       ]
     },
-    "linkCompra": null,
-    "cor": "vermelho",
-    "subtipo": "oversize",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Camiseta oversize verde-musgo estonada, com estampa floral creme e frase em inglês. Estilo streetwear; pede calças neutras e tênis.",
+    "imageUrl": "/catalogo/camiseta/camiseta-estampada-kingdom-verde.jpg",
+    "linkCompra": null
   },
   {
-    "id": "casaco-blazer-preto",
-    "nome": "Blazer Preto Estruturado",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/casaco-blazer-preto.jpg",
+    "id": "camiseta-listrada-branca",
+    "nome": "Camiseta de Manga Longa Listrada Off-White e Preta",
+    "categoria": "camiseta",
+    "tipo": "camiseta",
+    "subtipo": "listrada",
+    "cor": "branco",
+    "corDetalhe": "off-white com listras pretas finas",
+    "material": "malha de algodão",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
-        "elegante",
+        "basico",
         "tradicional"
       ],
       "contexto": [
-        "trabalho",
+        "faculdade",
+        "passeios",
+        "shopping",
         "restaurantes"
       ],
       "paleta": [
-        "neutra"
+        "neutra",
+        "contraste"
       ]
     },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "blazer",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Camiseta oversize de manga longa off-white com listras pretas finas, estilo navy clássico. Atemporal; fica ótima com jeans e alfaiataria.",
+    "imageUrl": "/catalogo/camiseta/camiseta-listrada-branca.jpg",
+    "linkCompra": null
   },
   {
-    "id": "sobretudo-bege-tradicional",
-    "nome": "Sobretudo Bege Tradicional",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/sobretudo-bege-tradicional.jpg",
-    "tags": {
-      "estilo": [
-        "elegante",
-        "tradicional"
-      ],
-      "contexto": [
-        "trabalho",
-        "restaurantes",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "bege",
-    "subtipo": "sobretudo",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "camisa-branca-tradicional",
-    "nome": "Camisa Branca Tradicional",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/camisa-branca-tradicional.jpg",
-    "tags": {
-      "estilo": [
-        "elegante",
-        "tradicional",
-        "basico"
-      ],
-      "contexto": [
-        "trabalho",
-        "restaurantes",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
+    "id": "regata-branca",
+    "nome": "Regata de Alcinha Branca",
+    "categoria": "camiseta",
+    "tipo": "regata",
+    "subtipo": "regata",
     "cor": "branco",
-    "subtipo": "camisa",
+    "corDetalhe": "branco",
+    "material": "malha",
+    "modelagem": "ajustada",
+    "comprimento": "regular",
     "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "casaco-couro-preto",
-    "nome": "Casaco de Couro Preto",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/casaco-couro-preto.jpg",
+    "marcante": false,
     "tags": {
       "estilo": [
-        "elegante",
-        "tradicional",
         "basico"
       ],
       "contexto": [
-        "restaurantes",
+        "faculdade",
         "passeios",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Regata branca de alcinhas finas e corpo ajustado. Básica de verão; usada sozinha ou por baixo de camisas, cardigãs e blazers.",
+    "imageUrl": "/catalogo/camiseta/regata-branca.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "regata-preta",
+    "nome": "Regata de Alcinha Preta com Franzido",
+    "categoria": "camiseta",
+    "tipo": "regata",
+    "subtipo": "regata",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha",
+    "modelagem": "ajustada",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "romantico"
+      ],
+      "contexto": [
         "bares",
+        "passeios",
         "faculdade"
       ],
       "paleta": [
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "couro",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Regata preta de alcinhas finas, decote em V com franzido no centro e corpo ajustado. Simples e sensual; vai do jeans à saia de cetim.",
+    "imageUrl": "/catalogo/camiseta/regata-preta.jpg",
+    "linkCompra": null
   },
   {
-    "id": "sueter-listrado-meio-ziper",
-    "nome": "Suéter listrado com meio zíper",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/sueter-listrado-meio-ziper.jpg",
+    "id": "top-tomara-que-caia-bege-romantico",
+    "nome": "Top Tomara que Caia Off-White com Laço e Babados",
+    "categoria": "camiseta",
+    "tipo": "top",
+    "subtipo": "top",
+    "cor": "branco",
+    "corDetalhe": "off-white",
+    "material": "tecido leve com renda",
+    "modelagem": "ajustada no busto e evasê",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": true,
     "tags": {
       "estilo": [
         "romantico",
-        "tradicional"
-      ],
-      "contexto": [
-        "restaurantes",
-        "passeios",
-        "shopping",
-        "faculdade"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "sueter",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "casaco-cardigan-bege-longo-tradicional",
-    "nome": "Cardigan Bege Largo Tradicional",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/casaco-cardigan-bege-longo-tradicional.jpg",
-    "tags": {
-      "estilo": [
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "passeios",
-        "bares",
-        "restaurantes"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "bege",
-    "subtipo": "cardigan-longo",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "casaco-cardigan-bege-curto-basico",
-    "nome": "Cardigan Bege Curto Básico",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/casaco-cardigan-bege-curto-basico.jpg",
-    "tags": {
-      "estilo": [
-        "basico"
-      ],
-      "contexto": [
-        "faculdade",
-        "passeios",
-        "bares",
-        "restaurantes"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "bege",
-    "subtipo": "cardigan-curto",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "casaco-jeans-lavagem-clara",
-    "nome": "Jeans com Lavagem Clara",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/casaco-jeans-lavagem-clara.jpg",
-    "tags": {
-      "estilo": [
-        "basico"
-      ],
-      "contexto": [
-        "faculdade",
-        "passeios",
-        "bares",
-        "restaurantes"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "jeans",
-    "subtipo": "jeans",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "casaco-corta-vento-esportivo",
-    "nome": "Jaqueta Corta-Vento Esportiva",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/casaco-corta-vento-esportivo.jpg",
-    "tags": {
-      "estilo": [
-        "esportivo"
-      ],
-      "contexto": [
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "corta-vento",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "casaco-azul-bege",
-    "nome": "Casaco Azul com Bege",
-    "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/casaco-azul-bege.jpg",
-    "tags": {
-      "estilo": [
         "criativo"
       ],
       "contexto": [
         "bares",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Top tomara que caia off-white com bojo, laço grande no busto, renda e babados na barra. Muito romântico; pede calças e saias lisas.",
+    "imageUrl": "/catalogo/camiseta/top-tomara-que-caia-bege-romantico.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "casaco-blazer-preto",
+    "nome": "Blazer Preto com Mangas Franzidas",
+    "categoria": "casaco",
+    "tipo": "blazer",
+    "subtipo": "blazer",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "crepe de alfaiataria",
+    "modelagem": "reta",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Blazer preto de lapela xale, sem botões e com mangas franzidas até o cotovelo. Arruma qualquer look, do jeans à alfaiataria.",
+    "imageUrl": "/catalogo/casaco/casaco-blazer-preto.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camisa-branca-tradicional",
+    "nome": "Camisa Branca Oversize de Algodão",
+    "categoria": "casaco",
+    "tipo": "camisa",
+    "subtipo": "camisa",
+    "cor": "branco",
+    "corDetalhe": "branco",
+    "material": "algodão (tricoline)",
+    "modelagem": "oversize",
+    "comprimento": "alongada",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "passeios",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camisa branca oversize de tricoline, com botões e barra arredondada. Usada fechada ou aberta como sobreposição; base de muitos looks.",
+    "imageUrl": "/catalogo/casaco/camisa-branca-tradicional.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camisa-branca",
+    "nome": "Camisa de Linho Branca Oversize com Bolso",
+    "categoria": "casaco",
+    "tipo": "camisa",
+    "subtipo": "camisa-linho",
+    "cor": "branco",
+    "corDetalhe": "branco",
+    "material": "linho",
+    "modelagem": "oversize",
+    "comprimento": "alongada",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "romantico"
+      ],
+      "contexto": [
+        "passeios",
+        "faculdade",
+        "shopping",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camisa de linho branca oversize, com bolso no peito e mangas para dobrar. Fresca e despojada; usada aberta sobre regatas ou fechada com saias.",
+    "imageUrl": "/catalogo/casaco/camisa-branca.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "cardigan-lacos-romantico",
+    "nome": "Cardigã Cropped Trançado Azul-Acinzentado com Laços Pretos",
+    "categoria": "casaco",
+    "tipo": "cardigã",
+    "subtipo": "cardigan-lacos",
+    "cor": "azul",
+    "corDetalhe": "azul-acinzentado claro",
+    "material": "tricô trançado",
+    "modelagem": "ampla com mangas bufantes",
+    "comprimento": "cropped",
+    "estampa": false,
+    "marcante": true,
+    "tags": {
+      "estilo": [
+        "romantico"
+      ],
+      "contexto": [
+        "passeios",
+        "bares",
+        "faculdade",
         "shopping"
       ],
       "paleta": [
         "colorida",
-        "colorida"
+        "contraste"
       ]
     },
-    "linkCompra": null,
-    "cor": "azul",
-    "subtipo": "jaqueta",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Cardigã cropped de tricô trançado azul-acinzentado claro, com mangas bufantes e laços pretos no lugar dos botões. Muito romântico; pede peças lisas.",
+    "imageUrl": "/catalogo/casaco/cardigan-lacos-romantico.jpg",
+    "linkCompra": null
   },
   {
-    "id": "cardigan-lacos-romantico",
-    "nome": "Cardigan com Laços Romântico",
+    "id": "casaco-cardigan-bege-curto-basico",
+    "nome": "Cardigã Curto Canelado Creme com Botões",
     "categoria": "casaco",
-    "imageUrl": "/catalogo/casaco/cardigan-lacos-romantico.jpg",
+    "tipo": "cardigã",
+    "subtipo": "cardigan-curto",
+    "cor": "bege",
+    "corDetalhe": "creme",
+    "material": "tricô canelado",
+    "modelagem": "ampla com mangas bufantes",
+    "comprimento": "cropped",
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
+        "basico",
         "romantico"
       ],
       "contexto": [
+        "faculdade",
         "passeios",
+        "bares",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Cardigã curto de tricô canelado creme, decote em V, botões e mangas bufantes. Delicado; fica lindo com calças de cintura alta e vestidos.",
+    "imageUrl": "/catalogo/casaco/casaco-cardigan-bege-curto-basico.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "casaco-cardigan-bege-longo-tradicional",
+    "nome": "Cardigã Longo Aberto Creme",
+    "categoria": "casaco",
+    "tipo": "cardigã",
+    "subtipo": "cardigan-longo",
+    "cor": "bege",
+    "corDetalhe": "creme",
+    "material": "tricô",
+    "modelagem": "oversize",
+    "comprimento": "longo",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Cardigã longo de tricô creme, aberto e sem botões, com bolsos. Aconchegante e fácil de sobrepor a camisetas, regatas e vestidos.",
+    "imageUrl": "/catalogo/casaco/casaco-cardigan-bege-longo-tradicional.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "casaco-couro-preto",
+    "nome": "Jaqueta Bomber de Couro Sintético Preta",
+    "categoria": "casaco",
+    "tipo": "jaqueta",
+    "subtipo": "couro",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "couro sintético",
+    "modelagem": "oversize com elástico na barra",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo",
+        "elegante"
+      ],
+      "contexto": [
+        "restaurantes",
+        "passeios",
+        "bares",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Jaqueta bomber oversize de couro sintético preto, com gola, zíper e barra com elástico. Dá atitude a looks simples, do dia à noite.",
+    "imageUrl": "/catalogo/casaco/casaco-couro-preto.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "casaco-azul-bege",
+    "nome": "Jaqueta Corta-Vento Azul-Marinho e Creme",
+    "categoria": "casaco",
+    "tipo": "jaqueta",
+    "subtipo": "corta-vento",
+    "cor": "azul",
+    "corDetalhe": "azul-marinho com recortes creme",
+    "material": "nylon",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "passeios",
+        "faculdade",
+        "shopping",
         "bares"
       ],
       "paleta": [
         "contraste"
       ]
     },
-    "linkCompra": null,
-    "cor": "cinza",
-    "subtipo": "cardigan",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Jaqueta corta-vento oversize azul-marinho com recortes creme, gola alta e zíper. Retrô e esportiva, para dias de vento com jeans e tênis.",
+    "imageUrl": "/catalogo/casaco/casaco-azul-bege.jpg",
+    "linkCompra": null
   },
   {
-    "id": "tenis-branco-casual",
-    "nome": "Tênis Branco Casual",
-    "categoria": "tenis",
-    "imageUrl": "/catalogo/tenis/tenis-branco-casual.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "casual",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "tenis-preto-casual",
-    "nome": "Tênis Preto Casual",
-    "categoria": "tenis",
-    "imageUrl": "/catalogo/tenis/tenis-preto-casual.jpg",
-    "tags": {
-      "estilo": [
-        "basico",
-        "tradicional"
-      ],
-      "contexto": [
-        "faculdade",
-        "shopping",
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
+    "id": "casaco-corta-vento-esportivo",
+    "nome": "Jaqueta Esportiva Preta com Listras Brancas",
+    "categoria": "casaco",
+    "tipo": "jaqueta",
+    "subtipo": "jaqueta-esportiva",
     "cor": "preto",
-    "subtipo": "casual",
+    "corDetalhe": "preto com listras brancas",
+    "material": "poliéster",
+    "modelagem": "reta",
+    "comprimento": "regular",
     "estampa": false,
-    "marcante": false
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo"
+      ],
+      "contexto": [
+        "passeios",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Jaqueta esportiva preta de gola alta e zíper, com três listras brancas nas mangas. Estilo retrô esportivo; combina com jeans e tênis.",
+    "imageUrl": "/catalogo/casaco/casaco-corta-vento-esportivo.jpg",
+    "linkCompra": null
   },
   {
-    "id": "mocassim-preto-basico",
-    "nome": "Mocassim Preto",
-    "categoria": "tenis",
-    "imageUrl": "/catalogo/tenis/mocassim-preto-basico.jpg",
+    "id": "casaco-jeans-lavagem-clara",
+    "nome": "Jaqueta Jeans Oversize Azul-Claro",
+    "categoria": "casaco",
+    "tipo": "jaqueta",
+    "subtipo": "jeans",
+    "cor": "jeans",
+    "corDetalhe": "azul-claro",
+    "material": "jeans",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Jaqueta jeans oversize em lavagem azul-claro, com bolsos no peito e leve desgaste. Clássico casual sobre vestidos, camisetas e calças escuras.",
+    "imageUrl": "/catalogo/casaco/casaco-jeans-lavagem-clara.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "jaqueta-couro-marrom",
+    "nome": "Jaqueta Motociclista de Couro Sintético Marrom-Café",
+    "categoria": "casaco",
+    "tipo": "jaqueta",
+    "subtipo": "couro",
+    "cor": "marrom",
+    "corDetalhe": "marrom-café",
+    "material": "couro sintético",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "basico"
+      ],
+      "contexto": [
+        "bares",
+        "passeios",
+        "faculdade",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Jaqueta motociclista oversize de couro sintético marrom-café, com zíper transversal e cinto na barra. Atitude com tom terroso; vai com jeans e preto.",
+    "imageUrl": "/catalogo/casaco/jaqueta-couro-marrom.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "sobretudo-bege-tradicional",
+    "nome": "Sobretudo Longo Areia com Faixa",
+    "categoria": "casaco",
+    "tipo": "sobretudo",
+    "subtipo": "sobretudo",
+    "cor": "bege",
+    "corDetalhe": "areia claro",
+    "material": "lã",
+    "modelagem": "reta com faixa na cintura",
+    "comprimento": "longo",
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
         "elegante",
@@ -1328,96 +2132,223 @@
       ],
       "contexto": [
         "trabalho",
-        "restaurantes"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "mocassim",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "tenis-performance-esportivo",
-    "nome": "Tênis Esportivo Performance",
-    "categoria": "tenis",
-    "imageUrl": "/catalogo/tenis/tenis-performance-esportivo.jpg",
-    "tags": {
-      "estilo": [
-        "esportivo"
-      ],
-      "contexto": [
+        "restaurantes",
         "passeios"
       ],
       "paleta": [
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "azul",
-    "subtipo": "esportivo",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Sobretudo longo de lã areia claro, com lapela larga e faixa para amarrar na cintura. Clássico de inverno, elegante sobre qualquer look.",
+    "imageUrl": "/catalogo/casaco/sobretudo-bege-tradicional.jpg",
+    "linkCompra": null
   },
   {
-    "id": "tenis-colorido",
-    "nome": "Tênis Colorido",
+    "id": "sueter-listrado-meio-ziper",
+    "nome": "Suéter Off-White Listrado Azul-Marinho com Meio Zíper",
+    "categoria": "casaco",
+    "tipo": "suéter",
+    "subtipo": "sueter",
+    "cor": "branco",
+    "corDetalhe": "off-white com listras azul-marinho",
+    "material": "tricô",
+    "modelagem": "ampla",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "restaurantes",
+        "passeios",
+        "shopping",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra",
+        "contraste"
+      ]
+    },
+    "descricao": "Suéter de tricô off-white com listras azul-marinho, gola alta com meio zíper. Clássico e aconchegante para dias frios, com jeans ou alfaiataria.",
+    "imageUrl": "/catalogo/casaco/sueter-listrado-meio-ziper.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "sobretudo-bege-cropped",
+    "nome": "Trench Coat Curto Bege-Areia com Faixa",
+    "categoria": "casaco",
+    "tipo": "trench coat",
+    "subtipo": "trench-curto",
+    "cor": "bege",
+    "corDetalhe": "bege-areia",
+    "material": "gabardine",
+    "modelagem": "reta com faixa na cintura",
+    "comprimento": "curto",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "passeios",
+        "restaurantes",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Trench coat curto de gabardine bege-areia, trespassado, com dragonas e faixa na cintura. Clássico em versão moderna, ótimo na meia-estação.",
+    "imageUrl": "/catalogo/casaco/sobretudo-bege-cropped.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "coturno-preto",
+    "nome": "Coturno Tratorado Preto",
     "categoria": "tenis",
-    "imageUrl": "/catalogo/tenis/tenis-colorido.jpg",
+    "tipo": "bota",
+    "subtipo": "bota",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "couro sintético",
+    "modelagem": "cano médio",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
         "criativo",
-        "romantico"
+        "basico"
       ],
       "contexto": [
+        "faculdade",
+        "passeios",
         "bares",
         "shopping"
       ],
       "paleta": [
-        "colorida"
+        "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "verde",
-    "subtipo": "colorido",
-    "estampa": false,
-    "marcante": true
+    "descricao": "Coturno preto de cadarço, cano médio e sola tratorada. Dá atitude a vestidos, saias e jeans; ótimo para dias frios.",
+    "imageUrl": "/catalogo/tenis/coturno-preto.jpg",
+    "linkCompra": null
   },
   {
-    "id": "tenis-azul-branco",
-    "nome": "Tênis Azul com branco",
+    "id": "mocassim-preto-basico",
+    "nome": "Mocassim Tratorado Preto",
     "categoria": "tenis",
-    "imageUrl": "/catalogo/tenis/tenis-azul-branco.jpg",
+    "tipo": "mocassim",
+    "subtipo": "mocassim",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "couro sintético",
+    "modelagem": "sola tratorada",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
-        "criativo",
-        "romantico"
+        "elegante",
+        "tradicional",
+        "criativo"
       ],
       "contexto": [
-        "bares",
-        "shopping"
+        "trabalho",
+        "restaurantes",
+        "faculdade"
       ],
       "paleta": [
-        "colorida"
+        "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "azul",
-    "subtipo": "colorido",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Mocassim preto de sola tratorada alta. Arruma looks com alfaiataria, saias e jeans sem abrir mão do conforto.",
+    "imageUrl": "/catalogo/tenis/mocassim-preto-basico.jpg",
+    "linkCompra": null
   },
   {
-    "id": "vestido-midi-preto",
-    "nome": "Vestido Midi Preto",
-    "categoria": "vestido",
-    "imageUrl": "/catalogo/vestido/vestido-midi-preto.jpg",
+    "id": "salto-marrom",
+    "nome": "Mule de Salto Marrom-Café",
+    "categoria": "tenis",
+    "tipo": "mule",
+    "subtipo": "mule",
+    "cor": "marrom",
+    "corDetalhe": "marrom-café",
+    "material": "couro",
+    "modelagem": "salto médio fino",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
         "elegante"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Mule de couro marrom-café com tira larga, bico quadrado e salto médio fino. Sofisticado e fácil de calçar; vai com alfaiataria e vestidos.",
+    "imageUrl": "/catalogo/tenis/salto-marrom.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "salto-branco",
+    "nome": "Sandália de Salto Fino Off-White com Tiras",
+    "categoria": "tenis",
+    "tipo": "sandália",
+    "subtipo": "sandalia-salto",
+    "cor": "branco",
+    "corDetalhe": "off-white",
+    "material": "couro sintético",
+    "modelagem": "salto alto fino",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "romantico"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Sandália de tiras finas off-white, salto alto fino e tira no tornozelo. Delicada e elegante para jantares e festas.",
+    "imageUrl": "/catalogo/tenis/salto-branco.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "salto-preto",
+    "nome": "Scarpin Slingback de Verniz Preto",
+    "categoria": "tenis",
+    "tipo": "scarpin",
+    "subtipo": "scarpin",
+    "cor": "preto",
+    "corDetalhe": "preto brilhante",
+    "material": "couro sintético envernizado",
+    "modelagem": "salto médio fino",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
       ],
       "contexto": [
         "trabalho",
@@ -1428,17 +2359,458 @@
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "midi",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Scarpin slingback de verniz preto, bico fino e salto médio fino. Clássico e elegante para trabalho e jantares.",
+    "imageUrl": "/catalogo/tenis/salto-preto.jpg",
+    "linkCompra": null
   },
   {
-    "id": "vestido-midi-vermelho",
-    "nome": "Vestido Midi Vermelho",
+    "id": "tenis-branco-casual",
+    "nome": "Tênis Branco de Couro Cano Baixo",
+    "categoria": "tenis",
+    "tipo": "tênis",
+    "subtipo": "casual",
+    "cor": "branco",
+    "corDetalhe": "branco",
+    "material": "couro",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis branco de couro, cano baixo e sola levemente alta. O calçado mais versátil: combina com jeans, vestidos, saias e alfaiataria.",
+    "imageUrl": "/catalogo/tenis/tenis-branco-casual.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "tenis-azul-branco",
+    "nome": "Tênis Chunky Azul-Claro e Branco",
+    "categoria": "tenis",
+    "tipo": "tênis",
+    "subtipo": "chunky",
+    "cor": "azul",
+    "corDetalhe": "azul-claro e branco",
+    "material": "couro sintético",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "colorida"
+      ]
+    },
+    "descricao": "Tênis chunky branco com recortes azul-claro, estilo anos 2000. Divertido e jovem; combina com jeans claros e peças brancas.",
+    "imageUrl": "/catalogo/tenis/tenis-azul-branco.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "tenis-preto-casual",
+    "nome": "Tênis Preto de Couro com Sola Branca",
+    "categoria": "tenis",
+    "tipo": "tênis",
+    "subtipo": "casual",
+    "cor": "preto",
+    "corDetalhe": "preto com sola branca",
+    "material": "couro",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis casual de couro preto com detalhes em camurça e sola branca alta. Discreto e confortável para a rotina.",
+    "imageUrl": "/catalogo/tenis/tenis-preto-casual.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "tenis-azul-marinho-branco",
+    "nome": "Tênis Retrô Azul-Marinho com Listras Brancas",
+    "categoria": "tenis",
+    "tipo": "tênis",
+    "subtipo": "retro",
+    "cor": "azul",
+    "corDetalhe": "azul-marinho com listras brancas e sola marrom",
+    "material": "couro e camurça",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "descricao": "Tênis retrô azul-marinho com listras brancas e sola marrom. Quase neutro, dá um toque de cor discreto a looks com jeans e branco.",
+    "imageUrl": "/catalogo/tenis/tenis-azul-marinho-branco.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "tenis-branco-preto",
+    "nome": "Tênis Retrô Branco com Listras Pretas",
+    "categoria": "tenis",
+    "tipo": "tênis",
+    "subtipo": "retro",
+    "cor": "branco",
+    "corDetalhe": "branco com listras pretas, camurça cinza e sola caramelo",
+    "material": "couro e camurça",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis retrô branco com listras pretas, detalhe de camurça cinza e sola caramelo. Versátil e na moda; combina com jeans, saias e vestidos.",
+    "imageUrl": "/catalogo/tenis/tenis-branco-preto.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "tenis-colorido",
+    "nome": "Tênis Retrô Verde com Listras Creme",
+    "categoria": "tenis",
+    "tipo": "tênis",
+    "subtipo": "retro",
+    "cor": "verde",
+    "corDetalhe": "verde-escuro com listras creme e sola marrom",
+    "material": "couro e camurça",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "colorida"
+      ]
+    },
+    "descricao": "Tênis retrô de camurça verde-escuro com listras creme e sola marrom. Ponto de cor que combina com jeans, bege e branco.",
+    "imageUrl": "/catalogo/tenis/tenis-colorido.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "tenis-performance-esportivo",
+    "nome": "Tênis de Corrida Branco e Prata",
+    "categoria": "tenis",
+    "tipo": "tênis",
+    "subtipo": "corrida",
+    "cor": "branco",
+    "corDetalhe": "branco com prata e cinza",
+    "material": "tela e sintético",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "basico"
+      ],
+      "contexto": [
+        "passeios",
+        "faculdade",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis de corrida branco com detalhes prata e cinza, solado robusto e estilo chunky. Confortável para caminhar e para looks esportivos.",
+    "imageUrl": "/catalogo/tenis/tenis-performance-esportivo.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-curto-preto-fechado",
+    "nome": "Vestido Curto Preto Sem Mangas com Decote Canoa",
     "categoria": "vestido",
-    "imageUrl": "/catalogo/vestido/vestido-midi-vermelho.jpg",
+    "tipo": "vestido",
+    "subtipo": "curto",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha encorpada",
+    "modelagem": "ajustada com saia evasê",
+    "comprimento": "curto",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Vestido curto preto sem mangas, decote canoa, cintura franzida e saia evasê. Pretinho clássico; com blazer vai até para o trabalho.",
+    "imageUrl": "/catalogo/vestido/vestido-curto-preto-fechado.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-manga-longa-curto-preto",
+    "nome": "Vestido Curto Preto com Mangas Longas Flare",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "curto",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha",
+    "modelagem": "ajustada com saia evasê",
+    "comprimento": "curto",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Vestido curto preto de malha, gola careca, mangas longas flare e saia evasê. Elegante e fácil de usar no frio, com meia-calça e bota.",
+    "imageUrl": "/catalogo/vestido/vestido-manga-longa-curto-preto.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-curto-alcinha-preto",
+    "nome": "Vestido Curto de Cetim Preto com Alcinhas e Franzido",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "curto",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "cetim",
+    "modelagem": "ajustada no busto e evasê",
+    "comprimento": "curto",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "romantico"
+      ],
+      "contexto": [
+        "bares",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Vestido curto de cetim preto, alcinhas finas, busto franzido e saia levemente evasê. Pretinho básico para a noite, com salto ou coturno.",
+    "imageUrl": "/catalogo/vestido/vestido-curto-alcinha-preto-alcinha.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-manga-longa-curto-branco",
+    "nome": "Vestido Curto de Tricô Off-White com Mangas Flare",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "curto",
+    "cor": "branco",
+    "corDetalhe": "off-white",
+    "material": "tricô",
+    "modelagem": "ajustada",
+    "comprimento": "curto",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "romantico",
+        "elegante"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Vestido curto de tricô fino off-white, decote canoa e mangas longas flare. Delicado e aconchegante, ótimo para noites frescas.",
+    "imageUrl": "/catalogo/vestido/vestido-manga-longa-curto-branco.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-esportivo-confortavel",
+    "nome": "Vestido Esportivo Preto Sem Mangas com Gola",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "esportivo",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "poliéster (dry-fit)",
+    "modelagem": "evasê",
+    "comprimento": "curto",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "basico"
+      ],
+      "contexto": [
+        "passeios",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Vestido esportivo preto sem mangas, com gola e saia evasê curta, estilo tenista. Confortável para dias ativos, com tênis.",
+    "imageUrl": "/catalogo/vestido/vestido-esportivo-confortavel.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-branco-marrom-romantico",
+    "nome": "Vestido Longo Frente-Única Branco com Bordado de Contas",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "frente-unica",
+    "cor": "branco",
+    "corDetalhe": "branco com contas marrons",
+    "material": "algodão",
+    "modelagem": "evasê em camadas",
+    "comprimento": "longo",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "romantico"
+      ],
+      "contexto": [
+        "passeios",
+        "bares",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Vestido longo branco frente-única, com bordado de contas marrons no decote e na cintura e saia em camadas. Romântico e boho, perfeito para o verão.",
+    "imageUrl": "/catalogo/vestido/vestido-branco-marrom-romantico.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-branco-romantico",
+    "nome": "Vestido Longo Off-White Tomara que Caia com Mangas Bufantes",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "tomara-que-caia",
+    "cor": "branco",
+    "corDetalhe": "off-white",
+    "material": "tafetá",
+    "modelagem": "corpo ajustado e saia godê",
+    "comprimento": "longo",
+    "estampa": false,
+    "marcante": true,
+    "tags": {
+      "estilo": [
+        "romantico",
+        "elegante"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Vestido longo off-white de tafetá, decote drapeado com mangas bufantes caídas e saia godê volumosa. Muito romântico, para eventos especiais.",
+    "imageUrl": "/catalogo/vestido/vestido-branco-romantico.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-midi-preto",
+    "nome": "Vestido Longo Ombro a Ombro Preto com Fenda",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "longo",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha encorpada",
+    "modelagem": "ajustada (sereia)",
+    "comprimento": "longo",
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
         "elegante"
@@ -1448,23 +2820,61 @@
         "bares"
       ],
       "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Vestido longo preto ombro a ombro, ajustado ao corpo, com drapeado no busto e fenda na perna. Elegante para jantares e festas.",
+    "imageUrl": "/catalogo/vestido/vestido-midi-preto.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-longo-azul-marinho",
+    "nome": "Vestido Longo de Alcinha Azul-Marinho",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "longo",
+    "cor": "azul",
+    "corDetalhe": "azul-marinho",
+    "material": "malha",
+    "modelagem": "ajustada",
+    "comprimento": "longo",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares",
+        "passeios"
+      ],
+      "paleta": [
         "contraste"
       ]
     },
-    "linkCompra": null,
-    "cor": "vermelho",
-    "subtipo": "midi",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Vestido longo azul-marinho de alcinhas e decote reto, ajustado ao corpo. Simples e elegante; ganha outra cara com jaqueta ou cardigã por cima.",
+    "imageUrl": "/catalogo/vestido/vestido-longo-azul-marinho.jpg",
+    "linkCompra": null
   },
   {
     "id": "vestido-longo-azul",
-    "nome": "Vestido Longo Azul",
+    "nome": "Vestido Longo de Cetim Azul-Claro com Decote Degagê",
     "categoria": "vestido",
-    "imageUrl": "/catalogo/vestido/vestido-longo-azul.jpg",
+    "tipo": "vestido",
+    "subtipo": "longo",
+    "cor": "azul",
+    "corDetalhe": "azul-claro",
+    "material": "cetim",
+    "modelagem": "fluida (corte enviesado)",
+    "comprimento": "longo",
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
-        "elegante"
+        "elegante",
+        "romantico"
       ],
       "contexto": [
         "restaurantes",
@@ -1474,20 +2884,27 @@
         "colorida"
       ]
     },
-    "linkCompra": null,
-    "cor": "azul",
-    "subtipo": "longo",
-    "estampa": false,
-    "marcante": false
+    "descricao": "Vestido longo slip de cetim azul-claro, alcinhas e decote degagê. Fluido e luminoso para festas e eventos.",
+    "imageUrl": "/catalogo/vestido/vestido-longo-azul.jpg",
+    "linkCompra": null
   },
   {
-    "id": "vestido-longo-azul-marinho",
-    "nome": "Vestido Longo Azul Marinho",
+    "id": "vestido-longo-vermelho-alcinha",
+    "nome": "Vestido Longo de Cetim Vinho com Barra Assimétrica",
     "categoria": "vestido",
-    "imageUrl": "/catalogo/vestido/vestido-longo-azul-marinho.jpg",
+    "tipo": "vestido",
+    "subtipo": "longo",
+    "cor": "vermelho",
+    "corDetalhe": "vinho",
+    "material": "cetim",
+    "modelagem": "ajustada com babado na barra",
+    "comprimento": "longo",
+    "estampa": false,
+    "marcante": false,
     "tags": {
       "estilo": [
-        "elegante"
+        "elegante",
+        "romantico"
       ],
       "contexto": [
         "restaurantes",
@@ -1497,62 +2914,23 @@
         "contraste"
       ]
     },
-    "linkCompra": null,
-    "cor": "azul",
+    "descricao": "Vestido longo de cetim vinho, alcinhas e decote em V, ajustado ao corpo com babado assimétrico na barra. Sensual e elegante para festas.",
+    "imageUrl": "/catalogo/vestido/vestido-longo-vermelho-alcinha.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-longo-bege-alcinha",
+    "nome": "Vestido Longo de Linho Amarelo-Manteiga com Alcinhas",
+    "categoria": "vestido",
+    "tipo": "vestido",
     "subtipo": "longo",
+    "cor": "bege",
+    "corDetalhe": "amarelo-manteiga claro",
+    "material": "linho",
+    "modelagem": "evasê",
+    "comprimento": "longo",
     "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "vestido-esportivo-confortavel",
-    "nome": "Vestido Esportivo Confortável",
-    "categoria": "vestido",
-    "imageUrl": "/catalogo/vestido/vestido-esportivo-confortavel.jpg",
-    "tags": {
-      "estilo": [
-        "esportivo"
-      ],
-      "contexto": [
-        "passeios"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "preto",
-    "subtipo": "esportivo",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "vestido-branco-marrom-romantico",
-    "nome": "Vestido Branco com Detalhes em Marrom",
-    "categoria": "vestido",
-    "imageUrl": "/catalogo/vestido/vestido-branco-marrom-romantico.jpg",
-    "tags": {
-      "estilo": [
-        "romantico"
-      ],
-      "contexto": [
-        "bares",
-        "shopping"
-      ],
-      "paleta": [
-        "neutra"
-      ]
-    },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "romantico",
-    "estampa": false,
-    "marcante": false
-  },
-  {
-    "id": "vestido-branco-romantico",
-    "nome": "Vestido Branco Romântico",
-    "categoria": "vestido",
-    "imageUrl": "/catalogo/vestido/vestido-branco-romantico.jpg",
+    "marcante": false,
     "tags": {
       "estilo": [
         "romantico",
@@ -1560,16 +2938,108 @@
       ],
       "contexto": [
         "passeios",
+        "restaurantes",
         "bares"
       ],
       "paleta": [
         "neutra"
       ]
     },
-    "linkCompra": null,
-    "cor": "branco",
-    "subtipo": "romantico",
+    "descricao": "Vestido longo de linho amarelo-manteiga claro, alcinhas finas, decote reto e saia evasê. Leve e solar, para o verão e passeios.",
+    "imageUrl": "/catalogo/vestido/vestido-longo-bege-alcinha.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-longo-azul-colo-fechado",
+    "nome": "Vestido Midi Azul-Marinho Sem Mangas com Drapeado",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "midi",
+    "cor": "azul",
+    "corDetalhe": "azul-marinho",
+    "material": "malha",
+    "modelagem": "ajustada com saia evasê",
+    "comprimento": "midi",
     "estampa": false,
-    "marcante": false
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "restaurantes",
+        "trabalho",
+        "bares"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "descricao": "Vestido midi azul-marinho sem mangas, gola careca, drapeado na cintura e saia evasê. Sóbrio e elegante para trabalho e jantares.",
+    "imageUrl": "/catalogo/vestido/vestido-longo-azul-colo-fechado.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-midi-preto-alcas-largas",
+    "nome": "Vestido Midi de Cetim Preto com Alças Largas",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "midi",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "cetim",
+    "modelagem": "evasê (corte enviesado)",
+    "comprimento": "midi",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Vestido midi de cetim preto, alças largas e decote em V, com recorte enviesado e saia evasê. Clássico e versátil; com blazer, vai ao trabalho.",
+    "imageUrl": "/catalogo/vestido/vestido-midi-preto-alcas-largas.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "vestido-midi-vermelho",
+    "nome": "Vestido Midi de Cetim Vinho com Decote Degagê",
+    "categoria": "vestido",
+    "tipo": "vestido",
+    "subtipo": "midi",
+    "cor": "vermelho",
+    "corDetalhe": "vinho",
+    "material": "cetim",
+    "modelagem": "fluida (corte enviesado)",
+    "comprimento": "midi",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "romantico"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "descricao": "Vestido slip de cetim vinho, alcinhas e decote degagê, com caimento enviesado até a canela. Sofisticado para jantares e festas.",
+    "imageUrl": "/catalogo/vestido/vestido-midi-vermelho.jpg",
+    "linkCompra": null
   }
 ]
