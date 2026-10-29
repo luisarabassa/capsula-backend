@@ -228,7 +228,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/capsula/gerar `
 
 ## Banco de dados
 
-PostgreSQL 17 com [Prisma](https://www.prisma.io) 7 (ORM e migrações). Localmente o banco roda no Docker (`docker-compose.yml`); no staging, será um PostgreSQL gerenciado (Neon).
+PostgreSQL 17 com [Prisma](https://www.prisma.io) 7 (ORM e migrações). Localmente o banco roda no Docker (`docker-compose.yml`); no deploy, é um PostgreSQL gerenciado (Neon).
 
 | Tabela | Conteúdo |
 |---|---|
@@ -343,10 +343,39 @@ api/
 ├── scripts/                  # utilitários de uso pontual
 ├── docker-compose.yml        # PostgreSQL local
 ├── prisma.config.ts          # configuração do Prisma
+├── vercel.json               # região da função na Vercel (São Paulo)
 └── .env.example
 ```
 
 Outras pastas do repositório: `ia/cnn` (classificador de peças de roupa com PyTorch, treinado com o DeepFashion2) e `ia/api-chatbot` (protótipo do chatbot).
+
+## Deploy na Vercel
+
+São dois projetos na Vercel: a API (este repositório, pasta `api`) e o front (repositório `capsula-frontend`). O front repassa `/api` para a API, assim o navegador enxerga um site só e o cookie de sessão funciona.
+
+**Banco (Neon), pelo seu computador, a cada migração nova:** preencha `DIRECT_URL` no `.env` com a URL direta do Neon (sem `-pooler`) e rode `npm run db:deploy` e `npm run db:seed`. Depois apague a `DIRECT_URL` para voltar ao banco local.
+
+**Projeto da API:**
+
+1. Na Vercel, **Add New → Project**, importe o `capsula-backend` e defina **Root Directory = `api`**. A Vercel reconhece o Express pelo `server.js`; o `vercel.json` põe a função em São Paulo (`gru1`), perto do Neon.
+2. Em **Environment Variables**, cadastre as variáveis da tabela acima:
+   - `DATABASE_URL`: URL do Neon **com** `-pooler` (a `DIRECT_URL` não vai para a Vercel);
+   - `NODE_ENV=production` e `TRUST_PROXY=1`;
+   - segredos novos, diferentes dos do seu computador (`IP_SALT`, `JWT_SECRET`, `EMAIL_HASH_KEY`, `DADOS_CRYPTO_KEY`). `EMAIL_HASH_KEY` e `DADOS_CRYPTO_KEY` não podem mudar depois que houver contas;
+   - `FRONT_URL`: endereço do front na Vercel, sem barra no fim (dá para preencher depois do passo do front).
+3. Faça o deploy. O `postinstall` gera o Prisma Client durante o build. Para conferir, abra `https://<endereço-da-api>/api/auth/eu`: deve responder `{"usuario":null}`.
+
+**Projeto do front:**
+
+1. No `vercel.json` do front, troque `ENDERECO-DA-API.vercel.app` pelo endereço real da API e faça o commit.
+2. Importe o `capsula-frontend` na Vercel (a Vercel detecta o Vite). O `vercel.json` repassa `/api` para a API e manda as outras rotas para o `index.html` (sem isso, abrir `/c/<token>` ou `/capsulas/<id>` direto dá 404).
+3. Volte no projeto da API, preencha `FRONT_URL` e faça um novo deploy (**Deployments → Redeploy**).
+
+**Na Vercel, a API funciona diferente do seu computador:**
+
+- Cada acesso pode subir uma instância nova da função. O catálogo é lido do banco a cada instância nova, e a limpeza das cápsulas anônimas roda quando uma instância sobe (não de 24 em 24 h).
+- Os limites de login, cadastro e link compartilhado ficam na memória de cada instância, então valem por instância.
+- **IP de quem acessa:** como as chamadas passam pelo front antes de chegar à API, confira se a API recebe o IP de cada pessoa e não um IP só da Vercel. Teste: gere cápsulas pelo celular no 4G e pelo computador no Wi-Fi; se o limite de um bloquear o outro, todos estão contando como o mesmo IP e o limite por IP precisa ser revisto.
 
 ## Problemas comuns
 
@@ -367,6 +396,6 @@ Outras pastas do repositório: `ia/cnn` (classificador de peças de roupa com Py
 - Os limites de login e cadastro ficam na memória: com mais de uma instância da API, cada uma conta separado.
 - O limite de gerações é só por IP e os valores atuais são provisórios. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
-- Ainda não há testes automatizados (meta do projeto: cobertura acima de 80%) nem ambiente de staging.
+- Ainda não há testes automatizados (meta do projeto: cobertura acima de 80%).
 - Quem recebe um link ainda não pode salvar uma cópia da cápsula na própria conta.
 - Planejado: validar a rota de geração com Zod e integrar o chatbot de ajuste da cápsula.
