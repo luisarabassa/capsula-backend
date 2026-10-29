@@ -68,6 +68,7 @@ No dia a dia, basta o Docker estar ligado e rodar `npm run dev`.
 | `LIMITE_GERACAO_HORA` | Não | Gerações por IP por hora (padrão: `5`) |
 | `LIMITE_GERACAO_DIA` | Não | Gerações por IP por dia (padrão: `20`) |
 | `DIAS_RETENCAO_ANONIMAS` | Não | Dias que uma cápsula não salva fica no banco (padrão: `7`) |
+| `LIMITE_CAPSULAS_SALVAS` | Não | Máximo de cápsulas salvas por conta (padrão: `50`) |
 | `TRUST_PROXY` | Não | Quantos proxies existem na frente da API: `0` local, `1` atrás do proxy da hospedagem. Um valor alto demais permite forjar o IP e fugir do limite |
 | `JWT_SECRET` | Sim | Segredo (mín. 32 caracteres) que assina o token da sessão. Trocar derruba todos os logins |
 | `EMAIL_HASH_KEY` | Sim | Segredo (mín. 32 caracteres) do hash do e-mail usado no login. **Não troque depois de ter contas** |
@@ -95,7 +96,11 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 | `PATCH /api/conta` | Sim | `nome`, `email`, `telefone`, `faixaEtaria` (só os campos enviados; `telefone: ""` apaga) |
 | `PATCH /api/conta/senha` | Sim | `senhaAtual`, `novaSenha` → troca a senha e derruba as outras sessões |
 | `DELETE /api/conta` | Sim | `senha` → apaga a conta e as cápsulas salvas |
-| `POST /api/capsulas/:id/salvar` | Sim | `nome` (opcional) → salva na conta uma cápsula gerada há menos de 24 h |
+| `POST /api/capsulas/:id/salvar` | Sim | `nome` (opcional) → salva na conta uma cápsula gerada há menos de 24 h (`409` se a conta já tem o máximo de salvas) |
+| `GET /api/capsulas` | Sim | Lista as cápsulas salvas da pessoa, da mais recente para a mais antiga |
+| `GET /api/capsulas/:id` | Sim | Uma cápsula salva, com as respostas do questionário e as peças |
+| `PATCH /api/capsulas/:id` | Sim | `nome` (texto, ou `null`/`""` para tirar o nome) → renomeia |
+| `DELETE /api/capsulas/:id` | Sim | Exclui a cápsula salva (de verdade, sem lixeira) |
 
 Todas as requisições que enviam dados (`POST`, `PATCH`, `DELETE`) precisam do cabeçalho `Content-Type: application/json`, mesmo sem corpo (mande `{}`); sem ele, a resposta é `415`.
 
@@ -113,6 +118,24 @@ Todas as requisições que enviam dados (`POST`, `PATCH`, `DELETE`) precisam do 
 ```json
 { "erro": "Confira os dados enviados.", "campos": { "email": "E-mail inválido.", "senha": "A senha precisa ter pelo menos 8 caracteres." } }
 ```
+
+### Minhas cápsulas
+
+As rotas de `/api/capsulas` só enxergam as cápsulas de quem está logado (RNF006): a cápsula de outra pessoa, uma que não existe e um id inválido respondem igual, `404` "Cápsula não encontrada.", sem revelar se ela existe.
+
+`GET /api/capsulas`:
+
+```json
+{
+  "capsulas": [
+    { "id": "3f1c…", "nome": "Trabalho", "salvaEm": "2026-10-28T22:10:00.000Z", "totalPecas": 6, "capa": ["/pecas/vestido-….jpg", "…"] }
+  ]
+}
+```
+
+`nome` pode ser `null` (o front mostra "Cápsula de" + a data). `capa` traz até 4 imagens, na ordem de exibição (vestido, camiseta, casaco, calça).
+
+`GET /api/capsulas/:id` devolve `id`, `nome`, `salvaEm`, `criadoEm`, `respostas` (`faixaEtaria`, `estilos`, `contextos`, `paleta`, `consumo`), `explicacao`, `fallback` e `itens` no mesmo formato da geração, com `ativa` em cada peça. As peças vêm do banco, então a cápsula continua completa mesmo se uma peça sair do catálogo.
 
 ### `POST /api/capsula/gerar`
 
@@ -274,12 +297,12 @@ api/
 ├── routes/
 │   ├── auth.js               # cadastro, login, logout, eu, esqueci/redefinir senha
 │   ├── conta.js              # editar perfil, trocar senha, excluir conta
-│   ├── capsulas.js           # gerar e salvar cápsula
+│   ├── capsulas.js           # gerar, salvar, listar, ver, renomear e excluir cápsula
 │   └── esquemas.js           # validação das entradas (Zod)
 ├── db/
 │   ├── prisma.js             # conexão única com o banco
 │   ├── pecas.js              # leitura do catálogo
-│   ├── capsulas.js           # gravação das gerações, contagem por IP, salvar e limpeza
+│   ├── capsulas.js           # gerações, contagem por IP, cápsulas salvas e limpeza
 │   ├── usuarios.js           # contas, senhas e links de redefinição
 │   └── cripto.js             # hash do IP e do e-mail, cifra AES-256-GCM
 ├── middlewares/
@@ -317,10 +340,10 @@ Outras pastas do repositório: `ia/cnn` (classificador de peças de roupa com Py
 
 ## Limitações conhecidas e próximos passos
 
-- As cápsulas já podem ser salvas na conta, mas ainda não listadas nem compartilhadas.
+- As cápsulas salvas ainda não podem ser compartilhadas por link.
 - O catálogo é voltado ao público feminino nesta versão (a cápsula sempre tem vestido e bolsa). Peças masculinas e uma pergunta de gênero ficam como evolução.
 - Os limites de login e cadastro ficam na memória: com mais de uma instância da API, cada uma conta separado.
 - O limite de gerações é só por IP e os valores atuais são provisórios. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
 - Ainda não há testes automatizados (meta do projeto: cobertura acima de 80%) nem ambiente de staging.
-- Planejado: listar e compartilhar cápsulas, validar a rota de geração com Zod e integrar o chatbot de ajuste da cápsula.
+- Planejado: compartilhar cápsulas por link, validar a rota de geração com Zod e integrar o chatbot de ajuste da cápsula.
