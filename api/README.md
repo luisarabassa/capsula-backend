@@ -347,7 +347,7 @@ api/
 └── .env.example
 ```
 
-Outras pastas do repositório: `ia/cnn` (classificador de peças de roupa com PyTorch, treinado com o DeepFashion2) e `ia/api-chatbot` (protótipo do chatbot).
+Outra pasta do repositório: `ia/api-chatbot`, o protótipo do chatbot de ajuste da cápsula (base da fase RF010 a RF012). O protótipo do classificador de peças de roupa (CNN com PyTorch, treinado com o DeepFashion2) não faz parte da versão principal e está arquivado na branch `archive/prototipo-cnn`.
 
 ## Deploy na Vercel
 
