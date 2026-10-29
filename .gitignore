@@ -1,0 +1,3 @@
+# Protótipo da CNN: arquivado na branch archive/prototipo-cnn.
+# A pasta local fica fora do Git porque guarda datasets, modelos treinados e ambientes virtuais.
+ia/cnn/
