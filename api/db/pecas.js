@@ -14,8 +14,14 @@ export function paraCatalogo(peca) {
       paleta: peca.paletas
     },
     linkCompra: peca.linkCompra,
+    tipo: peca.tipo,
     cor: peca.cor,
+    corDetalhe: peca.corDetalhe,
     subtipo: peca.subtipo,
+    material: peca.material,
+    modelagem: peca.modelagem,
+    comprimento: peca.comprimento,
+    descricao: peca.descricao,
     estampa: peca.estampa,
     marcante: peca.marcante
   };

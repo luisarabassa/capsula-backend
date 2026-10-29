@@ -64,11 +64,20 @@ model Peca {
   nome       String
   categoria  Categoria
   imageUrl   String
-  linkCompra String?
-  cor        String
-  subtipo    String
-  estampa    Boolean       @default(false)
-  marcante   Boolean       @default(false)
+  linkCompra  String?
+  // o que a peça é de fato (saia, blusa, regata, bota, scarpin...); a categoria é o grupo
+  // da composição da cápsula (ex.: saia fica na categoria calca, bota na categoria tenis)
+  tipo        String?
+  cor         String // família de cor usada pelo motor de regras (ver CORES_NEUTRAS em capsula.js)
+  corDetalhe  String? // tom exato (off-white, vinho, azul-marinho...)
+  subtipo     String // modelo, usado para variar a cápsula dentro da categoria
+  material    String?
+  modelagem   String?
+  comprimento String?
+  // descrição para a IA e para a pessoa: como é a peça e com o que combina
+  descricao   String?
+  estampa     Boolean       @default(false)
+  marcante    Boolean       @default(false)
   estilos    String[]
   contextos  String[]
   paletas    String[]
