@@ -15,8 +15,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const caminho = path.join(__dirname, "..", "data", "catalogo.json");
 const catalogo = JSON.parse(fs.readFileSync(caminho, "utf-8"));
 
+// o seed roda no seu computador, então usa a conexão direta (DIRECT_URL) quando houver
 const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+  adapter: new PrismaPg({ connectionString: process.env.DIRECT_URL || process.env.DATABASE_URL })
 });
 
 // formato do JSON -> colunas da tabela

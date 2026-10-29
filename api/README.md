@@ -63,7 +63,8 @@ No dia a dia, basta o Docker estar ligado e rodar `npm run dev`.
 |---|---|---|
 | `OPENROUTER_API_KEY` | Sim | Chave de API do OpenRouter |
 | `OPENROUTER_MODELS` | Não | Modelos em ordem de prioridade, separados por vírgula (ex.: `modelo-a:free,modelo-b:free`). Sem ela, usa o roteador `openrouter/free` |
-| `DATABASE_URL` | Sim | Endereço do PostgreSQL. Local: `postgresql://capsula:capsula@localhost:5433/capsula?schema=public` |
+| `DATABASE_URL` | Sim | Endereço do PostgreSQL usado pela API. Local: `postgresql://capsula:capsula@localhost:5433/capsula?schema=public`. No Neon (Vercel), use a URL com pooler (`-pooler` no endereço), que aguenta muitas conexões curtas |
+| `DIRECT_URL` | Não | Conexão direta com o banco, usada só pelo Prisma CLI (`db:migrate`, `db:deploy`, `db:studio`) e pelo seed. No Neon, é a URL sem `-pooler`. Vazia: usa `DATABASE_URL` |
 | `IP_SALT` | Sim | Segredo aleatório (mín. 32 caracteres) usado no hash do IP. Não compartilhe |
 | `LIMITE_GERACAO_HORA` | Não | Gerações por IP por hora (padrão: `5`) |
 | `LIMITE_GERACAO_DIA` | Não | Gerações por IP por dia (padrão: `20`) |
