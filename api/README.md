@@ -101,6 +101,9 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 | `GET /api/capsulas/:id` | Sim | Uma cápsula salva, com as respostas do questionário e as peças |
 | `PATCH /api/capsulas/:id` | Sim | `nome` (texto, ou `null`/`""` para tirar o nome) → renomeia |
 | `DELETE /api/capsulas/:id` | Sim | Exclui a cápsula salva (de verdade, sem lixeira) |
+| `POST /api/capsulas/:id/compartilhar` | Sim | Cria o link de compartilhamento (ou devolve o que já existe) → `{ shareToken }` |
+| `DELETE /api/capsulas/:id/compartilhar` | Sim | Para de compartilhar: o link deixa de funcionar na hora |
+| `GET /api/compartilhadas/:token` | Não | Cápsula compartilhada, só leitura: nome, data, explicação e peças |
 
 Todas as requisições que enviam dados (`POST`, `PATCH`, `DELETE`) precisam do cabeçalho `Content-Type: application/json`, mesmo sem corpo (mande `{}`); sem ele, a resposta é `415`.
 
@@ -135,7 +138,16 @@ As rotas de `/api/capsulas` só enxergam as cápsulas de quem está logado (RNF0
 
 `nome` pode ser `null` (o front mostra "Cápsula de" + a data). `capa` traz até 4 imagens, na ordem de exibição (vestido, camiseta, casaco, calça).
 
-`GET /api/capsulas/:id` devolve `id`, `nome`, `salvaEm`, `criadoEm`, `respostas` (`faixaEtaria`, `estilos`, `contextos`, `paleta`, `consumo`), `explicacao`, `fallback` e `itens` no mesmo formato da geração, com `ativa` em cada peça. As peças vêm do banco, então a cápsula continua completa mesmo se uma peça sair do catálogo.
+`GET /api/capsulas/:id` devolve `id`, `nome`, `salvaEm`, `criadoEm`, `respostas` (`faixaEtaria`, `estilos`, `contextos`, `paleta`, `consumo`), `explicacao`, `fallback`, `shareToken` (`null` se não está compartilhada) e `itens` no mesmo formato da geração, com `ativa` em cada peça. As peças vêm do banco, então a cápsula continua completa mesmo se uma peça sair do catálogo.
+
+### Compartilhar por link (RF013, RNF006)
+
+- **Link:** o front monta `/c/<shareToken>`. O token tem 256 bits aleatórios (43 caracteres em base64url) e só é criado quando a dona clica em "Compartilhar". O id da cápsula não aparece no link, e não dá para adivinhar o link de outra cápsula.
+- **Compartilhar de novo** (com o link ativo) devolve o mesmo token. Depois de parar de compartilhar, compartilhar outra vez gera um link novo, e o antigo continua sem funcionar.
+- **Quem vê:** qualquer pessoa com o link, sem login, só leitura. `GET /api/compartilhadas/:token` devolve `nome`, `salvaEm`, `explicacao` e `itens` (com `ativa`). Não devolve o id da cápsula, as respostas do questionário (faixa etária, prioridades etc.) nem nada da dona.
+- **Link que não funciona** (token apagado, que nunca existiu ou com formato errado): sempre `404` "Este link não está mais disponível.".
+- **Excluir a cápsula ou a conta** apaga o token junto, então o link para de funcionar.
+- A resposta pública vai com `Cache-Control: no-store`, para ninguém continuar vendo uma cópia guardada depois que a dona para de compartilhar. Limite: 120 aberturas a cada 15 min por IP (contra robôs tentando adivinhar links).
 
 ### `POST /api/capsula/gerar`
 
@@ -297,17 +309,17 @@ api/
 ├── routes/
 │   ├── auth.js               # cadastro, login, logout, eu, esqueci/redefinir senha
 │   ├── conta.js              # editar perfil, trocar senha, excluir conta
-│   ├── capsulas.js           # gerar, salvar, listar, ver, renomear e excluir cápsula
+│   ├── capsulas.js           # gerar, salvar, listar, ver, renomear, excluir e compartilhar cápsula
 │   └── esquemas.js           # validação das entradas (Zod)
 ├── db/
 │   ├── prisma.js             # conexão única com o banco
 │   ├── pecas.js              # leitura do catálogo
-│   ├── capsulas.js           # gerações, contagem por IP, cápsulas salvas e limpeza
+│   ├── capsulas.js           # gerações, contagem por IP, cápsulas salvas, links e limpeza
 │   ├── usuarios.js           # contas, senhas e links de redefinição
 │   └── cripto.js             # hash do IP e do e-mail, cifra AES-256-GCM
 ├── middlewares/
 │   ├── limiteGeracao.js      # limite de gerações por IP
-│   ├── limites.js            # limites de login, cadastro e esqueci a senha
+│   ├── limites.js            # limites de login, cadastro, esqueci a senha e link público
 │   ├── sessao.js             # cookie de sessão (JWT) e exigirLogin
 │   ├── validar.js            # aplica os esquemas do Zod
 │   └── erros.js              # JSON obrigatório, 404 e tratador de erros
@@ -340,10 +352,10 @@ Outras pastas do repositório: `ia/cnn` (classificador de peças de roupa com Py
 
 ## Limitações conhecidas e próximos passos
 
-- As cápsulas salvas ainda não podem ser compartilhadas por link.
 - O catálogo é voltado ao público feminino nesta versão (a cápsula sempre tem vestido e bolsa). Peças masculinas e uma pergunta de gênero ficam como evolução.
 - Os limites de login e cadastro ficam na memória: com mais de uma instância da API, cada uma conta separado.
 - O limite de gerações é só por IP e os valores atuais são provisórios. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
 - Ainda não há testes automatizados (meta do projeto: cobertura acima de 80%) nem ambiente de staging.
-- Planejado: compartilhar cápsulas por link, validar a rota de geração com Zod e integrar o chatbot de ajuste da cápsula.
+- Quem recebe um link ainda não pode salvar uma cópia da cápsula na própria conta.
+- Planejado: validar a rota de geração com Zod e integrar o chatbot de ajuste da cápsula.
