@@ -45,7 +45,8 @@ let CATALOGO_PARA_PROMPT = "";
 
 // catálogo em formato compacto (agrupado por categoria, sem imageUrl/linkCompra),
 // montado uma vez só. Gasta menos tokens que JSON, o que ajuda no tempo de resposta.
-// Se o catálogo tiver "cor", "subtipo" e "estampa", eles também vão pra IA.
+// Vai tudo o que descreve a peça (tipo, cor e tom, material, modelagem, comprimento e a
+// descrição), para a IA entender o que é cada uma e personalizar melhor a escolha.
 export function prepararCatalogo(catalogo) {
   idsValidos = new Set(catalogo.map((item) => item.id));
   CATALOGO_PARA_PROMPT = Object.keys(COTAS)
@@ -54,13 +55,18 @@ export function prepararCatalogo(catalogo) {
         .filter((item) => item.categoria === categoria)
         .map((item) => {
           const partes = [item.id];
-          if (item.cor) partes.push(`cor: ${item.cor}`);
+          if (item.tipo) partes.push(item.tipo);
           if (item.subtipo) partes.push(`modelo: ${item.subtipo}`);
+          if (item.cor) partes.push(`cor: ${item.cor}${item.corDetalhe && item.corDetalhe !== item.cor ? ` (${item.corDetalhe})` : ""}`);
+          if (item.material) partes.push(item.material);
+          const forma = [item.modelagem, item.comprimento].filter(Boolean).join(", ");
+          if (forma) partes.push(forma);
           if (item.estampa) partes.push("estampada");
           if (item.marcante) partes.push("marcante");
           partes.push(`estilo: ${item.tags.estilo.join(",")}`);
           partes.push(`contexto: ${item.tags.contexto.join(",")}`);
           partes.push(`paleta: ${item.tags.paleta.join(",")}`);
+          if (item.descricao) partes.push(item.descricao);
           return `- ${partes.join(" | ")}`;
         });
       return `[${categoria}]\n${linhas.join("\n")}`;
@@ -88,7 +94,8 @@ Contextos frequentados: ${contextos.join(", ")}
 Paleta de cor preferida: ${paleta}
 Prioridades de consumo: ${prioridades.length ? prioridades.join("; ") : "não informadas"}
 
-CATÁLOGO DISPONÍVEL, agrupado por categoria, no formato "- id | detalhes" (escolha SOMENTE ids que aparecem aqui, nunca invente um id novo):
+CATÁLOGO DISPONÍVEL, agrupado por categoria, no formato "- id | tipo | modelo | cor (tom) | material | modelagem, comprimento | estilo | contexto | paleta | descrição" (escolha SOMENTE ids que aparecem aqui, nunca invente um id novo).
+Cada categoria é um grupo da composição: "calca" inclui calças e saias; "camiseta" inclui camisetas, blusas, regatas, body e top; "casaco" inclui jaquetas, blazer, cardigãs, suéter, camisas e sobretudos; "tenis" inclui tênis, botas, mocassim e saltos. Use o tipo, a modelagem e a descrição para montar looks coerentes entre si:
 ${CATALOGO_PARA_PROMPT}
 
 REGRAS OBRIGATÓRIAS:
