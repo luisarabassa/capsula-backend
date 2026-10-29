@@ -65,13 +65,16 @@ export const redefinirSenha = z.object({
   novaSenha: senhaNova
 });
 
-export const salvarCapsula = z.object({
-  nome: z
-    .string({ error: "Nome inválido." })
-    .trim()
-    .max(60, "O nome da cápsula pode ter no máximo 60 caracteres.")
-    .transform((n) => n || null)
-    .optional()
-});
+// nome da cápsula: opcional, até 60 caracteres; vazio vira null (sem nome)
+const nomeCapsula = z
+  .string({ error: "Nome inválido." })
+  .trim()
+  .max(60, "O nome da cápsula pode ter no máximo 60 caracteres.")
+  .transform((n) => n || null);
+
+export const salvarCapsula = z.object({ nome: nomeCapsula.optional() });
+
+// renomear: manda o nome novo, ou null (ou "") para tirar o nome
+export const renomearCapsula = z.object({ nome: nomeCapsula.nullable() });
 
 export const idCapsula = z.uuid();

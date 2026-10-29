@@ -1,5 +1,6 @@
 // Acesso às tabelas "capsulas" e "capsula_pecas"
 import { prisma } from "./prisma.js";
+import { paraCatalogo } from "./pecas.js";
 
 const HORA_MS = 60 * 60 * 1000;
 const DIA_MS = 24 * HORA_MS;
@@ -59,21 +60,110 @@ export async function limparAnonimas(dias) {
   return count;
 }
 
+// máximo de cápsulas salvas por conta (evita uma conta encher o banco); ajustável no .env
+export const LIMITE_CAPSULAS_SALVAS = Number(process.env.LIMITE_CAPSULAS_SALVAS) || 50;
+
 // liga uma cápsula anônima à conta da pessoa. Só vale para cápsula ainda não salva e
-// gerada há menos de 24 h. Devolve "salva", "ja-salva" (já era desta pessoa) ou "nao-encontrada".
+// gerada há menos de 24 h. Devolve "salva", "ja-salva" (já era desta pessoa),
+// "limite" (a conta já tem o máximo de cápsulas salvas) ou "nao-encontrada".
 export async function salvarNaConta(capsulaId, usuarioId, nome) {
+  const existente = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { usuarioId: true } });
+  // clicar em Salvar duas vezes (ou voltar do login) não deve dar erro
+  if (existente?.usuarioId === usuarioId) return "ja-salva";
+  if (!existente) return "nao-encontrada";
+
+  const salvas = await prisma.capsula.count({ where: { usuarioId } });
+  if (salvas >= LIMITE_CAPSULAS_SALVAS) return "limite";
+
   const { count } = await prisma.capsula.updateMany({
     where: { id: capsulaId, usuarioId: null, criadoEm: { gte: new Date(Date.now() - DIA_MS) } },
     data: { usuarioId, salvaEm: new Date(), nome: nome ?? null }
   });
-  if (count === 1) {
-    // a faixa respondida nesta cápsula vira a do perfil (vem preenchida no próximo questionário)
-    const { faixaEtaria } = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { faixaEtaria: true } });
-    if (faixaEtaria) await prisma.usuario.update({ where: { id: usuarioId }, data: { faixaEtaria } });
-    return "salva";
-  }
+  if (count === 0) return "nao-encontrada";
 
-  // clicar em Salvar duas vezes (ou voltar do login) não deve dar erro
-  const existente = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { usuarioId: true } });
-  return existente?.usuarioId === usuarioId ? "ja-salva" : "nao-encontrada";
+  // a faixa respondida nesta cápsula vira a do perfil (vem preenchida no próximo questionário)
+  const { faixaEtaria } = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { faixaEtaria: true } });
+  if (faixaEtaria) await prisma.usuario.update({ where: { id: usuarioId }, data: { faixaEtaria } });
+  return "salva";
+}
+
+// ordem em que as categorias aparecem na tela
+const ORDEM_CATEGORIAS = ["vestido", "camiseta", "casaco", "calca", "bolsa", "tenis"];
+
+// capa da lista: até 4 imagens, uma de cada categoria na ordem da tela (vestido, camiseta,
+// casaco, calça); se faltar categoria, completa com as outras peças
+function montarCapa(pecas) {
+  const ordenadas = [...pecas].sort(
+    (a, b) => ORDEM_CATEGORIAS.indexOf(a.categoria) - ORDEM_CATEGORIAS.indexOf(b.categoria)
+  );
+  const primeiras = ORDEM_CATEGORIAS.map((cat) => ordenadas.find((p) => p.categoria === cat)).filter(Boolean);
+  const resto = ordenadas.filter((p) => !primeiras.includes(p));
+  return [...primeiras, ...resto].slice(0, 4).map((p) => p.imageUrl);
+}
+
+// "Minhas cápsulas": só as da pessoa, da salva mais recente para a mais antiga
+export async function listarDoUsuario(usuarioId) {
+  const capsulas = await prisma.capsula.findMany({
+    where: { usuarioId },
+    orderBy: { salvaEm: "desc" },
+    select: {
+      id: true,
+      nome: true,
+      salvaEm: true,
+      itens: { select: { peca: { select: { imageUrl: true, categoria: true } } } }
+    }
+  });
+
+  return capsulas.map(({ itens, ...capsula }) => ({
+    ...capsula,
+    totalPecas: itens.length,
+    capa: montarCapa(itens.map((item) => item.peca))
+  }));
+}
+
+// uma cápsula salva com as respostas e as peças. Filtra pelo id E pela dona (RNF006):
+// cápsula de outra pessoa volta null, igual a uma que não existe.
+// As peças vêm do banco (e não do catálogo em memória, que só tem as ativas), assim a
+// cápsula continua completa mesmo se uma peça sair do catálogo.
+export async function buscarDoUsuario(capsulaId, usuarioId) {
+  const capsula = await prisma.capsula.findFirst({
+    where: { id: capsulaId, usuarioId },
+    select: {
+      id: true,
+      nome: true,
+      salvaEm: true,
+      criadoEm: true,
+      faixaEtaria: true,
+      estilos: true,
+      contextos: true,
+      paleta: true,
+      consumo: true,
+      explicacao: true,
+      fallback: true,
+      itens: { orderBy: { posicao: "asc" }, select: { peca: true } }
+    }
+  });
+  if (!capsula) return null;
+
+  const { faixaEtaria, estilos, contextos, paleta, consumo, itens, ...resto } = capsula;
+  return {
+    ...resto,
+    respostas: { faixaEtaria, estilos, contextos, paleta, consumo },
+    itens: itens.map(({ peca }) => ({ ...paraCatalogo(peca), ativa: peca.ativa }))
+  };
+}
+
+// renomear e excluir também filtram pela dona; devolvem false se a cápsula não for dela
+export async function renomearDoUsuario(capsulaId, usuarioId, nome) {
+  const { count } = await prisma.capsula.updateMany({
+    where: { id: capsulaId, usuarioId },
+    data: { nome }
+  });
+  return count === 1;
+}
+
+// apaga de verdade (as peças da cápsula vão junto pelo cascade)
+export async function excluirDoUsuario(capsulaId, usuarioId) {
+  const { count } = await prisma.capsula.deleteMany({ where: { id: capsulaId, usuarioId } });
+  return count === 1;
 }

@@ -1,14 +1,32 @@
-// Rotas das cápsulas: gerar (sem login) e salvar na conta (com login)
+// Rotas das cápsulas: gerar (sem login); salvar, listar, ver, renomear e excluir (com login)
 import { Router } from "express";
 import { limiteGeracao } from "../middlewares/limiteGeracao.js";
 import { exigirLogin } from "../middlewares/sessao.js";
 import { validar } from "../middlewares/validar.js";
 import * as esquemas from "./esquemas.js";
-import { salvarGeracao, salvarNaConta } from "../db/capsulas.js";
+import {
+  salvarGeracao,
+  salvarNaConta,
+  listarDoUsuario,
+  buscarDoUsuario,
+  renomearDoUsuario,
+  excluirDoUsuario,
+  LIMITE_CAPSULAS_SALVAS
+} from "../db/capsulas.js";
 import { montarPrompt, obterEscolhaDaIA, explicacaoFallback } from "../ia.js";
 import { montarCapsula } from "../capsula.js";
 import { faixaValida } from "../faixas.js";
 import { definirFaixaEtaria } from "../db/usuarios.js";
+
+const NAO_ENCONTRADA = { erro: "Cápsula não encontrada." };
+
+// id que nem é UUID não vai ao banco: responde 404 como uma cápsula que não existe
+function idValido(req, res, next) {
+  if (!esquemas.idCapsula.safeParse(req.params.id).success) {
+    return res.status(404).json(NAO_ENCONTRADA);
+  }
+  next();
+}
 
 // recebe o catálogo carregado do banco quando o servidor sobe
 export function rotasCapsulas(catalogo) {
@@ -97,15 +115,42 @@ export function rotasCapsulas(catalogo) {
 
   // liga a cápsula anônima (recém-gerada) à conta de quem está logado.
   // Vale só para cápsulas geradas há menos de 24 h e ainda não salvas.
-  rotas.post("/capsulas/:id/salvar", exigirLogin, validar(esquemas.salvarCapsula), async (req, res) => {
-    if (!esquemas.idCapsula.safeParse(req.params.id).success) {
-      return res.status(404).json({ erro: "Cápsula não encontrada." });
-    }
+  rotas.post("/capsulas/:id/salvar", exigirLogin, idValido, validar(esquemas.salvarCapsula), async (req, res) => {
     const resultado = await salvarNaConta(req.params.id, req.usuario.id, req.dados.nome);
     if (resultado === "nao-encontrada") {
       return res.status(404).json({ erro: "Esta cápsula não pode mais ser salva. Gere uma nova e salve logo em seguida." });
     }
+    if (resultado === "limite") {
+      return res.status(409).json({
+        erro: `Você já tem ${LIMITE_CAPSULAS_SALVAS} cápsulas salvas, o máximo por conta. Exclua alguma em Minhas cápsulas para salvar esta.`
+      });
+    }
     res.json({ ok: true, id: req.params.id, jaEstavaSalva: resultado === "ja-salva" });
+  });
+
+  // "Minhas cápsulas" (RF008). Todas as rotas abaixo só enxergam as cápsulas de quem
+  // está logado: a de outra pessoa responde 404, sem revelar que existe (RNF006)
+  rotas.get("/capsulas", exigirLogin, async (req, res) => {
+    const capsulas = await listarDoUsuario(req.usuario.id);
+    res.json({ capsulas });
+  });
+
+  rotas.get("/capsulas/:id", exigirLogin, idValido, async (req, res) => {
+    const capsula = await buscarDoUsuario(req.params.id, req.usuario.id);
+    if (!capsula) return res.status(404).json(NAO_ENCONTRADA);
+    res.json(capsula);
+  });
+
+  rotas.patch("/capsulas/:id", exigirLogin, idValido, validar(esquemas.renomearCapsula), async (req, res) => {
+    const ok = await renomearDoUsuario(req.params.id, req.usuario.id, req.dados.nome);
+    if (!ok) return res.status(404).json(NAO_ENCONTRADA);
+    res.json({ ok: true, nome: req.dados.nome });
+  });
+
+  rotas.delete("/capsulas/:id", exigirLogin, idValido, async (req, res) => {
+    const ok = await excluirDoUsuario(req.params.id, req.usuario.id);
+    if (!ok) return res.status(404).json(NAO_ENCONTRADA);
+    res.json({ ok: true });
   });
 
   return rotas;
