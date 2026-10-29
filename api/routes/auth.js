@@ -9,6 +9,7 @@ import {
   criarTokenRedefinicao, redefinirSenhaComToken
 } from "../db/usuarios.js";
 import { enviarLinkRedefinicao } from "../email.js";
+import { waitUntil } from "@vercel/functions";
 
 const FRONT_URL = process.env.FRONT_URL || "http://localhost:5173";
 
@@ -57,9 +58,13 @@ rotasAuth.post("/esqueci-senha", limiteEsqueciSenha, validar(esquemas.esqueciSen
   const criado = await criarTokenRedefinicao(req.dados.email);
   if (criado) {
     const link = `${FRONT_URL}/redefinir-senha?token=${criado.token}`;
-    // sem await: a resposta não demora mais quando a conta existe (o que entregaria quem tem conta)
-    enviarLinkRedefinicao({ para: req.dados.email, nome: criado.usuario.nome, link })
-      .catch((erro) => console.error("[e-mail] falha ao enviar o link de redefinição:", erro.message));
+    // sem await: a resposta não demora mais quando a conta existe (o que entregaria quem tem conta).
+    // Na Vercel, a função pode ser congelada assim que responde; o waitUntil a mantém viva até
+    // o e-mail sair. No computador ele não muda nada (o servidor continua rodando).
+    waitUntil(
+      enviarLinkRedefinicao({ para: req.dados.email, nome: criado.usuario.nome, link })
+        .catch((erro) => console.error("[e-mail] falha ao enviar o link de redefinição:", erro.message))
+    );
   }
   res.json({ ok: true, mensagem: "Se houver uma conta com este e-mail, enviamos um link para criar uma senha nova." });
 });
