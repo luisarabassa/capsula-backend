@@ -1,6 +1,6 @@
 # Cápsula API
 
-API do projeto **Cápsula**, plataforma que monta um guarda-roupa cápsula personalizado a partir das respostas de um questionário. A API recebe o perfil da pessoa (estilo, ambientes, paleta de cores e prioridades de consumo), pede a uma IA generativa que escolha as peças de um catálogo e entrega uma cápsula de 12 peças, com uma explicação sobre a escolha.
+API do projeto **Cápsula**, plataforma que monta um guarda-roupa cápsula personalizado a partir das respostas de um questionário. A API recebe o perfil da pessoa (como se identifica, faixa etária, estilo, ambientes, paleta de cores e prioridades de consumo), pede a uma IA generativa que escolha as peças de um catálogo e entrega uma cápsula de 12 peças, com uma explicação sobre a escolha.
 
 Projeto desenvolvido para a disciplina de Projeto de Desenvolvimento 2 (Análise e Desenvolvimento de Sistemas, UniSenac).
 
@@ -139,7 +139,7 @@ As rotas de `/api/capsulas` só enxergam as cápsulas de quem está logado (RNF0
 
 `nome` pode ser `null` (o front mostra "Cápsula de" + a data). `capa` traz até 4 imagens, na ordem de exibição (vestido, camiseta, casaco, calça).
 
-`GET /api/capsulas/:id` devolve `id`, `nome`, `salvaEm`, `criadoEm`, `respostas` (`faixaEtaria`, `estilos`, `contextos`, `paleta`, `consumo`), `explicacao`, `fallback`, `shareToken` (`null` se não está compartilhada) e `itens` no mesmo formato da geração, com `ativa` em cada peça. As peças vêm do banco, então a cápsula continua completa mesmo se uma peça sair do catálogo.
+`GET /api/capsulas/:id` devolve `id`, `nome`, `salvaEm`, `criadoEm`, `respostas` (`genero`, `faixaEtaria`, `estilos`, `contextos`, `paleta`, `consumo`), `explicacao`, `fallback`, `shareToken` (`null` se não está compartilhada) e `itens` no mesmo formato da geração, com `ativa` em cada peça. As peças vêm do banco, então a cápsula continua completa mesmo se uma peça sair do catálogo.
 
 ### Compartilhar por link (RF013, RNF006)
 
@@ -156,6 +156,7 @@ As rotas de `/api/capsulas` só enxergam as cápsulas de quem está logado (RNF0
 
 | Campo | Tipo | Obrigatório | Valores |
 |---|---|---|---|
+| `genero` | texto | Sim | `mulher`, `homem`, `nao-binario` |
 | `faixaEtaria` | texto | Sim | `18a24`, `25a34`, `35a44`, `45a54`, `55a64`, `65mais` |
 | `estilos` | lista de texto | Sim | `basico`, `tradicional`, `elegante`, `esportivo`, `criativo`, `romantico` |
 | `contextos` | lista de texto | Sim | `trabalho`, `faculdade`, `restaurantes`, `shopping`, `bares`, `passeios` |
@@ -164,6 +165,7 @@ As rotas de `/api/capsulas` só enxergam as cápsulas de quem está logado (RNF0
 
 ```json
 {
+  "genero": "mulher",
   "faixaEtaria": "25a34",
   "estilos": ["basico", "criativo"],
   "contextos": ["passeios", "bares"],
@@ -250,7 +252,13 @@ O schema fica em `prisma/schema.prisma` e as migrações em `prisma/migrations/`
 
 ## A cápsula
 
-A cápsula tem sempre **12 peças**: 1 bolsa, 3 calças, 3 camisetas, 2 casacos, 2 tênis e 1 vestido.
+A cápsula tem sempre **12 peças**. A composição e as peças possíveis dependem de como a pessoa se identifica (`generos.js`):
+
+| Resposta | Peças que podem entrar | Composição |
+|---|---|---|
+| `mulher` | femininas e unissex | 1 bolsa, 3 calças, 3 camisetas, 2 casacos, 2 tênis e 1 vestido |
+| `homem` | masculinas e unissex | 4 calças, 4 camisetas, 2 casacos e 2 tênis |
+| `nao-binario` | todas | 1 bolsa, 3 calças, 3 camisetas, 2 casacos, 2 tênis e 1 vestido |
 
 O motor de regras (`capsula.js`) escolhe peça por peça, e cada escolha considera o que já foi escolhido:
 
@@ -258,7 +266,7 @@ O motor de regras (`capsula.js`) escolhe peça por peça, e cada escolha conside
 - **Variedade:** penaliza repetir o mesmo modelo ou a mesma cor dentro de uma categoria.
 - **Peças de destaque** (cor forte, estampa ou marcadas como `marcante`): há um limite conforme a paleta escolhida, com 1 para `neutra`, 2 para `contraste` e 4 para `colorida`.
 - **Tênis e bolsa** aparecem em todos os looks, então o primeiro tênis é sempre neutro e há no máximo uma peça de destaque entre tênis e bolsa. A bolsa só vira destaque na paleta `colorida`.
-- **Jeans:** no máximo duas peças jeans na cápsula, e só uma delas pode ser calça.
+- **Jeans:** no máximo duas peças jeans na cápsula, e só uma delas pode ser calça. Na cápsula de homem o limite é 4 peças e 3 calças, porque quase todas as calças masculinas do catálogo são jeans.
 - **Harmonia:** cores repetidas entre categorias e estilos parecidos ganham um pequeno bônus.
 
 Os pesos ficam no objeto `PESO` no topo de `capsula.js`.
@@ -273,7 +281,8 @@ Cada peça tem:
 |---|---|
 | `id` | Identificador fixo, igual ao nome da foto. Não mude depois que a peça estiver em cápsulas salvas |
 | `nome` | Nome padronizado: tipo + modelo ou detalhe + cor exata (ex.: "Bolsa Bowling de Verniz Vermelho-Vinho") |
-| `categoria` | Grupo da composição da cápsula: `bolsa`, `calca` (calças e saias), `camiseta` (camisetas, blusas, regatas, body e top), `casaco` (jaquetas, blazer, cardigãs, suéter, camisas e sobretudos), `tenis` (tênis, botas, mocassim e saltos) e `vestido` |
+| `categoria` | Grupo da composição da cápsula: `bolsa`, `calca` (calças e saias), `camiseta` (camisetas, blusas, regatas, body, top e as camisas masculinas), `casaco` (jaquetas, moletons, blazer, cardigãs, suéter, camisas e sobretudos), `tenis` (tênis, botas, mocassim e saltos) e `vestido` |
+| `genero` | `feminino`, `masculino` ou `unissex`. Define para quem a peça pode ser escolhida (ver [A cápsula](#a-cápsula)). Sem o campo, o seed considera `feminino` |
 | `tipo` | O que a peça é de fato: saia, blusa, regata, bota, scarpin etc. |
 | `subtipo` | Modelo (ex.: `wide-leg`, `meia-lua`, `retro`). O motor evita repetir o mesmo modelo dentro da categoria |
 | `cor` | Família de cor usada pelo motor: `preto`, `branco`, `bege`, `marrom`, `cinza`, `jeans` (neutras) ou `azul`, `vermelho`, `verde`, `colorido` (destaque). Off-white conta como `branco`; creme e areia, como `bege` |
@@ -291,6 +300,14 @@ Cada peça tem:
 As peças ficam em ordem de categoria, tipo e nome. `cor`, `subtipo`, `estampa`, `marcante` e as tags alimentam o motor de regras; todos os campos (menos `imageUrl` e `linkCompra`) vão para o prompt da IA.
 
 O script `npm run enriquecer:catalogo` deduz `cor`, `subtipo`, `estampa` e `marcante` pelo id da peça. Ele serve para peças novas e só preenche o que está vazio; o resultado é um ponto de partida, então revise à mão e preencha também os outros campos. O script faz um backup em `data/catalogo.json.bak` (ignorado pelo Git).
+
+### Como adicionar peças
+
+1. Salve a foto em `capsula-frontend/public/catalogo/<categoria>/<id>.jpg`. O nome do arquivo é o `id` da peça (minúsculas, sem acento, palavras separadas por hífen).
+2. Acrescente a peça no `data/catalogo.json` com `id`, `nome`, `categoria`, `genero`, `tipo`, `imageUrl` e as tags; mantenha a ordem de categoria, tipo e nome.
+3. Rode `npm run enriquecer:catalogo` para pré-preencher `cor`, `subtipo`, `estampa` e `marcante`, e complete à mão `corDetalhe`, `material`, `modelagem`, `comprimento` e `descricao`.
+4. Rode `npm run db:seed` e reinicie a API (o catálogo é lido só quando ela sobe).
+5. No deploy: com a `DIRECT_URL` do Neon no `.env`, rode `npm run db:deploy` (se houver migração nova) e `npm run db:seed`; depois apague a `DIRECT_URL`.
 
 ## Scripts
 
@@ -316,6 +333,7 @@ api/
 ├── ia.js                     # prompt, comunicação com o OpenRouter e rodízio de modelos
 ├── capsula.js                # motor de regras que monta a cápsula
 ├── faixas.js                 # faixas etárias aceitas no questionário
+├── generos.js                # respostas de gênero e quais peças servem para cada uma
 ├── email.js                  # envio de e-mail (link de redefinição de senha)
 ├── routes/
 │   ├── auth.js               # cadastro, login, logout, eu, esqueci/redefinir senha
@@ -392,7 +410,7 @@ São dois projetos na Vercel: a API (este repositório, pasta `api`) e o front (
 
 ## Limitações conhecidas e próximos passos
 
-- O catálogo é voltado ao público feminino nesta versão (a cápsula sempre tem vestido e bolsa). Peças masculinas e uma pergunta de gênero ficam como evolução.
+- O catálogo masculino ainda é pequeno (30 peças) e tem só uma calça que não é jeans; vale incluir calças de sarja, alfaiataria e bermudas.
 - Os limites de login e cadastro ficam na memória: com mais de uma instância da API, cada uma conta separado.
 - O limite de gerações é só por IP e os valores atuais são provisórios. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
