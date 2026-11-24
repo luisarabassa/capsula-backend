@@ -7,6 +7,7 @@ export function paraCatalogo(peca) {
     id: peca.id,
     nome: peca.nome,
     categoria: peca.categoria,
+    genero: peca.genero,
     imageUrl: peca.imageUrl,
     tags: {
       estilo: peca.estilos,

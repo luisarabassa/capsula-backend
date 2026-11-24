@@ -63,6 +63,8 @@ model Peca {
   id         String        @id // slug do catálogo, ex.: bolsa-estruturada-preta
   nome       String
   categoria  Categoria
+  // feminino, masculino ou unissex (ver generos.js): define para quem a peça pode ser escolhida
+  genero      String        @default("feminino")
   imageUrl   String
   linkCompra  String?
   // o que a peça é de fato (saia, blusa, regata, bota, scarpin...); a categoria é o grupo
@@ -86,6 +88,7 @@ model Peca {
   capsulas   CapsulaPeca[]
 
   @@index([categoria])
+  @@index([genero])
   @@map("pecas")
 }
 
@@ -97,7 +100,9 @@ model Capsula {
   // HMAC do IP (LGPD): usado no limite de gerações por IP
   ipHash       String
 
-  // respostas do questionário (RF005); faixaEtaria nula nas cápsulas anteriores a essa pergunta
+  // respostas do questionário (RF005); faixaEtaria e genero nulos nas cápsulas anteriores a essas perguntas
+  // genero: como a pessoa se identifica (mulher, homem, nao-binario; ver generos.js)
+  genero       String?
   faixaEtaria  String?
   estilos      String[]
   contextos    String[]

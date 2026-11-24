@@ -1,6 +1,7 @@
 // IA generativa (OpenRouter): monta o prompt, consulta os modelos em rodízio e valida a resposta
-import { COTAS, TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques } from "./capsula.js";
+import { TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques, cotasDo, limitesJeans } from "./capsula.js";
 import { FAIXAS_ETARIAS } from "./faixas.js";
+import { GENEROS, pecasDoGenero } from "./generos.js";
 
 const API_KEY = process.env.OPENROUTER_API_KEY;
 
@@ -28,20 +29,23 @@ const MAX_TENTATIVAS = 4;      // cada tentativa usa o próximo modelo da lista
 const TIMEOUT_MS = 18000;      // por tentativa (limitado pelo que sobrou do orçamento)
 const MAX_TOKENS = 1500;       // folga pra modelos que "pensam" antes de responder
 
-const COMPOSICAO_TEXTO = Object.entries(COTAS)
-  .map(([categoria, n]) => `${n} ${categoria}`)
-  .join(", ");
+function composicaoTexto(genero) {
+  return Object.entries(cotasDo(genero))
+    .map(([categoria, n]) => `${n} ${categoria}`)
+    .join(", ");
+}
 
 const CONSUMO = {
   qualiDurab: "Qualidade e durabilidade: prefere peças de boa qualidade, atemporais, que durem muito",
   versatCusto: "Versatilidade e custo-benefício: prefere peças básicas, muito combináveis e de valor acessível",
-  identif: "Identificação imediata: prefere peças que a façam sentir bem na hora, mesmo sem foco em durabilidade"
+  identif: "Identificação imediata: prefere peças com que se sinta bem na hora, mesmo sem foco em durabilidade"
 };
 
 
 // preenchidos por prepararCatalogo quando o servidor sobe
 let idsValidos = new Set();
-let CATALOGO_PARA_PROMPT = "";
+// um texto de catálogo para cada resposta de gênero (só com as peças que servem para ela)
+let CATALOGO_PARA_PROMPT = {};
 
 // catálogo em formato compacto (agrupado por categoria, sem imageUrl/linkCompra),
 // montado uma vez só. Gasta menos tokens que JSON, o que ajuda no tempo de resposta.
@@ -49,7 +53,13 @@ let CATALOGO_PARA_PROMPT = "";
 // descrição), para a IA entender o que é cada uma e personalizar melhor a escolha.
 export function prepararCatalogo(catalogo) {
   idsValidos = new Set(catalogo.map((item) => item.id));
-  CATALOGO_PARA_PROMPT = Object.keys(COTAS)
+  CATALOGO_PARA_PROMPT = Object.fromEntries(
+    Object.keys(GENEROS).map((genero) => [genero, formatarCatalogo(pecasDoGenero(catalogo, genero), cotasDo(genero))])
+  );
+}
+
+function formatarCatalogo(catalogo, cotas) {
+  return Object.keys(cotas)
     .map((categoria) => {
       const linhas = catalogo
         .filter((item) => item.categoria === categoria)
@@ -82,12 +92,21 @@ export function descreverModelos() {
 }
 
 // monta o texto que vai pra LLM, com o perfil do usuário e o catálogo
-export function montarPrompt({ faixaEtaria, estilos, contextos, paleta, consumo }) {
+export function montarPrompt({ genero, faixaEtaria, estilos, contextos, paleta, consumo }) {
   const prioridades = consumo.map((id) => CONSUMO[id]).filter(Boolean);
+  const jeans = limitesJeans(genero);
+  const temBolsa = (cotasDo(genero).bolsa ?? 0) > 0;
+  const acabamento = temBolsa
+    ? "Tênis e bolsa aparecem em todos os looks, então escolha peças neutras para eles (no máximo 1 peça de destaque entre tênis e bolsa, e o primeiro tênis sempre neutro)."
+    : "Os calçados aparecem em todos os looks, então o primeiro calçado é sempre neutro e no máximo 1 deles pode ser peça de destaque.";
+  const combinacao = temBolsa
+    ? "O vestido, os tênis e a bolsa precisam combinar entre si e com o restante."
+    : "Os calçados precisam combinar com todas as calças e partes de cima.";
 
   return `Você é a IA curadora de guarda-roupa cápsula da Cápsula.
 
 PERFIL DO USUÁRIO:
+Como se identifica: ${GENEROS[genero] ?? "não informado"}
 Faixa etária: ${FAIXAS_ETARIAS[faixaEtaria] ?? "não informada"}
 Estilos: ${estilos.join(", ")}
 Contextos frequentados: ${contextos.join(", ")}
@@ -95,16 +114,16 @@ Paleta de cor preferida: ${paleta}
 Prioridades de consumo: ${prioridades.length ? prioridades.join("; ") : "não informadas"}
 
 CATÁLOGO DISPONÍVEL, agrupado por categoria, no formato "- id | tipo | modelo | cor (tom) | material | modelagem, comprimento | estilo | contexto | paleta | descrição" (escolha SOMENTE ids que aparecem aqui, nunca invente um id novo).
-Cada categoria é um grupo da composição: "calca" inclui calças e saias; "camiseta" inclui camisetas, blusas, regatas, body e top; "casaco" inclui jaquetas, blazer, cardigãs, suéter, camisas e sobretudos; "tenis" inclui tênis, botas, mocassim e saltos. Use o tipo, a modelagem e a descrição para montar looks coerentes entre si:
-${CATALOGO_PARA_PROMPT}
+Cada categoria é um grupo da composição: "calca" inclui calças e saias; "camiseta" inclui camisetas, blusas, regatas, body, top e algumas camisas; "casaco" inclui jaquetas, moletons, blazer, cardigãs, suéter, camisas e sobretudos; "tenis" inclui tênis, botas, mocassim e saltos. Use o tipo, a modelagem e a descrição para montar looks coerentes entre si:
+${CATALOGO_PARA_PROMPT[genero] ?? CATALOGO_PARA_PROMPT["nao-binario"]}
 
 REGRAS OBRIGATÓRIAS:
-- Escolha exatamente ${TOTAL_PECAS} ids, com esta composição: ${COMPOSICAO_TEXTO}.
+- Escolha exatamente ${TOTAL_PECAS} ids, com esta composição: ${composicaoTexto(genero)}.
 - Um guarda-roupa cápsula é feito de peças que se combinam entre si. Monte uma base com cores neutras (${CORES_NEUTRAS.join(", ")}) e use no máximo ${limiteDestaques(paleta)} peças de destaque (cor forte ou estampada).
 - Dentro da mesma categoria, escolha modelos DIFERENTES (campo "modelo"). Nunca escolha duas peças do mesmo modelo, nem a mesma peça em outra cor.
-- Peças "marcantes" ou estampadas contam como peças de destaque. Tênis e bolsa aparecem em todos os looks, então escolha peças neutras para eles (no máximo 1 peça de destaque entre tênis e bolsa, e o primeiro tênis sempre neutro).
-- Evite excesso de jeans: no máximo 2 peças jeans na cápsula inteira e só 1 calça jeans.
-- O vestido, os tênis e a bolsa precisam combinar entre si e com o restante.
+- Peças "marcantes" ou estampadas contam como peças de destaque. ${acabamento}
+- Evite excesso de jeans: no máximo ${jeans.total} peças jeans na cápsula inteira e no máximo ${jeans.calcas} ${jeans.calcas === 1 ? "calça jeans" : "calças jeans"}.
+- ${combinacao}
 - O catálogo não tem preço nem qualidade, então use o estilo como indicador das prioridades: peças "basico" e de paleta neutra tendem a ser mais versáteis; "tradicional" e "elegante" tendem a ser mais duráveis; "criativo" e "romantico" tendem a gerar identificação imediata.
 - Considere a faixa etária para escolher modelagens e propostas coerentes com a fase de vida e a rotina típica dessa idade, sem estereótipos: a idade ajusta a escolha, mas o estilo declarado tem prioridade.
 - Cite as prioridades de consumo na explicação, em linguagem natural, sem citar nomes de tags entre aspas.

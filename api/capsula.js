@@ -1,6 +1,17 @@
+import { pecasDoGenero } from "./generos.js";
+
 // composição fixa da cápsula: quantas peças de cada categoria (total = 12)
 export const COTAS = { bolsa: 1, calca: 3, camiseta: 3, casaco: 2, tenis: 2, vestido: 1 };
 export const TOTAL_PECAS = Object.values(COTAS).reduce((soma, n) => soma + n, 0);
+
+// quem se identifica como homem recebe uma cápsula sem vestido e sem bolsa: as duas
+// vagas viram mais uma calça e mais uma camiseta (continua com 12 peças).
+// Mulher e pessoa não binária usam a composição de COTAS.
+const COTAS_HOMEM = { calca: 4, camiseta: 4, casaco: 2, tenis: 2 };
+
+export function cotasDo(genero) {
+  return genero === "homem" ? COTAS_HOMEM : COTAS;
+}
 
 // ordem em que as categorias são escolhidas: primeiro as peças que definem a base
 // do guarda-roupa, depois o vestido, e por último tênis e bolsa, que precisam
@@ -10,9 +21,17 @@ const ORDEM_ESCOLHA = ["casaco", "calca", "camiseta", "vestido", "tenis", "bolsa
 // peças de "acabamento": aparecem em todo look, então precisam ser versáteis
 const ACABAMENTO = ["tenis", "bolsa"];
 
-// no máximo 2 peças jeans na cápsula inteira, e só 1 delas pode ser calça
-const LIMITE_JEANS = 2;
-const LIMITE_CALCAS_JEANS = 1;
+// no máximo 2 peças jeans na cápsula inteira, e só 1 delas pode ser calça.
+// Na cápsula de homem são 4 calças e quase todas as calças masculinas do catálogo são
+// jeans, então o limite é maior (revise quando entrarem calças de outros tecidos)
+const LIMITES_JEANS = {
+  padrao: { total: 2, calcas: 1 },
+  homem: { total: 4, calcas: 3 }
+};
+
+export function limitesJeans(genero) {
+  return LIMITES_JEANS[genero] ?? LIMITES_JEANS.padrao;
+}
 
 // cores que combinam com quase tudo; o que não está aqui conta como peça de destaque
 export const CORES_NEUTRAS = ["preto", "branco", "bege", "marrom", "cinza", "jeans"];
@@ -101,9 +120,10 @@ function pontuarCandidata(item, selecionadas, perfil, idsDaIA) {
 
   // jeans demais deixa a cápsula repetitiva
   if (ehJeans(item)) {
-    if (selecionadas.filter(ehJeans).length >= LIMITE_JEANS) pontos -= PESO.violacaoDeRegra;
+    const limite = limitesJeans(perfil.genero);
+    if (selecionadas.filter(ehJeans).length >= limite.total) pontos -= PESO.violacaoDeRegra;
     const calcasJeans = selecionadas.filter((p) => p.categoria === "calca" && ehJeans(p)).length;
-    if (item.categoria === "calca" && calcasJeans >= LIMITE_CALCAS_JEANS) {
+    if (item.categoria === "calca" && calcasJeans >= limite.calcas) {
       pontos -= PESO.violacaoDeRegra;
     }
   }
@@ -134,7 +154,8 @@ function embaralhar(lista) {
   return copia;
 }
 
-// Monta a cápsula com a composição de COTAS. Escolhe peça por peça, e cada escolha
+// Monta a cápsula com a composição do gênero (cotasDo), só com as peças que servem
+// para ele (pecasDoGenero). Escolhe peça por peça, e cada escolha
 // leva em conta o que já foi escolhido (variedade, cores e limite de destaques).
 // idsEscolhidosPelaIA ganha um bônus, mas não é aceito às cegas. Com lista vazia,
 // vira a seleção por regras usada como fallback.
@@ -142,11 +163,15 @@ function embaralhar(lista) {
 export function montarCapsula(catalogo, idsEscolhidosPelaIA, perfil, sorteio = embaralhar) {
   const idsDaIA = new Set(idsEscolhidosPelaIA);
   const selecionadas = [];
+  const cotas = cotasDo(perfil.genero);
+  const pecas = pecasDoGenero(catalogo, perfil.genero);
 
   for (const categoria of ORDEM_ESCOLHA) {
-    let candidatas = sorteio(catalogo.filter((item) => item.categoria === categoria));
+    const cota = cotas[categoria] ?? 0;
+    if (cota === 0) continue;
+    let candidatas = sorteio(pecas.filter((item) => item.categoria === categoria));
 
-    for (let n = 0; n < COTAS[categoria] && candidatas.length > 0; n++) {
+    for (let n = 0; n < cota && candidatas.length > 0; n++) {
       let melhor = candidatas[0];
       let melhorPontos = -Infinity;
 

@@ -11,6 +11,7 @@ export async function salvarGeracao({ ipHash, faixaEtaria, perfil, consumo, expl
   const capsula = await prisma.capsula.create({
     data: {
       ipHash,
+      genero: perfil.genero,
       faixaEtaria,
       estilos: perfil.estilos,
       contextos: perfil.contextos,
@@ -134,6 +135,7 @@ export async function buscarDoUsuario(capsulaId, usuarioId) {
       nome: true,
       salvaEm: true,
       criadoEm: true,
+      genero: true,
       faixaEtaria: true,
       estilos: true,
       contextos: true,
@@ -148,10 +150,10 @@ export async function buscarDoUsuario(capsulaId, usuarioId) {
   });
   if (!capsula) return null;
 
-  const { faixaEtaria, estilos, contextos, paleta, consumo, itens, ...resto } = capsula;
+  const { genero, faixaEtaria, estilos, contextos, paleta, consumo, itens, ...resto } = capsula;
   return {
     ...resto,
-    respostas: { faixaEtaria, estilos, contextos, paleta, consumo },
+    respostas: { genero, faixaEtaria, estilos, contextos, paleta, consumo },
     itens: itens.map(({ peca }) => ({ ...paraCatalogo(peca), ativa: peca.ativa }))
   };
 }

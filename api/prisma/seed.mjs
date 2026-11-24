@@ -10,6 +10,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { GENEROS_PECA } from "../generos.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const caminho = path.join(__dirname, "..", "data", "catalogo.json");
@@ -25,6 +26,7 @@ function paraBanco(item) {
   return {
     nome: item.nome,
     categoria: item.categoria,
+    genero: item.genero ?? "feminino",
     imageUrl: item.imageUrl,
     linkCompra: item.linkCompra ?? null,
     tipo: item.tipo ?? null,
@@ -48,6 +50,10 @@ async function main() {
   const ids = catalogo.map((item) => item.id);
   if (new Set(ids).size !== ids.length) {
     throw new Error("O catalogo.json tem ids repetidos.");
+  }
+  const semGenero = catalogo.filter((item) => item.genero !== undefined && !GENEROS_PECA.includes(item.genero));
+  if (semGenero.length > 0) {
+    throw new Error(`Gênero inválido (use ${GENEROS_PECA.join(", ")}): ${semGenero.map((item) => item.id).join(", ")}`);
   }
 
   const antes = await prisma.peca.count();

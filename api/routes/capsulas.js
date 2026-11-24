@@ -21,6 +21,7 @@ import {
 import { montarPrompt, obterEscolhaDaIA, explicacaoFallback } from "../ia.js";
 import { montarCapsula } from "../capsula.js";
 import { faixaValida } from "../faixas.js";
+import { generoValido } from "../generos.js";
 import { definirFaixaEtaria } from "../db/usuarios.js";
 
 const NAO_ENCONTRADA = { erro: "Cápsula não encontrada." };
@@ -40,8 +41,11 @@ export function rotasCapsulas(catalogo) {
 
   rotas.post("/capsula/gerar", limiteGeracao, async (req, res) => {
     const inicio = Date.now();
-    const { faixaEtaria, estilos, contextos, paleta, consumo = [] } = req.body ?? {};
+    const { genero, faixaEtaria, estilos, contextos, paleta, consumo = [] } = req.body ?? {};
 
+    if (!generoValido(genero)) {
+      return res.status(400).json({ erro: "Campo 'genero' é obrigatório (mulher, homem ou nao-binario)." });
+    }
     if (!faixaValida(faixaEtaria)) {
       return res.status(400).json({ erro: "Campo 'faixaEtaria' é obrigatório (18a24, 25a34, 35a44, 45a54, 55a64 ou 65mais)." });
     }
@@ -62,7 +66,7 @@ export function rotasCapsulas(catalogo) {
       return res.status(400).json({ erro: "As listas devem conter apenas textos." });
     }
 
-    const perfil = { estilos, contextos, paleta };
+    const perfil = { genero, estilos, contextos, paleta };
     const prompt = montarPrompt({ ...perfil, faixaEtaria, consumo });
 
     let idsDaIA = [];
