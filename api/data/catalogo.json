@@ -3,6 +3,7 @@
     "id": "bolsa-clutches-azul",
     "nome": "Bolsa Baguete de Camurça Azul-Claro",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "baguete",
     "cor": "azul",
@@ -34,6 +35,7 @@
     "id": "bolsa-clutches-vermelha",
     "nome": "Bolsa Bowling de Verniz Vermelho-Vinho",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "bowling",
     "cor": "vermelho",
@@ -65,6 +67,7 @@
     "id": "bolsa-grande-preta-corino",
     "nome": "Bolsa Hobo Grande Preta",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "hobo",
     "cor": "preto",
@@ -98,6 +101,7 @@
     "id": "bolsa-clutches-preta-corino-brilhante",
     "nome": "Bolsa Hobo de Verniz Preta",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "hobo",
     "cor": "preto",
@@ -129,6 +133,7 @@
     "id": "bolsa-estruturada-preta",
     "nome": "Bolsa Tote Estruturada Preta",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "estruturada",
     "cor": "preto",
@@ -162,6 +167,7 @@
     "id": "bolsa-tote-branca-com-alca-marrom",
     "nome": "Bolsa Tote de Lona Off-White com Alças Caramelo",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "tote",
     "cor": "branco",
@@ -195,6 +201,7 @@
     "id": "bolsa-tote-bege-escuro",
     "nome": "Bolsa Tote de Nylon Bege-Claro",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "tote",
     "cor": "bege",
@@ -227,6 +234,7 @@
     "id": "bolsa-transversal-esportiva",
     "nome": "Bolsa Transversal Pequena Off-White",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "transversal",
     "cor": "branco",
@@ -258,6 +266,7 @@
     "id": "bolsa-grande-couro-marrom",
     "nome": "Bolsa de Mão Estruturada Marrom-Café",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "grande",
     "cor": "marrom",
@@ -289,6 +298,7 @@
     "id": "bolsa-grande-marrom-estampada",
     "nome": "Bolsa de Mão Grande Monograma Marrom",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "grande",
     "cor": "marrom",
@@ -320,6 +330,7 @@
     "id": "bolsa-clutches-branca-textura",
     "nome": "Bolsa de Mão Trançada Off-White com Nó",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "trancada",
     "cor": "branco",
@@ -351,6 +362,7 @@
     "id": "bolsa-clutches-branca-lenco",
     "nome": "Bolsa de Ombro Franzida Off-White com Lenço de Poá",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "ombro",
     "cor": "branco",
@@ -382,6 +394,7 @@
     "id": "bolsa-clutches-branca",
     "nome": "Bolsa de Ombro Meia-Lua Off-White",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "meia-lua",
     "cor": "branco",
@@ -415,6 +428,7 @@
     "id": "bolsa-clutches-preta",
     "nome": "Bolsa de Ombro Meia-Lua Preta",
     "categoria": "bolsa",
+    "genero": "feminino",
     "tipo": "bolsa",
     "subtipo": "meia-lua",
     "cor": "preto",
@@ -447,6 +461,7 @@
     "id": "calca-fluida-estampada",
     "nome": "Calça Fluida com Estampa Zebra Preta e Off-White",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "fluida",
     "cor": "preto",
@@ -478,6 +493,7 @@
     "id": "calca-jeans-pantalona-lavagem-media",
     "nome": "Calça Jeans Flare Azul-Médio",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "pantalona",
     "cor": "jeans",
@@ -510,6 +526,7 @@
     "id": "calca-jeans-wide-leg-branca",
     "nome": "Calça Jeans Flare Off-White com Barra Desfiada",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "flare",
     "cor": "branco",
@@ -542,6 +559,7 @@
     "id": "calca-jeans-mom-lavagem-media",
     "nome": "Calça Jeans Mom Azul-Médio",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "mom",
     "cor": "jeans",
@@ -573,6 +591,7 @@
     "id": "calca-jeans-wide-leg-branca-costura-marrom",
     "nome": "Calça Jeans Pantacourt Off-White com Pespontos Caramelo",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "pantacourt",
     "cor": "branco",
@@ -605,6 +624,7 @@
     "id": "calca-jeans-reta-lavagem-clara",
     "nome": "Calça Jeans Reta Azul-Claro",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "reta",
     "cor": "jeans",
@@ -633,9 +653,178 @@
     "linkCompra": null
   },
   {
+    "id": "calca-jeans-masc-reta-clara",
+    "nome": "Calça Jeans Reta Azul-Claro",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "reta",
+    "cor": "jeans",
+    "corDetalhe": "azul-claro",
+    "material": "jeans",
+    "modelagem": "reta",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans reta em lavagem azul-claro, leve e despojada. Combina com camisetas brancas ou pretas e tênis claros.",
+    "imageUrl": "/catalogo/calca/calca-jeans-masc-reta-clara.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-masc-reta-escura",
+    "nome": "Calça Jeans Reta Azul-Escuro",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "reta",
+    "cor": "jeans",
+    "corDetalhe": "azul-escuro (índigo)",
+    "material": "jeans",
+    "modelagem": "reta",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "tradicional",
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "faculdade",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans reta em lavagem índigo escura, sem desgaste. Mais arrumada, funciona com camisa e mocassim para o trabalho ou jantar.",
+    "imageUrl": "/catalogo/calca/calca-jeans-masc-reta-escura.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-masc-reta-basica",
+    "nome": "Calça Jeans Reta Azul-Médio",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "reta",
+    "cor": "jeans",
+    "corDetalhe": "azul-médio",
+    "material": "jeans",
+    "modelagem": "reta",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "shopping",
+        "passeios",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans reta clássica em lavagem azul-médio, cintura média. A base mais versátil do guarda-roupa: vai com camiseta, camisa e tênis.",
+    "imageUrl": "/catalogo/calca/calca-jeans-masc-reta-basica.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-masc-reta-preta",
+    "nome": "Calça Jeans Reta Preta",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "reta",
+    "cor": "preto",
+    "corDetalhe": "preto lavado",
+    "material": "jeans",
+    "modelagem": "reta",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo",
+        "elegante"
+      ],
+      "contexto": [
+        "bares",
+        "restaurantes",
+        "faculdade",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans reta preta com lavagem levemente desbotada. Discreta e versátil, do dia à noite, com camiseta, moletom ou jaqueta de couro.",
+    "imageUrl": "/catalogo/calca/calca-jeans-masc-reta-preta.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-masc-wide-clara",
+    "nome": "Calça Jeans Wide Leg Azul-Claro",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "wide-leg",
+    "cor": "jeans",
+    "corDetalhe": "azul-claro",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans de pernas amplas em lavagem azul-claro, estilo anos 90. Despojada; pede camiseta e tênis robusto ou retrô.",
+    "imageUrl": "/catalogo/calca/calca-jeans-masc-wide-clara.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "calca-jeans-lavagem-clara",
     "nome": "Calça Jeans Wide Leg Azul-Claro Estonada",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "wide-leg",
     "cor": "jeans",
@@ -667,6 +856,7 @@
     "id": "calca-jeans-wide-leg-lavagem-clara",
     "nome": "Calça Jeans Wide Leg Azul-Claro Estonada de Cintura Alta",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "wide-leg",
     "cor": "jeans",
@@ -698,6 +888,7 @@
     "id": "calca-jeans-wide-leg-lavagem-escura",
     "nome": "Calça Jeans Wide Leg Azul-Escuro",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "wide-leg",
     "cor": "jeans",
@@ -728,9 +919,76 @@
     "linkCompra": null
   },
   {
+    "id": "calca-jeans-masc-wide-escura",
+    "nome": "Calça Jeans Wide Leg Azul-Escuro Vintage",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "wide-leg",
+    "cor": "jeans",
+    "corDetalhe": "azul-escuro com desgaste vintage",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans ampla em azul-escuro com desbotado vintage nas pernas. Casual e com personalidade, combina com moletom e jaqueta.",
+    "imageUrl": "/catalogo/calca/calca-jeans-masc-wide-escura.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-jeans-masc-wide-preta",
+    "nome": "Calça Jeans Wide Leg Preta Estonada",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "wide-leg",
+    "cor": "preto",
+    "corDetalhe": "preto estonado",
+    "material": "jeans",
+    "modelagem": "ampla",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "esportivo"
+      ],
+      "contexto": [
+        "bares",
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans preta bem ampla, com lavagem estonada e leve desgaste. Visual streetwear; vai com camiseta oversize e tênis de cano alto.",
+    "imageUrl": "/catalogo/calca/calca-jeans-masc-wide-preta.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "calca-jeans-wide-leg-lavagem-media-rasgada",
     "nome": "Calça Jeans Wide Leg Rasgada Azul-Médio",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "wide-leg",
     "cor": "jeans",
@@ -763,6 +1021,7 @@
     "id": "calca-jeans-wide-leg-lavagem-media-com-listras",
     "nome": "Calça Jeans Wide Leg Risca de Giz com Barra Dobrada",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "listrada",
     "cor": "jeans",
@@ -795,6 +1054,7 @@
     "id": "calca-jeans-wide-leg-azul",
     "nome": "Calça Jeans Wide Leg com Recortes Azul-Médio",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "wide-leg",
     "cor": "jeans",
@@ -826,6 +1086,7 @@
     "id": "calca-com-listras",
     "nome": "Calça Listrada Azul-Claro com Cordão",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "listrada",
     "cor": "azul",
@@ -857,6 +1118,7 @@
     "id": "calca-branca-barra-dobrada",
     "nome": "Calça Pantalona Branca com Cós Dobrado",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "pantalona",
     "cor": "branco",
@@ -888,6 +1150,7 @@
     "id": "calca-reta-preta-basica",
     "nome": "Calça Pantalona de Cetim Preta com Cós de Elástico",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "cetim",
     "cor": "preto",
@@ -920,6 +1183,7 @@
     "id": "calca-couro-marrom",
     "nome": "Calça Pantalona de Couro Sintético Marrom-Chocolate",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "couro",
     "cor": "marrom",
@@ -951,6 +1215,7 @@
     "id": "calca-linho-clara",
     "nome": "Calça Pantalona de Linho Areia com Cordão",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "linho",
     "cor": "bege",
@@ -983,6 +1248,7 @@
     "id": "calca-wide-leg-marrom-costuras-brancas",
     "nome": "Calça Wide Leg Marrom-Café com Pespontos Brancos",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "wide-leg",
     "cor": "marrom",
@@ -1012,9 +1278,44 @@
     "linkCompra": null
   },
   {
+    "id": "calca-tecido-masc-reta-preta",
+    "nome": "Calça de Alfaiataria Preta com Pregas",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "alfaiataria",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "tecido de alfaiataria",
+    "modelagem": "reta com pregas",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça de alfaiataria preta, reta e com pregas na frente. Arruma qualquer look: com camisa e mocassim ou com camiseta e tênis branco.",
+    "imageUrl": "/catalogo/calca/calca-tecido-masc-reta-preta.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "calca-reta-preta-alfaiataria",
     "nome": "Calça de Alfaiataria Reta Preta",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "alfaiataria",
     "cor": "preto",
@@ -1045,6 +1346,7 @@
     "id": "calca-reta-cinza-alfaiataria",
     "nome": "Calça de Alfaiataria com Pregas Cinza-Mescla",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "alfaiataria",
     "cor": "cinza",
@@ -1075,6 +1377,7 @@
     "id": "calca-moletom-esportiva",
     "nome": "Calça de Moletom Cinza-Mescla",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "calça",
     "subtipo": "moletom",
     "cor": "cinza",
@@ -1105,6 +1408,7 @@
     "id": "saia-curta-jeans",
     "nome": "Saia Curta Jeans Azul-Claro",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "saia",
     "subtipo": "saia-curta",
     "cor": "jeans",
@@ -1136,6 +1440,7 @@
     "id": "saia-longa-preta",
     "nome": "Saia Longa Evasê Preta",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "saia",
     "subtipo": "saia-longa",
     "cor": "preto",
@@ -1168,6 +1473,7 @@
     "id": "saia-longa-branca-cetim",
     "nome": "Saia Midi de Cetim Off-White",
     "categoria": "calca",
+    "genero": "feminino",
     "tipo": "saia",
     "subtipo": "saia-midi",
     "cor": "branco",
@@ -1199,6 +1505,7 @@
     "id": "blusa-branca-assimetrica",
     "nome": "Blusa Assimétrica Drapeada Off-White",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "blusa",
     "subtipo": "assimetrica",
     "cor": "branco",
@@ -1230,6 +1537,7 @@
     "id": "blusa-cavada-preta",
     "nome": "Blusa Cavada Canelada Preta",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "blusa",
     "subtipo": "cavada",
     "cor": "preto",
@@ -1262,6 +1570,7 @@
     "id": "blusa-cavada-vermelha",
     "nome": "Blusa Cavada Vermelho-Cereja",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "blusa",
     "subtipo": "cavada",
     "cor": "vermelho",
@@ -1292,6 +1601,7 @@
     "id": "blusa-preta-assimetrica",
     "nome": "Blusa Cropped Ombro a Ombro Preta",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "blusa",
     "subtipo": "ombro-a-ombro",
     "cor": "preto",
@@ -1323,6 +1633,7 @@
     "id": "blusa-curta-preta-colo-aberto",
     "nome": "Blusa Cropped Preta com Decote Quadrado e Manga Bufante",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "blusa",
     "subtipo": "decote-quadrado",
     "cor": "preto",
@@ -1354,6 +1665,7 @@
     "id": "body-preto-basico",
     "nome": "Body Preto de Manga Longa com Decote Quadrado",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "body",
     "subtipo": "body",
     "cor": "preto",
@@ -1383,9 +1695,111 @@
     "linkCompra": null
   },
   {
+    "id": "camisa-masc-listrada-azul",
+    "nome": "Camisa Listrada Azul-Claro e Branca",
+    "categoria": "camiseta",
+    "genero": "masculino",
+    "tipo": "camisa",
+    "subtipo": "camisa-listrada",
+    "cor": "azul",
+    "corDetalhe": "azul-claro com listras brancas finas",
+    "material": "algodão",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "tradicional",
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "faculdade",
+        "passeios"
+      ],
+      "paleta": [
+        "contraste",
+        "colorida"
+      ]
+    },
+    "descricao": "Camisa social de listras finas azul-claro e branco. Clássica para o trabalho; com jeans e tênis branco fica mais descontraída.",
+    "imageUrl": "/catalogo/camiseta/camisa-masc-listrada-azul.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camisa-masc-azul-escuro",
+    "nome": "Camisa de Malha Azul-Marinho",
+    "categoria": "camiseta",
+    "genero": "masculino",
+    "tipo": "camisa",
+    "subtipo": "camisa",
+    "cor": "azul",
+    "corDetalhe": "azul-marinho",
+    "material": "malha de algodão",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "contraste",
+        "neutra"
+      ]
+    },
+    "descricao": "Camisa de manga longa azul-marinho em malha encorpada, com botões discretos. Arrumada sem ser formal; combina com alfaiataria e jeans escuro.",
+    "imageUrl": "/catalogo/camiseta/camisa-masc-azul-escuro.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camisa-masc-clara",
+    "nome": "Camisa de Sarja Off-White com Bolso",
+    "categoria": "camiseta",
+    "genero": "masculino",
+    "tipo": "camisa",
+    "subtipo": "camisa-sarja",
+    "cor": "branco",
+    "corDetalhe": "off-white (creme)",
+    "material": "sarja de algodão",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camisa de sarja off-white, oversize, com bolso no peito. Pode ser usada fechada ou aberta como sobrecamisa sobre camiseta.",
+    "imageUrl": "/catalogo/camiseta/camisa-masc-clara.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "camiseta-preta-time-oversize",
     "nome": "Camisa de Time Oversize Preta",
     "categoria": "camiseta",
+    "genero": "unissex",
     "tipo": "camiseta",
     "subtipo": "camisa-de-time",
     "cor": "preto",
@@ -1419,6 +1833,7 @@
     "id": "camiseta-vermelha-time-oversize",
     "nome": "Camisa de Time Retrô Vinho com Gola Polo Creme",
     "categoria": "camiseta",
+    "genero": "unissex",
     "tipo": "camiseta",
     "subtipo": "camisa-de-time",
     "cor": "vermelho",
@@ -1451,6 +1866,7 @@
     "id": "camiseta-branca-basica",
     "nome": "Camiseta Básica Branca",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "camiseta",
     "subtipo": "basica",
     "cor": "branco",
@@ -1480,9 +1896,43 @@
     "linkCompra": null
   },
   {
+    "id": "camiseta-masc-branca-basica",
+    "nome": "Camiseta Básica Branca",
+    "categoria": "camiseta",
+    "genero": "masculino",
+    "tipo": "camiseta",
+    "subtipo": "basica",
+    "cor": "branco",
+    "corDetalhe": "branco",
+    "material": "malha de algodão",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camiseta branca lisa de gola careca. Peça coringa que combina com qualquer calça, jaqueta ou camisa aberta.",
+    "imageUrl": "/catalogo/camiseta/camiseta-masc-branca-basica.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "camiseta-t-shirt-marrom",
     "nome": "Camiseta Básica Marrom-Café Ajustada",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "camiseta",
     "subtipo": "basica",
     "cor": "marrom",
@@ -1511,9 +1961,44 @@
     "linkCompra": null
   },
   {
+    "id": "camiseta-masc-preta-basica",
+    "nome": "Camiseta Básica Preta",
+    "categoria": "camiseta",
+    "genero": "masculino",
+    "tipo": "camiseta",
+    "subtipo": "basica",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "malha de algodão",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camiseta preta lisa de gola careca. Básica e versátil; vai com jeans, alfaiataria e jaquetas.",
+    "imageUrl": "/catalogo/camiseta/camiseta-masc-preta-basica.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "camiseta-t-shirt-preta",
     "nome": "Camiseta Básica Preta Ajustada",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "camiseta",
     "subtipo": "basica",
     "cor": "preto",
@@ -1546,6 +2031,7 @@
     "id": "camiseta-t-shirt-com-botoes-marrom",
     "nome": "Camiseta Henley Marrom-Café com Botões",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "camiseta",
     "subtipo": "henley",
     "cor": "marrom",
@@ -1577,6 +2063,7 @@
     "id": "camiseta-estampada-cerejas-bege",
     "nome": "Camiseta Off-White com Estampa de Cerejas",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "camiseta",
     "subtipo": "estampada",
     "cor": "bege",
@@ -1606,9 +2093,44 @@
     "linkCompra": null
   },
   {
+    "id": "camiseta-masc-branca-estampada-gooddays",
+    "nome": "Camiseta Oversize Off-White com Estampa Azul",
+    "categoria": "camiseta",
+    "genero": "masculino",
+    "tipo": "camiseta",
+    "subtipo": "estampada",
+    "cor": "branco",
+    "corDetalhe": "off-white com estampa azul",
+    "material": "malha de algodão",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": true,
+    "marcante": true,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "contraste",
+        "colorida"
+      ]
+    },
+    "descricao": "Camiseta oversize off-white com estampa grande nas costas, em azul, de flor e paisagem com lettering. Peça de destaque para looks casuais com jeans.",
+    "imageUrl": "/catalogo/camiseta/camiseta-masc-branca-estampada-gooddays.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "camiseta-estampada-kingdom-verde",
     "nome": "Camiseta Oversize Verde Estonada com Estampa Floral",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "camiseta",
     "subtipo": "estampada",
     "cor": "verde",
@@ -1638,9 +2160,44 @@
     "linkCompra": null
   },
   {
+    "id": "camiseta-masc-preta-branca-basica",
+    "nome": "Camiseta Ringer Azul-Marinho com Debrum Branco",
+    "categoria": "camiseta",
+    "genero": "masculino",
+    "tipo": "camiseta",
+    "subtipo": "ringer",
+    "cor": "azul",
+    "corDetalhe": "azul-marinho com gola e mangas brancas",
+    "material": "malha de algodão",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "basico",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "contraste"
+      ]
+    },
+    "descricao": "Camiseta azul-marinho com gola e barra das mangas em branco, estilo ringer retrô. Casual; combina com jeans claro e tênis branco.",
+    "imageUrl": "/catalogo/camiseta/camiseta-masc-preta-branca-basica.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "camiseta-listrada-branca",
     "nome": "Camiseta de Manga Longa Listrada Off-White e Preta",
     "categoria": "camiseta",
+    "genero": "unissex",
     "tipo": "camiseta",
     "subtipo": "listrada",
     "cor": "branco",
@@ -1674,6 +2231,7 @@
     "id": "regata-branca",
     "nome": "Regata de Alcinha Branca",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "regata",
     "subtipo": "regata",
     "cor": "branco",
@@ -1704,6 +2262,7 @@
     "id": "regata-preta",
     "nome": "Regata de Alcinha Preta com Franzido",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "regata",
     "subtipo": "regata",
     "cor": "preto",
@@ -1735,6 +2294,7 @@
     "id": "top-tomara-que-caia-bege-romantico",
     "nome": "Top Tomara que Caia Off-White com Laço e Babados",
     "categoria": "camiseta",
+    "genero": "feminino",
     "tipo": "top",
     "subtipo": "top",
     "cor": "branco",
@@ -1766,6 +2326,7 @@
     "id": "casaco-blazer-preto",
     "nome": "Blazer Preto com Mangas Franzidas",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "blazer",
     "subtipo": "blazer",
     "cor": "preto",
@@ -1797,6 +2358,7 @@
     "id": "camisa-branca-tradicional",
     "nome": "Camisa Branca Oversize de Algodão",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "camisa",
     "subtipo": "camisa",
     "cor": "branco",
@@ -1830,6 +2392,7 @@
     "id": "camisa-branca",
     "nome": "Camisa de Linho Branca Oversize com Bolso",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "camisa",
     "subtipo": "camisa-linho",
     "cor": "branco",
@@ -1862,6 +2425,7 @@
     "id": "cardigan-lacos-romantico",
     "nome": "Cardigã Cropped Trançado Azul-Acinzentado com Laços Pretos",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "cardigã",
     "subtipo": "cardigan-lacos",
     "cor": "azul",
@@ -1894,6 +2458,7 @@
     "id": "casaco-cardigan-bege-curto-basico",
     "nome": "Cardigã Curto Canelado Creme com Botões",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "cardigã",
     "subtipo": "cardigan-curto",
     "cor": "bege",
@@ -1926,6 +2491,7 @@
     "id": "casaco-cardigan-bege-longo-tradicional",
     "nome": "Cardigã Longo Aberto Creme",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "cardigã",
     "subtipo": "cardigan-longo",
     "cor": "bege",
@@ -1958,6 +2524,7 @@
     "id": "casaco-couro-preto",
     "nome": "Jaqueta Bomber de Couro Sintético Preta",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "jaqueta",
     "subtipo": "couro",
     "cor": "preto",
@@ -1991,6 +2558,7 @@
     "id": "casaco-azul-bege",
     "nome": "Jaqueta Corta-Vento Azul-Marinho e Creme",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "jaqueta",
     "subtipo": "corta-vento",
     "cor": "azul",
@@ -2023,6 +2591,7 @@
     "id": "casaco-corta-vento-esportivo",
     "nome": "Jaqueta Esportiva Preta com Listras Brancas",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "jaqueta",
     "subtipo": "jaqueta-esportiva",
     "cor": "preto",
@@ -2049,9 +2618,112 @@
     "linkCompra": null
   },
   {
+    "id": "jaqueta-masc-preta-esportiva",
+    "nome": "Jaqueta Esportiva Preta com Vivo Branco",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "jaqueta",
+    "subtipo": "jaqueta-esportiva",
+    "cor": "preto",
+    "corDetalhe": "preto com vivo branco",
+    "material": "nylon",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Jaqueta corta-vento preta de gola alta, com vivo branco nas mangas. Estilo esportivo retrô; combina com jeans amplo e tênis.",
+    "imageUrl": "/catalogo/casaco/jaqueta-masc-preta-esportiva.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "jaqueta-masc-marinho-classica",
+    "nome": "Jaqueta Harrington Azul-Marinho",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "jaqueta",
+    "subtipo": "harrington",
+    "cor": "azul",
+    "corDetalhe": "azul-marinho",
+    "material": "sarja",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "tradicional",
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "faculdade",
+        "passeios"
+      ],
+      "paleta": [
+        "contraste",
+        "neutra"
+      ]
+    },
+    "descricao": "Jaqueta leve azul-marinho com gola de camisa e zíper, estilo harrington. Clássica e arrumada; vai com camisa, jeans e mocassim.",
+    "imageUrl": "/catalogo/casaco/jaqueta-masc-marinho-classica.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "jaqueta-masc-jeans",
+    "nome": "Jaqueta Jeans Azul-Claro",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "jaqueta",
+    "subtipo": "jeans",
+    "cor": "jeans",
+    "corDetalhe": "azul-claro estonado",
+    "material": "jeans",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Jaqueta jeans clássica em lavagem azul-claro, com bolsos no peito. Fica melhor com calças pretas, de alfaiataria ou jeans de outro tom.",
+    "imageUrl": "/catalogo/casaco/jaqueta-masc-jeans.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "casaco-jeans-lavagem-clara",
     "nome": "Jaqueta Jeans Oversize Azul-Claro",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "jaqueta",
     "subtipo": "jeans",
     "cor": "jeans",
@@ -2084,6 +2756,7 @@
     "id": "jaqueta-couro-marrom",
     "nome": "Jaqueta Motociclista de Couro Sintético Marrom-Café",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "jaqueta",
     "subtipo": "couro",
     "cor": "marrom",
@@ -2113,9 +2786,142 @@
     "linkCompra": null
   },
   {
+    "id": "jaqueta-masc-couro-marrom",
+    "nome": "Jaqueta de Couro Sintético Marrom-Café",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "jaqueta",
+    "subtipo": "couro",
+    "cor": "marrom",
+    "corDetalhe": "marrom-café",
+    "material": "couro sintético",
+    "modelagem": "oversize com elástico na barra",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "bares",
+        "restaurantes",
+        "passeios",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Jaqueta de couro sintético marrom-escuro, com gola, zíper e barra com elástico, em modelagem ampla. Dá atitude a looks simples, do dia à noite.",
+    "imageUrl": "/catalogo/casaco/jaqueta-masc-couro-marrom.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "moletom-masc-basico-claro",
+    "nome": "Moletom Careca Off-White",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "moletom",
+    "subtipo": "moletom-careca",
+    "cor": "bege",
+    "corDetalhe": "off-white (creme)",
+    "material": "moletom de algodão",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Moletom de gola careca off-white, amplo e liso. Confortável e fácil de combinar com jeans de qualquer lavagem.",
+    "imageUrl": "/catalogo/casaco/moletom-masc-basico-claro.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "casaco-masc-cinza-moletom",
+    "nome": "Moletom Cinza com Zíper e Capuz",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "moletom",
+    "subtipo": "moletom-ziper",
+    "cor": "cinza",
+    "corDetalhe": "cinza-claro mesclado",
+    "material": "moletom de algodão",
+    "modelagem": "oversize",
+    "comprimento": "cropped",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Moletom cinza-claro com capuz e zíper, curto e amplo. Confortável para o dia a dia; usado aberto sobre camiseta.",
+    "imageUrl": "/catalogo/casaco/casaco-masc-cinza-moletom.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "moletom-masc-preto-basico",
+    "nome": "Moletom Preto com Capuz",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "moletom",
+    "subtipo": "moletom-capuz",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "moletom de algodão",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Moletom preto com capuz e bolso canguru, modelagem ampla. Básico do conforto; combina com jeans e tênis.",
+    "imageUrl": "/catalogo/casaco/moletom-masc-preto-basico.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "sobretudo-bege-tradicional",
     "nome": "Sobretudo Longo Areia com Faixa",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "sobretudo",
     "subtipo": "sobretudo",
     "cor": "bege",
@@ -2144,9 +2950,43 @@
     "linkCompra": null
   },
   {
+    "id": "sobretudo-masc-longo-preto-classico",
+    "nome": "Sobretudo Longo Preto Trespassado",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "sobretudo",
+    "subtipo": "sobretudo",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "lã",
+    "modelagem": "reta, trespassada",
+    "comprimento": "longo",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares",
+        "passeios"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Sobretudo longo preto, trespassado, com lapela larga. Elegante para o frio; por cima de alfaiataria ou de moletom e jeans.",
+    "imageUrl": "/catalogo/casaco/sobretudo-masc-longo-preto-classico.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "sueter-listrado-meio-ziper",
     "nome": "Suéter Off-White Listrado Azul-Marinho com Meio Zíper",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "suéter",
     "subtipo": "sueter",
     "cor": "branco",
@@ -2180,6 +3020,7 @@
     "id": "sobretudo-bege-cropped",
     "nome": "Trench Coat Curto Bege-Areia com Faixa",
     "categoria": "casaco",
+    "genero": "feminino",
     "tipo": "trench coat",
     "subtipo": "trench-curto",
     "cor": "bege",
@@ -2212,6 +3053,7 @@
     "id": "coturno-preto",
     "nome": "Coturno Tratorado Preto",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "bota",
     "subtipo": "bota",
     "cor": "preto",
@@ -2241,9 +3083,42 @@
     "linkCompra": null
   },
   {
+    "id": "mocassim-masc-preto",
+    "nome": "Mocassim Preto de Couro com Sola Tratorada",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "mocassim",
+    "subtipo": "mocassim",
+    "cor": "preto",
+    "corDetalhe": "preto envernizado",
+    "material": "couro",
+    "modelagem": "sola tratorada",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Mocassim preto de couro com tira no peito e sola tratorada. Arruma jeans e alfaiataria; ótimo para o trabalho e a noite.",
+    "imageUrl": "/catalogo/tenis/mocassim-masc-preto.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "mocassim-preto-basico",
     "nome": "Mocassim Tratorado Preto",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "mocassim",
     "subtipo": "mocassim",
     "cor": "preto",
@@ -2276,6 +3151,7 @@
     "id": "salto-marrom",
     "nome": "Mule de Salto Marrom-Café",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "mule",
     "subtipo": "mule",
     "cor": "marrom",
@@ -2306,6 +3182,7 @@
     "id": "salto-branco",
     "nome": "Sandália de Salto Fino Off-White com Tiras",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "sandália",
     "subtipo": "sandalia-salto",
     "cor": "branco",
@@ -2336,6 +3213,7 @@
     "id": "salto-preto",
     "nome": "Scarpin Slingback de Verniz Preto",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "scarpin",
     "subtipo": "scarpin",
     "cor": "preto",
@@ -2367,6 +3245,7 @@
     "id": "tenis-branco-casual",
     "nome": "Tênis Branco de Couro Cano Baixo",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "tênis",
     "subtipo": "casual",
     "cor": "branco",
@@ -2396,9 +3275,43 @@
     "linkCompra": null
   },
   {
+    "id": "tenis-masc-casual-branco",
+    "nome": "Tênis Branco de Couro Cano Baixo",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "tênis",
+    "subtipo": "casual",
+    "cor": "branco",
+    "corDetalhe": "branco total",
+    "material": "couro",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis branco total de couro, cano baixo e sola grossa. Clássico do streetwear que combina com praticamente tudo.",
+    "imageUrl": "/catalogo/tenis/tenis-masc-casual-branco.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "tenis-azul-branco",
     "nome": "Tênis Chunky Azul-Claro e Branco",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "tênis",
     "subtipo": "chunky",
     "cor": "azul",
@@ -2427,9 +3340,78 @@
     "linkCompra": null
   },
   {
+    "id": "tenis-masc-casual-classico-marrom",
+    "nome": "Tênis Marrom de Camurça Minimalista",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "tênis",
+    "subtipo": "minimalista",
+    "cor": "marrom",
+    "corDetalhe": "marrom-chocolate com sola branca",
+    "material": "camurça",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "tradicional",
+        "elegante",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis minimalista de camurça marrom com sola branca. Casual arrumado; funciona com jeans escuro, alfaiataria e camisa.",
+    "imageUrl": "/catalogo/tenis/tenis-masc-casual-classico-marrom.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "tenis-masc-casual-classico-preto",
+    "nome": "Tênis Preto de Couro com Sola Alta Branca",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "tênis",
+    "subtipo": "sola-alta",
+    "cor": "preto",
+    "corDetalhe": "preto com sola branca",
+    "material": "couro e camurça",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional",
+        "elegante"
+      ],
+      "contexto": [
+        "trabalho",
+        "faculdade",
+        "shopping",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis de couro preto com detalhes em camurça e sola branca alta. Discreto e confortável, combina com jeans e alfaiataria.",
+    "imageUrl": "/catalogo/tenis/tenis-masc-casual-classico-preto.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "tenis-preto-casual",
     "nome": "Tênis Preto de Couro com Sola Branca",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "tênis",
     "subtipo": "casual",
     "cor": "preto",
@@ -2461,6 +3443,7 @@
     "id": "tenis-azul-marinho-branco",
     "nome": "Tênis Retrô Azul-Marinho com Listras Brancas",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "tênis",
     "subtipo": "retro",
     "cor": "azul",
@@ -2493,6 +3476,7 @@
     "id": "tenis-branco-preto",
     "nome": "Tênis Retrô Branco com Listras Pretas",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "tênis",
     "subtipo": "retro",
     "cor": "branco",
@@ -2522,9 +3506,44 @@
     "linkCompra": null
   },
   {
+    "id": "tenis-masc-retro",
+    "nome": "Tênis Retrô Off-White",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "tênis",
+    "subtipo": "retro",
+    "cor": "branco",
+    "corDetalhe": "off-white com detalhes azul-marinho",
+    "material": "couro",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis retrô de couro off-white com detalhes azul-marinho e sola creme. Clássico e discreto, combina com jeans, sarja e alfaiataria.",
+    "imageUrl": "/catalogo/tenis/tenis-masc-retro.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "tenis-colorido",
     "nome": "Tênis Retrô Verde com Listras Creme",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "tênis",
     "subtipo": "retro",
     "cor": "verde",
@@ -2554,9 +3573,45 @@
     "linkCompra": null
   },
   {
+    "id": "tenis-masc-casual-esportivo-preto",
+    "nome": "Tênis de Cano Alto Preto e Branco",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "tênis",
+    "subtipo": "cano-alto",
+    "cor": "preto",
+    "corDetalhe": "preto com faixa e sola brancas",
+    "material": "camurça e lona",
+    "modelagem": "cano alto",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "criativo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra",
+        "contraste"
+      ]
+    },
+    "descricao": "Tênis de skate de cano alto preto, com faixa lateral e sola brancas. Visual urbano; vai com jeans e camisetas.",
+    "imageUrl": "/catalogo/tenis/tenis-masc-casual-esportivo-preto.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "tenis-performance-esportivo",
     "nome": "Tênis de Corrida Branco e Prata",
     "categoria": "tenis",
+    "genero": "feminino",
     "tipo": "tênis",
     "subtipo": "corrida",
     "cor": "branco",
@@ -2585,9 +3640,43 @@
     "linkCompra": null
   },
   {
+    "id": "tenis-masc-casual-esportivo-branco",
+    "nome": "Tênis de Corrida Retrô Branco e Prata",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "tênis",
+    "subtipo": "corrida",
+    "cor": "branco",
+    "corDetalhe": "branco e prata com detalhes azul-marinho",
+    "material": "tela e material sintético",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "criativo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis de corrida estilo retrô (dad shoe) em branco e prata, com detalhes azul-marinho. Robusto; combina com jeans amplo e moletom.",
+    "imageUrl": "/catalogo/tenis/tenis-masc-casual-esportivo-branco.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "vestido-curto-preto-fechado",
     "nome": "Vestido Curto Preto Sem Mangas com Decote Canoa",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "curto",
     "cor": "preto",
@@ -2620,6 +3709,7 @@
     "id": "vestido-manga-longa-curto-preto",
     "nome": "Vestido Curto Preto com Mangas Longas Flare",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "curto",
     "cor": "preto",
@@ -2651,6 +3741,7 @@
     "id": "vestido-curto-alcinha-preto",
     "nome": "Vestido Curto de Cetim Preto com Alcinhas e Franzido",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "curto",
     "cor": "preto",
@@ -2681,6 +3772,7 @@
     "id": "vestido-manga-longa-curto-branco",
     "nome": "Vestido Curto de Tricô Off-White com Mangas Flare",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "curto",
     "cor": "branco",
@@ -2712,6 +3804,7 @@
     "id": "vestido-esportivo-confortavel",
     "nome": "Vestido Esportivo Preto Sem Mangas com Gola",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "esportivo",
     "cor": "preto",
@@ -2742,6 +3835,7 @@
     "id": "vestido-branco-marrom-romantico",
     "nome": "Vestido Longo Frente-Única Branco com Bordado de Contas",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "frente-unica",
     "cor": "branco",
@@ -2772,6 +3866,7 @@
     "id": "vestido-branco-romantico",
     "nome": "Vestido Longo Off-White Tomara que Caia com Mangas Bufantes",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "tomara-que-caia",
     "cor": "branco",
@@ -2802,6 +3897,7 @@
     "id": "vestido-midi-preto",
     "nome": "Vestido Longo Ombro a Ombro Preto com Fenda",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "longo",
     "cor": "preto",
@@ -2831,6 +3927,7 @@
     "id": "vestido-longo-azul-marinho",
     "nome": "Vestido Longo de Alcinha Azul-Marinho",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "longo",
     "cor": "azul",
@@ -2862,6 +3959,7 @@
     "id": "vestido-longo-azul",
     "nome": "Vestido Longo de Cetim Azul-Claro com Decote Degagê",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "longo",
     "cor": "azul",
@@ -2892,6 +3990,7 @@
     "id": "vestido-longo-vermelho-alcinha",
     "nome": "Vestido Longo de Cetim Vinho com Barra Assimétrica",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "longo",
     "cor": "vermelho",
@@ -2922,6 +4021,7 @@
     "id": "vestido-longo-bege-alcinha",
     "nome": "Vestido Longo de Linho Amarelo-Manteiga com Alcinhas",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "longo",
     "cor": "bege",
@@ -2953,6 +4053,7 @@
     "id": "vestido-longo-azul-colo-fechado",
     "nome": "Vestido Midi Azul-Marinho Sem Mangas com Drapeado",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "midi",
     "cor": "azul",
@@ -2984,6 +4085,7 @@
     "id": "vestido-midi-preto-alcas-largas",
     "nome": "Vestido Midi de Cetim Preto com Alças Largas",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "midi",
     "cor": "preto",
@@ -3016,6 +4118,7 @@
     "id": "vestido-midi-vermelho",
     "nome": "Vestido Midi de Cetim Vinho com Decote Degagê",
     "categoria": "vestido",
+    "genero": "feminino",
     "tipo": "vestido",
     "subtipo": "midi",
     "cor": "vermelho",
