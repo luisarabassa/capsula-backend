@@ -258,7 +258,7 @@ A cápsula tem sempre **12 peças**. A composição e as peças possíveis depen
 |---|---|---|
 | `mulher` | femininas e unissex | 1 bolsa, 3 calças, 3 camisetas, 2 casacos, 2 tênis e 1 vestido |
 | `homem` | masculinas e unissex | 4 calças, 4 camisetas, 2 casacos e 2 tênis |
-| `nao-binario` | todas | 1 bolsa, 3 calças, 3 camisetas, 2 casacos, 2 tênis e 1 vestido |
+| `nao-binario` | todas | 1 bolsa, 3 calças, 3 camisetas, 2 casacos, 2 tênis e 1 vestido, com pelo menos 1 peça masculina em calças, camisetas, casacos e tênis |
 
 O motor de regras (`capsula.js`) escolhe peça por peça, e cada escolha considera o que já foi escolhido:
 

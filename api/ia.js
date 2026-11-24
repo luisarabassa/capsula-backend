@@ -1,5 +1,5 @@
 // IA generativa (OpenRouter): monta o prompt, consulta os modelos em rodízio e valida a resposta
-import { TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques, cotasDo, limitesJeans } from "./capsula.js";
+import { TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques, cotasDo, limitesJeans, minimoMasculinas } from "./capsula.js";
 import { FAIXAS_ETARIAS } from "./faixas.js";
 import { GENEROS, pecasDoGenero } from "./generos.js";
 
@@ -99,6 +99,10 @@ export function montarPrompt({ genero, faixaEtaria, estilos, contextos, paleta, 
   const acabamento = temBolsa
     ? "Tênis e bolsa aparecem em todos os looks, então escolha peças neutras para eles (no máximo 1 peça de destaque entre tênis e bolsa, e o primeiro tênis sempre neutro)."
     : "Os calçados aparecem em todos os looks, então o primeiro calçado é sempre neutro e no máximo 1 deles pode ser peça de destaque.";
+  const minimo = Object.entries(minimoMasculinas(genero));
+  const mistura = minimo.length
+    ? `\n- O catálogo tem peças femininas e masculinas (ids com "-masc-" são masculinos). Misture as duas: inclua pelo menos ${minimo.map(([categoria, n]) => `${n} ${categoria}`).join(", ")} masculino(s).`
+    : "";
   const combinacao = temBolsa
     ? "O vestido, os tênis e a bolsa precisam combinar entre si e com o restante."
     : "Os calçados precisam combinar com todas as calças e partes de cima.";
@@ -123,7 +127,7 @@ REGRAS OBRIGATÓRIAS:
 - Dentro da mesma categoria, escolha modelos DIFERENTES (campo "modelo"). Nunca escolha duas peças do mesmo modelo, nem a mesma peça em outra cor.
 - Peças "marcantes" ou estampadas contam como peças de destaque. ${acabamento}
 - Evite excesso de jeans: no máximo ${jeans.total} peças jeans na cápsula inteira e no máximo ${jeans.calcas} ${jeans.calcas === 1 ? "calça jeans" : "calças jeans"}.
-- ${combinacao}
+- ${combinacao}${mistura}
 - O catálogo não tem preço nem qualidade, então use o estilo como indicador das prioridades: peças "basico" e de paleta neutra tendem a ser mais versáteis; "tradicional" e "elegante" tendem a ser mais duráveis; "criativo" e "romantico" tendem a gerar identificação imediata.
 - Considere a faixa etária para escolher modelagens e propostas coerentes com a fase de vida e a rotina típica dessa idade, sem estereótipos: a idade ajusta a escolha, mas o estilo declarado tem prioridade.
 - Cite as prioridades de consumo na explicação, em linguagem natural, sem citar nomes de tags entre aspas.

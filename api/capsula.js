@@ -13,6 +13,15 @@ export function cotasDo(genero) {
   return genero === "homem" ? COTAS_HOMEM : COTAS;
 }
 
+// na cápsula de pessoa não binária, quantas peças masculinas cada categoria precisa ter.
+// Sem esse mínimo, perfis com estilos que só existem nas peças femininas (romântico, por
+// exemplo) recebiam uma cápsula só feminina. Vestido e bolsa não têm versão masculina.
+const MINIMO_MASCULINAS_NAO_BINARIO = { calca: 1, camiseta: 1, casaco: 1, tenis: 1 };
+
+export function minimoMasculinas(genero) {
+  return genero === "nao-binario" ? MINIMO_MASCULINAS_NAO_BINARIO : {};
+}
+
 // ordem em que as categorias são escolhidas: primeiro as peças que definem a base
 // do guarda-roupa, depois o vestido, e por último tênis e bolsa, que precisam
 // combinar com tudo o que já foi escolhido
@@ -171,11 +180,22 @@ export function montarCapsula(catalogo, idsEscolhidosPelaIA, perfil, sorteio = e
     if (cota === 0) continue;
     let candidatas = sorteio(pecas.filter((item) => item.categoria === categoria));
 
+    const minimo = minimoMasculinas(perfil.genero)[categoria] ?? 0;
+
     for (let n = 0; n < cota && candidatas.length > 0; n++) {
-      let melhor = candidatas[0];
+      // se as vagas que sobram na categoria são só as que faltam para o mínimo de
+      // peças masculinas, a escolha fica entre as masculinas
+      const masculinasEscolhidas = selecionadas.filter(
+        (p) => p.categoria === categoria && p.genero === "masculino"
+      ).length;
+      const faltam = minimo - masculinasEscolhidas;
+      const masculinas = candidatas.filter((item) => item.genero === "masculino");
+      const opcoes = faltam > 0 && cota - n <= faltam && masculinas.length > 0 ? masculinas : candidatas;
+
+      let melhor = opcoes[0];
       let melhorPontos = -Infinity;
 
-      for (const candidata of candidatas) {
+      for (const candidata of opcoes) {
         const pontos = pontuarCandidata(candidata, selecionadas, perfil, idsDaIA);
         if (pontos > melhorPontos) {
           melhorPontos = pontos;
