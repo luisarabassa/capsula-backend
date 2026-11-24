@@ -43,6 +43,14 @@ if (catalogo.length === 0) {
 }
 prepararCatalogo(catalogo);
 
+// quantas peças de cada gênero foram carregadas: sem masculinas, a cápsula de homem sai vazia
+const porGenero = {};
+for (const item of catalogo) porGenero[item.genero ?? "sem gênero"] = (porGenero[item.genero ?? "sem gênero"] ?? 0) + 1;
+console.log(`Catálogo: ${catalogo.length} peças (${Object.entries(porGenero).map(([g, n]) => `${n} ${g}`).join(", ")})`);
+if (!porGenero.masculino) {
+  console.warn("AVISO: nenhuma peça masculina no catálogo. Pare a API, rode npm run db:generate e npm run db:seed e suba de novo.");
+}
+
 app.use(helmet());
 app.use(cors({ origin: FRONT_URL, credentials: true }));
 app.use(express.json({ limit: "50kb" }));
