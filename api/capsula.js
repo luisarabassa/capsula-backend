@@ -72,6 +72,8 @@ const PESO = {
   curta35Mais: 20,            // penalidade (35+): saia ou vestido curto
   conceitual35Mais: 6,        // penalidade (35+): peça conceitual fora do estilo escolhido
   conceitual35MaisClassico: 10, // a mesma, quando a pessoa escolheu básico ou tradicional
+  camisetaOversizeMulher35Mais: 8, // penalidade (mulher 35+): camiseta oversize
+  camisaDeTimeMulher35Mais: 15,    // penalidade (mulher 35+): camisa de time (já inclui a de oversize)
   violacaoDeRegra: 100        // regras de combinação: na prática só quebra se não houver saída
 };
 
@@ -111,6 +113,13 @@ function penalidadeIdade(item, perfil) {
       const classico = estilos.includes("basico") || estilos.includes("tradicional");
       pontos += classico ? PESO.conceitual35MaisClassico : PESO.conceitual35Mais;
     }
+  }
+
+  // mulher 35+: camisetas oversize e camisas de time aparecem bem menos, qualquer que
+  // seja o estilo escolhido (vale só para camisetas; casacos amplos continuam iguais)
+  if (perfil.genero === "mulher" && item.categoria === "camiseta") {
+    if (item.subtipo === "camisa-de-time") pontos += PESO.camisaDeTimeMulher35Mais;
+    else if ((item.modelagem ?? "").includes("oversize")) pontos += PESO.camisetaOversizeMulher35Mais;
   }
   return pontos;
 }
