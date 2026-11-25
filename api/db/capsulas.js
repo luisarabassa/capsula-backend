@@ -22,6 +22,8 @@ export async function salvarGeracao({ ipHash, faixaEtaria, perfil, consumo, expl
       modeloIA,
       duracaoMs,
       tokensUsados,
+      // as 12 peças já contam como vistas: o chatbot nunca as oferece de novo numa troca
+      pecasVistas: itens.map((item) => item.id),
       itens: {
         create: itens.map((item, posicao) => ({ posicao, pecaId: item.id }))
       }
@@ -89,6 +91,19 @@ export async function salvarNaConta(capsulaId, usuarioId, nome) {
   return "salva";
 }
 
+// linhas de capsula_pecas -> { itens: as 12 peças, complementos: as adicionadas pelo chatbot }.
+// As peças vêm do banco (e não do catálogo em memória, que só tem as ativas), assim a
+// cápsula continua completa mesmo se uma peça sair do catálogo.
+export function separarItens(linhas) {
+  const formatar = ({ peca }) => ({ ...paraCatalogo(peca), ativa: peca.ativa });
+  return {
+    itens: linhas.filter((linha) => !linha.complemento).map(formatar),
+    complementos: linhas.filter((linha) => linha.complemento).map(formatar)
+  };
+}
+
+const SELECT_ITENS = { orderBy: { posicao: "asc" }, select: { peca: true, complemento: true } };
+
 // ordem em que as categorias aparecem na tela
 const ORDEM_CATEGORIAS = ["vestido", "camiseta", "casaco", "calca", "bolsa", "tenis", "acessorio"];
 
@@ -112,7 +127,8 @@ export async function listarDoUsuario(usuarioId) {
       id: true,
       nome: true,
       salvaEm: true,
-      itens: { select: { peca: { select: { imageUrl: true, categoria: true } } } }
+      // a capa e o total contam só as 12 peças (os complementos ficam de fora)
+      itens: { where: { complemento: false }, select: { peca: { select: { imageUrl: true, categoria: true } } } }
     }
   });
 
@@ -123,10 +139,8 @@ export async function listarDoUsuario(usuarioId) {
   }));
 }
 
-// uma cápsula salva com as respostas e as peças. Filtra pelo id E pela dona (RNF006):
-// cápsula de outra pessoa volta null, igual a uma que não existe.
-// As peças vêm do banco (e não do catálogo em memória, que só tem as ativas), assim a
-// cápsula continua completa mesmo se uma peça sair do catálogo.
+// uma cápsula salva com as respostas, as peças e os complementos. Filtra pelo id E pela
+// dona (RNF006): cápsula de outra pessoa volta null, igual a uma que não existe.
 export async function buscarDoUsuario(capsulaId, usuarioId) {
   const capsula = await prisma.capsula.findFirst({
     where: { id: capsulaId, usuarioId },
@@ -145,16 +159,20 @@ export async function buscarDoUsuario(capsulaId, usuarioId) {
       fallback: true,
       // null = não está compartilhada; o front monta o link /c/<shareToken>
       shareToken: true,
-      itens: { orderBy: { posicao: "asc" }, select: { peca: true } }
+      compartilharComplementos: true,
+      itens: SELECT_ITENS,
+      // o chatbot mostra "Desfazer" quando há ajuste que ainda não foi desfeito
+      _count: { select: { ajustes: { where: { desfeito: false } } } }
     }
   });
   if (!capsula) return null;
 
-  const { genero, faixaEtaria, estilos, contextos, paleta, consumo, itens, ...resto } = capsula;
+  const { genero, faixaEtaria, estilos, contextos, paleta, consumo, itens, _count, ...resto } = capsula;
   return {
     ...resto,
     respostas: { genero, faixaEtaria, estilos, contextos, paleta, consumo },
-    itens: itens.map(({ peca }) => ({ ...paraCatalogo(peca), ativa: peca.ativa }))
+    ...separarItens(itens),
+    podeDesfazer: _count.ajustes > 0
   };
 }
 
@@ -210,8 +228,9 @@ export async function pararDeCompartilharDoUsuario(capsulaId, usuarioId) {
   return count === 1;
 }
 
-// o que quem recebeu o link pode ver: nome, data, explicação e peças. Sem o id da cápsula,
-// sem as respostas do questionário (faixa etária, prioridades) e sem nada da dona.
+// o que quem recebeu o link pode ver: nome, data, explicação, peças e (se a dona quis) os
+// complementos. Sem o id da cápsula, sem as respostas do questionário (faixa etária,
+// prioridades), sem o histórico do chatbot e sem nada da dona.
 // Só cápsulas salvas numa conta (usuarioId preenchido) podem ser vistas por link.
 export async function buscarCompartilhada(token) {
   const capsula = await prisma.capsula.findFirst({
@@ -220,14 +239,26 @@ export async function buscarCompartilhada(token) {
       nome: true,
       salvaEm: true,
       explicacao: true,
-      itens: { orderBy: { posicao: "asc" }, select: { peca: true } }
+      compartilharComplementos: true,
+      itens: SELECT_ITENS
     }
   });
   if (!capsula) return null;
 
-  const { itens, ...resto } = capsula;
+  const { itens, compartilharComplementos, ...resto } = capsula;
+  const { itens: pecas, complementos } = separarItens(itens);
   return {
     ...resto,
-    itens: itens.map(({ peca }) => ({ ...paraCatalogo(peca), ativa: peca.ativa }))
+    itens: pecas,
+    complementos: compartilharComplementos ? complementos : []
   };
+}
+
+// liga ou desliga os complementos no link compartilhado. Devolve false se a cápsula não for dela.
+export async function definirCompartilharComplementosDoUsuario(capsulaId, usuarioId, compartilhar) {
+  const { count } = await prisma.capsula.updateMany({
+    where: { id: capsulaId, usuarioId },
+    data: { compartilharComplementos: compartilhar }
+  });
+  return count === 1;
 }

@@ -122,26 +122,52 @@ model Capsula {
   salvaEm      DateTime?
   // link de compartilhamento (RF013, RNF006)
   shareToken   String?       @unique
+  // o link mostra também os complementos adicionados pelo chatbot?
+  compartilharComplementos Boolean @default(true)
+
+  // chatbot (RF012): ids das peças que já estiveram na cápsula ou já foram oferecidas,
+  // para as trocas nunca repetirem peça (só voltam se a pessoa pedir)
+  pecasVistas  String[]      @default([])
 
   criadoEm     DateTime      @default(now())
   atualizadoEm DateTime      @updatedAt
   itens        CapsulaPeca[]
+  ajustes      AjusteCapsula[]
 
   @@index([ipHash, criadoEm]) // contagem do limite por IP
   @@index([usuarioId, criadoEm]) // "Minhas cápsulas" e limpeza das anônimas
   @@map("capsulas")
 }
 
-// as 12 peças de uma cápsula; trocar uma peça (chatbot, RF012) = atualizar pecaId
+// as 12 peças de uma cápsula (posições 0 a 11) e os complementos adicionados pelo chatbot
+// (complemento = true, posições a partir de 12, no máximo 4); trocar uma peça = atualizar pecaId
 model CapsulaPeca {
-  capsulaId String  @db.Uuid
-  capsula   Capsula @relation(fields: [capsulaId], references: [id], onDelete: Cascade)
-  posicao   Int
-  pecaId    String
-  peca      Peca    @relation(fields: [pecaId], references: [id], onDelete: Restrict)
+  capsulaId   String  @db.Uuid
+  capsula     Capsula @relation(fields: [capsulaId], references: [id], onDelete: Cascade)
+  posicao     Int
+  pecaId      String
+  peca        Peca    @relation(fields: [pecaId], references: [id], onDelete: Restrict)
+  complemento Boolean @default(false)
 
   @@id([capsulaId, posicao])
   @@unique([capsulaId, pecaId])
   @@index([pecaId])
   @@map("capsula_pecas")
+}
+
+// cada mudança feita pelo chatbot (RF012), para desfazer e para a análise do TCC.
+// trocas: [{ posicao, saiu, entrou, complemento }] (saiu nulo = adicionou; entrou nulo = removeu)
+model AjusteCapsula {
+  id        String   @id @default(uuid()) @db.Uuid
+  capsulaId String   @db.Uuid
+  capsula   Capsula  @relation(fields: [capsulaId], references: [id], onDelete: Cascade)
+  acao      String // trocar, adicionar, remover, voltar
+  trocas    Json
+  // o que a pessoa escreveu (até 500 caracteres)
+  pedido    String?
+  desfeito  Boolean  @default(false)
+  criadoEm  DateTime @default(now())
+
+  @@index([capsulaId, criadoEm])
+  @@map("ajustes_capsula")
 }
