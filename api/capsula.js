@@ -116,10 +116,13 @@ function penalidadeIdade(item, perfil) {
   }
 
   // mulher 35+: camisetas oversize e camisas de time aparecem bem menos, qualquer que
-  // seja o estilo escolhido (vale só para camisetas; casacos amplos continuam iguais)
+  // seja o estilo escolhido (vale só para camisetas; casacos amplos continuam iguais).
+  // Oversize com estilo tradicional (ex.: a listrada navy) é clássica e fica de fora da regra.
   if (perfil.genero === "mulher" && item.categoria === "camiseta") {
     if (item.subtipo === "camisa-de-time") pontos += PESO.camisaDeTimeMulher35Mais;
-    else if ((item.modelagem ?? "").includes("oversize")) pontos += PESO.camisetaOversizeMulher35Mais;
+    else if ((item.modelagem ?? "").includes("oversize") && !item.tags.estilo.includes("tradicional")) {
+      pontos += PESO.camisetaOversizeMulher35Mais;
+    }
   }
   return pontos;
 }
