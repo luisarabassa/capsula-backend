@@ -156,13 +156,16 @@ function pontuarAfinidade(item, { estilos, contextos, paleta }) {
   return estilo * PESO.estilo + contexto * PESO.contexto + corDaPaleta * PESO.paleta;
 }
 
-// pontuação de uma candidata considerando o que já foi escolhido para a cápsula
-function pontuarCandidata(item, selecionadas, perfil, idsDaIA) {
+// pontuação de uma candidata considerando o que já foi escolhido para a cápsula.
+// Também é usada pelo chatbot (chat.js) para escolher a peça de uma troca: aí "selecionadas"
+// são as outras peças da cápsula. ignorarLimites (pedido explícito da pessoa no chat) tira
+// as regras de idade, de destaques e de jeans: o que a pessoa pediu vence.
+export function pontuarCandidata(item, selecionadas, perfil, idsDaIA = new Set(), { ignorarLimites = false } = {}) {
   let pontos = pontuarAfinidade(item, perfil);
 
   if (idsDaIA.has(item.id)) pontos += PESO.bonusIA;
 
-  pontos -= penalidadeIdade(item, perfil);
+  if (!ignorarLimites) pontos -= penalidadeIdade(item, perfil);
 
   // variedade dentro da categoria (evita "a mesma peça em outra cor")
   const daCategoria = selecionadas.filter((p) => p.categoria === item.categoria);
@@ -181,7 +184,7 @@ function pontuarCandidata(item, selecionadas, perfil, idsDaIA) {
   }
 
   // peças de destaque: limite geral, pra cápsula ter uma base combinável
-  if (ehDestaque(item)) {
+  if (ehDestaque(item) && !ignorarLimites) {
     const destaques = selecionadas.filter(ehDestaque).length;
     if (destaques >= limiteDestaques(perfil.paleta)) {
       pontos -= PESO.destaqueAcimaDoLimite;
@@ -206,7 +209,7 @@ function pontuarCandidata(item, selecionadas, perfil, idsDaIA) {
   }
 
   // jeans demais deixa a cápsula repetitiva
-  if (ehJeans(item)) {
+  if (ehJeans(item) && !ignorarLimites) {
     const limite = limitesJeans();
     if (selecionadas.filter(ehJeans).length >= limite.total) pontos -= PESO.violacaoDeRegra;
     const calcasJeans = selecionadas.filter((p) => p.categoria === "calca" && ehJeans(p)).length;

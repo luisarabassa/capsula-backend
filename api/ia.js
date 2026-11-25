@@ -143,7 +143,7 @@ FORMATO DE RESPOSTA (JSON puro):
 }
 
 // uma chamada ao OpenRouter. Lança erro se algo vier fora do esperado.
-async function consultarLLM(prompt, modelo, timeoutMs) {
+async function consultarLLM(prompt, modelo, timeoutMs, { temperatura = 0.6, maxTokens = MAX_TOKENS } = {}) {
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -155,8 +155,8 @@ async function consultarLLM(prompt, modelo, timeoutMs) {
     body: JSON.stringify({
       model: modelo,
       messages: [{ role: "user", content: prompt }],
-      temperature: 0.6,
-      max_completion_tokens: MAX_TOKENS
+      temperature: temperatura,
+      max_completion_tokens: maxTokens
     }),
     signal: AbortSignal.timeout(timeoutMs)
   });
@@ -204,13 +204,23 @@ function modeloDaTentativa(tentativa) {
   return MODELOS[(tentativa - 1) % MODELOS.length];
 }
 
-// tenta até MAX_TENTATIVAS vezes (ou até acabar o orçamento de tempo), trocando de modelo
-// a cada falha. Só devolve se vierem ids válidos do catálogo.
-export async function obterEscolhaDaIA(prompt) {
-  const limite = Date.now() + ORCAMENTO_MS;
+// pergunta à IA e espera um JSON. Tenta até maxTentativas vezes (ou até acabar o orçamento
+// de tempo), trocando de modelo a cada falha. "validar" recebe o JSON e devolve o resultado
+// limpo, ou lança erro se a resposta não servir (aí vai a próxima tentativa).
+// Usado pela geração da cápsula e pelo chatbot.
+export async function perguntarJSON(prompt, {
+  orcamentoMs = ORCAMENTO_MS,
+  maxTentativas = MAX_TENTATIVAS,
+  timeoutMs = TIMEOUT_MS,
+  temperatura,
+  maxTokens,
+  rotulo = "IA",
+  validar = (resultado) => resultado
+} = {}) {
+  const limite = Date.now() + orcamentoMs;
   let ultimoErro;
 
-  for (let tentativa = 1; tentativa <= MAX_TENTATIVAS; tentativa++) {
+  for (let tentativa = 1; tentativa <= maxTentativas; tentativa++) {
     const restante = limite - Date.now();
     if (restante < 3000) break; // sem tempo útil para mais uma tentativa
 
@@ -218,31 +228,41 @@ export async function obterEscolhaDaIA(prompt) {
     const inicio = Date.now();
 
     try {
-      const { texto, data } = await consultarLLM(prompt, modelo, Math.min(TIMEOUT_MS, restante));
+      const { texto, data } = await consultarLLM(prompt, modelo, Math.min(timeoutMs, restante), { temperatura, maxTokens });
 
-      let resultado;
+      let json;
       try {
-        resultado = extrairJSON(texto);
+        json = extrairJSON(texto);
       } catch (erroJSON) {
-        console.warn("[IA] modelo:", data.model, "| texto recebido:", texto.slice(0, 400));
+        console.warn(`[${rotulo}] modelo:`, data.model, "| texto recebido:", texto.slice(0, 400));
         throw erroJSON;
       }
 
-      // nunca confia cegamente nos ids que a IA devolveu, filtra só os que existem no catálogo
-      const ids = (resultado.itens || []).filter((id) => idsValidos.has(id));
-      if (ids.length === 0) {
-        throw new Error("A IA não escolheu nenhuma peça válida do catálogo.");
-      }
-
-      console.log(`[IA] ok | modelo: ${data.model} | ${Date.now() - inicio} ms | ${ids.length} ids válidos`);
-      return { ids, explicacao: resultado.explicacao || null, uso: data.usage ?? null, modelo: data.model ?? modelo };
+      const resultado = validar(json);
+      console.log(`[${rotulo}] ok | modelo: ${data.model} | ${Date.now() - inicio} ms`);
+      return { resultado, uso: data.usage ?? null, modelo: data.model ?? modelo };
     } catch (erro) {
       ultimoErro = erro;
-      console.warn(`[IA] tentativa ${tentativa}/${MAX_TENTATIVAS} (${modelo}) falhou em ${Date.now() - inicio} ms: ${erro.message}`);
+      console.warn(`[${rotulo}] tentativa ${tentativa}/${maxTentativas} (${modelo}) falhou em ${Date.now() - inicio} ms: ${erro.message}`);
     }
   }
 
   throw ultimoErro ?? new Error("Sem tempo restante para consultar a IA.");
+}
+
+// escolha das peças da cápsula. Só devolve se vierem ids válidos do catálogo.
+export async function obterEscolhaDaIA(prompt) {
+  const { resultado, uso, modelo } = await perguntarJSON(prompt, {
+    validar: (json) => {
+      // nunca confia cegamente nos ids que a IA devolveu, filtra só os que existem no catálogo
+      const ids = (json.itens || []).filter((id) => idsValidos.has(id));
+      if (ids.length === 0) {
+        throw new Error("A IA não escolheu nenhuma peça válida do catálogo.");
+      }
+      return { ids, explicacao: json.explicacao || null };
+    }
+  });
+  return { ...resultado, uso, modelo };
 }
 
 export function explicacaoFallback({ estilos, contextos, paleta }) {
