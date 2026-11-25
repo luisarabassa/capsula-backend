@@ -2820,6 +2820,40 @@
     "linkCompra": null
   },
   {
+    "id": "camisa-masc-xadrez-verde",
+    "nome": "Camisa Xadrez Verde de Manga Curta",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "camisa",
+    "subtipo": "camisa-xadrez",
+    "cor": "verde",
+    "corDetalhe": "xadrez verde, creme e branco",
+    "material": "algodão",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": true,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "contraste",
+        "colorida"
+      ]
+    },
+    "descricao": "Camisa de manga curta xadrez em verde e creme, ampla e com bolso. Usada aberta sobre camiseta branca, dá cor a looks com jeans e calças claras.",
+    "imageUrl": "/catalogo/casaco/camisa-masc-xadrez-verde.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "camisa-branca",
     "nome": "Camisa de Linho Branca Oversize com Bolso",
     "categoria": "casaco",
@@ -3016,6 +3050,40 @@
     },
     "descricao": "Jaqueta corta-vento oversize azul-marinho com recortes creme, gola alta e zíper. Retrô e esportiva, para dias de vento com jeans e tênis.",
     "imageUrl": "/catalogo/casaco/casaco-azul-bege.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "jaqueta-masc-bordada-preta-branca",
+    "nome": "Jaqueta Esportiva Preta com Bordado Branco",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "jaqueta",
+    "subtipo": "jaqueta-bordada",
+    "cor": "preto",
+    "corDetalhe": "preto com recortes e bordado brancos",
+    "material": "nylon",
+    "modelagem": "oversize",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": true,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "esportivo"
+      ],
+      "contexto": [
+        "bares",
+        "passeios",
+        "faculdade",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra",
+        "contraste"
+      ]
+    },
+    "descricao": "Jaqueta esportiva preta de gola alta, com recortes brancos nos ombros e bordado branco no peito. Streetwear com personalidade; vai com jeans e calça cargo.",
+    "imageUrl": "/catalogo/casaco/jaqueta-masc-bordada-preta-branca.jpg",
     "linkCompra": null
   },
   {
@@ -3217,6 +3285,40 @@
     "linkCompra": null
   },
   {
+    "id": "jaqueta-masc-couro-vinho-estampada",
+    "nome": "Jaqueta Racing de Couro Sintético Vinho com Estampas",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "jaqueta",
+    "subtipo": "jaqueta-racing",
+    "cor": "vermelho",
+    "corDetalhe": "vinho com recortes branco e preto",
+    "material": "couro sintético",
+    "modelagem": "oversize com elástico na barra",
+    "comprimento": "regular",
+    "estampa": true,
+    "marcante": true,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "esportivo"
+      ],
+      "contexto": [
+        "bares",
+        "passeios",
+        "faculdade",
+        "shopping"
+      ],
+      "paleta": [
+        "colorida",
+        "contraste"
+      ]
+    },
+    "descricao": "Jaqueta estilo piloto em couro sintético vinho, com recortes branco e preto e letreiros. Peça de destaque streetwear; pede o resto do look neutro.",
+    "imageUrl": "/catalogo/casaco/jaqueta-masc-couro-vinho-estampada.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "jaqueta-masc-couro-marrom",
     "nome": "Jaqueta de Couro Sintético Marrom-Café",
     "categoria": "casaco",
@@ -3346,6 +3448,41 @@
     },
     "descricao": "Moletom preto com capuz e bolso canguru, modelagem ampla. Básico do conforto; combina com jeans e tênis.",
     "imageUrl": "/catalogo/casaco/moletom-masc-preto-basico.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "polo-masc-listrada-preta-branca",
+    "nome": "Polo de Manga Longa com Listras Largas Preta e Branca",
+    "categoria": "casaco",
+    "genero": "masculino",
+    "tipo": "polo",
+    "subtipo": "polo-rugby",
+    "cor": "preto",
+    "corDetalhe": "listras largas preto e off-white, gola branca",
+    "material": "malha de algodão",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": true,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "tradicional",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "contraste",
+        "neutra"
+      ]
+    },
+    "descricao": "Polo de manga longa estilo rugby, com listras largas pretas e off-white e gola branca. Clássico esportivo; combina com jeans, sarja e tênis branco.",
+    "imageUrl": "/catalogo/casaco/polo-masc-listrada-preta-branca.jpg",
     "linkCompra": null
   },
   {
