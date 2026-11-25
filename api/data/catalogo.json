@@ -231,6 +231,39 @@
     "linkCompra": null
   },
   {
+    "id": "bolsa-masc-transversal-pequena-branca",
+    "nome": "Bolsa Transversal Pequena Branca com Alça Preta",
+    "categoria": "bolsa",
+    "genero": "masculino",
+    "tipo": "bolsa",
+    "subtipo": "transversal",
+    "cor": "branco",
+    "corDetalhe": "branco com alça e detalhes pretos",
+    "material": "nylon",
+    "modelagem": "pequena, transversal",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra",
+        "contraste"
+      ]
+    },
+    "descricao": "Bolsa transversal pequena branca com alça e puxadores pretos. Dá contraste a looks pretos e cinza; estilo streetwear.",
+    "imageUrl": "/catalogo/bolsa/bolsa-masc-transversal-pequena-branca.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "bolsa-transversal-esportiva",
     "nome": "Bolsa Transversal Pequena Off-White",
     "categoria": "bolsa",
@@ -260,6 +293,105 @@
     },
     "descricao": "Bolsa transversal pequena de nylon off-white com alça larga de tecido. Deixa as mãos livres; visual esportivo para passeios e dias corridos.",
     "imageUrl": "/catalogo/bolsa/bolsa-transversal-esportiva.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "bolsa-masc-transversal-pequena-preta",
+    "nome": "Bolsa Transversal Pequena Preta",
+    "categoria": "bolsa",
+    "genero": "masculino",
+    "tipo": "bolsa",
+    "subtipo": "transversal",
+    "cor": "preto",
+    "corDetalhe": "preto com detalhe grafite",
+    "material": "poliéster",
+    "modelagem": "pequena, transversal",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Bolsa transversal pequena de poliéster preto, com bolso frontal com zíper e alça ajustável. Prática para o dia a dia, com jeans e camiseta.",
+    "imageUrl": "/catalogo/bolsa/bolsa-masc-transversal-pequena-preta.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "bolsa-masc-transversal-pequena-preta-neoprene",
+    "nome": "Bolsa Transversal Pequena Preta de Neoprene",
+    "categoria": "bolsa",
+    "genero": "masculino",
+    "tipo": "bolsa",
+    "subtipo": "transversal-neoprene",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "neoprene",
+    "modelagem": "pequena, transversal",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Bolsa transversal pequena de neoprene preto, com bolso frontal e alça larga. Discreta e leve; combina com qualquer look casual.",
+    "imageUrl": "/catalogo/bolsa/bolsa-masc-transversal-pequena-preta-neoprene.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "bolsa-masc-utilitaria-preta",
+    "nome": "Bolsa Utilitária Preta com Bolsos",
+    "categoria": "bolsa",
+    "genero": "masculino",
+    "tipo": "bolsa",
+    "subtipo": "utilitaria",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "nylon",
+    "modelagem": "média, de ombro, com bolsos e fivelas",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Bolsa média de nylon preto, de usar no ombro, com bolsos externos e fivelas. Estilo utilitário urbano; combina com calça cargo, moletom e tênis robusto.",
+    "imageUrl": "/catalogo/bolsa/bolsa-masc-utilitaria-preta.jpg",
     "linkCompra": null
   },
   {
@@ -458,6 +590,72 @@
     "linkCompra": null
   },
   {
+    "id": "calca-masc-barrel-alfaiataria-off-white",
+    "nome": "Calça Barrel Off-White",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "barrel",
+    "cor": "branco",
+    "corDetalhe": "off-white (creme)",
+    "material": "sarja de algodão",
+    "modelagem": "barrel (curva nas pernas)",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "elegante"
+      ],
+      "contexto": [
+        "passeios",
+        "restaurantes",
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça off-white de pernas arredondadas (barrel), em sarja encorpada. Moderna e clara; combina com camiseta preta, mocassim ou tênis retrô.",
+    "imageUrl": "/catalogo/calca/calca-masc-barrel-alfaiataria-off-white.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-masc-cargo-preta",
+    "nome": "Calça Cargo Preta",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "cargo",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "tecido de algodão leve",
+    "modelagem": "ampla, com bolsos laterais e cordão na barra",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça cargo preta ampla, com bolsos laterais e cordão para ajustar a barra. Estilo streetwear; vai com camiseta, moletom e tênis robusto.",
+    "imageUrl": "/catalogo/calca/calca-masc-cargo-preta.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "calca-fluida-estampada",
     "nome": "Calça Fluida com Estampa Zebra Preta e Off-White",
     "categoria": "calca",
@@ -487,6 +685,40 @@
     },
     "descricao": "Calça fluida de cintura com elástico e estampa zebra em preto e off-white. Peça de impacto; pede partes de cima lisas em preto ou branco.",
     "imageUrl": "/catalogo/calca/calca-fluida-estampada.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-masc-jeans-barrel-cinza",
+    "nome": "Calça Jeans Barrel Cinza",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "barrel",
+    "cor": "cinza",
+    "corDetalhe": "cinza-escuro estonado",
+    "material": "jeans",
+    "modelagem": "barrel (curva nas pernas)",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "criativo",
+        "esportivo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "bares",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça jeans cinza-escuro de pernas arredondadas (barrel), com recorte no joelho. Visual atual e urbano; combina com camiseta preta, jaqueta de couro e tênis branco.",
+    "imageUrl": "/catalogo/calca/calca-masc-jeans-barrel-cinza.jpg",
     "linkCompra": null
   },
   {
@@ -1278,6 +1510,39 @@
     "linkCompra": null
   },
   {
+    "id": "calca-masc-alfaiataria-prega-preta",
+    "nome": "Calça de Alfaiataria Preta com Prega",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "alfaiataria-prega",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "tecido de alfaiataria",
+    "modelagem": "reta com pregas",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "criativo"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça de alfaiataria preta, reta, com prega frontal e vinco marcado. Minimalista e elegante; com mocassim para o trabalho ou tênis para a noite.",
+    "imageUrl": "/catalogo/calca/calca-masc-alfaiataria-prega-preta.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "calca-tecido-masc-reta-preta",
     "nome": "Calça de Alfaiataria Preta com Pregas",
     "categoria": "calca",
@@ -1309,6 +1574,73 @@
     },
     "descricao": "Calça de alfaiataria preta, reta e com pregas na frente. Arruma qualquer look: com camisa e mocassim ou com camiseta e tênis branco.",
     "imageUrl": "/catalogo/calca/calca-tecido-masc-reta-preta.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-masc-alfaiataria-reta-branca",
+    "nome": "Calça de Alfaiataria Reta Branca",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "alfaiataria-clara",
+    "cor": "branco",
+    "corDetalhe": "branco",
+    "material": "tecido de alfaiataria",
+    "modelagem": "reta com prega",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "criativo"
+      ],
+      "contexto": [
+        "restaurantes",
+        "bares",
+        "passeios",
+        "trabalho"
+      ],
+      "paleta": [
+        "neutra",
+        "contraste"
+      ]
+    },
+    "descricao": "Calça de alfaiataria branca, reta e com prega frontal. Clara e sofisticada para o calor; combina com camisa, camiseta preta e mocassim.",
+    "imageUrl": "/catalogo/calca/calca-masc-alfaiataria-reta-branca.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-masc-alfaiataria-reta-cinza",
+    "nome": "Calça de Alfaiataria Reta Cinza",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "alfaiataria",
+    "cor": "cinza",
+    "corDetalhe": "cinza-chumbo",
+    "material": "tecido de alfaiataria",
+    "modelagem": "reta",
+    "comprimento": "longa (cropped no tornozelo)",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "faculdade"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça de alfaiataria reta cinza-chumbo, com barra no tornozelo. Arrumada para o trabalho; com camiseta e tênis fica mais casual.",
+    "imageUrl": "/catalogo/calca/calca-masc-alfaiataria-reta-cinza.jpg",
     "linkCompra": null
   },
   {
@@ -1374,6 +1706,38 @@
     "linkCompra": null
   },
   {
+    "id": "calca-masc-abrigo-cinza",
+    "nome": "Calça de Moletom Cinza com Punho",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "moletom",
+    "cor": "cinza",
+    "corDetalhe": "cinza-claro mesclado",
+    "material": "moletom de algodão",
+    "modelagem": "jogger, com cordão e punho na barra",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça de moletom cinza-claro com cós de elástico, cordão e punho na barra. Confortável; combina com camiseta lisa, moletom e tênis branco.",
+    "imageUrl": "/catalogo/calca/calca-masc-abrigo-cinza.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "calca-moletom-esportiva",
     "nome": "Calça de Moletom Cinza-Mescla",
     "categoria": "calca",
@@ -1402,6 +1766,40 @@
     },
     "descricao": "Calça de moletom cinza-mescla claro com cordão e pernas amplas. Confortável para dias tranquilos, combina com camisetas e tênis.",
     "imageUrl": "/catalogo/calca/calca-moletom-esportiva.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "calca-masc-abrigo-preta",
+    "nome": "Calça de Moletom Preta com Punho",
+    "categoria": "calca",
+    "genero": "masculino",
+    "tipo": "calça",
+    "subtipo": "moletom",
+    "cor": "preto",
+    "corDetalhe": "preto",
+    "material": "moletom de algodão",
+    "modelagem": "jogger, com cordão e punho na barra",
+    "comprimento": "longa",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "basico",
+        "criativo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Calça de moletom preta com cós de elástico, cordão e punho na barra. Básica do conforto; vai com camiseta oversize, jaqueta de couro e tênis.",
+    "imageUrl": "/catalogo/calca/calca-masc-abrigo-preta.jpg",
     "linkCompra": null
   },
   {
@@ -1926,6 +2324,39 @@
     },
     "descricao": "Camiseta branca lisa de gola careca. Peça coringa que combina com qualquer calça, jaqueta ou camisa aberta.",
     "imageUrl": "/catalogo/camiseta/camiseta-masc-branca-basica.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "camiseta-masc-cinza-basica",
+    "nome": "Camiseta Básica Cinza Mescla",
+    "categoria": "camiseta",
+    "genero": "masculino",
+    "tipo": "camiseta",
+    "subtipo": "basica",
+    "cor": "cinza",
+    "corDetalhe": "cinza mescla",
+    "material": "malha de algodão",
+    "modelagem": "regular",
+    "comprimento": "regular",
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Camiseta cinza mescla lisa, de gola careca. Básica que combina com jeans, moletom e jaquetas pretas.",
+    "imageUrl": "/catalogo/camiseta/camiseta-masc-cinza-basica.jpg",
     "linkCompra": null
   },
   {
@@ -2524,7 +2955,7 @@
     "id": "casaco-couro-preto",
     "nome": "Jaqueta Bomber de Couro Sintético Preta",
     "categoria": "casaco",
-    "genero": "feminino",
+    "genero": "unissex",
     "tipo": "jaqueta",
     "subtipo": "couro",
     "cor": "preto",
@@ -3506,6 +3937,41 @@
     "linkCompra": null
   },
   {
+    "id": "tenis-masc-retro-cano-baixo-preto-branco",
+    "nome": "Tênis Retrô Cano Baixo Preto e Branco",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "tênis",
+    "subtipo": "retro",
+    "cor": "branco",
+    "corDetalhe": "branco com recortes pretos",
+    "material": "couro",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "criativo",
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping",
+        "bares"
+      ],
+      "paleta": [
+        "neutra",
+        "contraste"
+      ]
+    },
+    "descricao": "Tênis retrô de couro branco com recortes pretos, cano baixo. Clássico do streetwear; combina com jeans, cargo e calças de alfaiataria.",
+    "imageUrl": "/catalogo/tenis/tenis-masc-retro-cano-baixo-preto-branco.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "tenis-masc-retro",
     "nome": "Tênis Retrô Off-White",
     "categoria": "tenis",
@@ -3640,6 +4106,39 @@
     "linkCompra": null
   },
   {
+    "id": "tenis-masc-corrida-preto-branco",
+    "nome": "Tênis de Corrida Preto com Sola Branca",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "tênis",
+    "subtipo": "corrida",
+    "cor": "preto",
+    "corDetalhe": "preto com logo e sola brancos",
+    "material": "tela",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo",
+        "basico"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra",
+        "contraste"
+      ]
+    },
+    "descricao": "Tênis de corrida preto com logo e sola brancos. Prático e esportivo; vai com calça de moletom, cargo e jeans.",
+    "imageUrl": "/catalogo/tenis/tenis-masc-corrida-preto-branco.jpg",
+    "linkCompra": null
+  },
+  {
     "id": "tenis-masc-casual-esportivo-branco",
     "nome": "Tênis de Corrida Retrô Branco e Prata",
     "categoria": "tenis",
@@ -3670,6 +4169,37 @@
     },
     "descricao": "Tênis de corrida estilo retrô (dad shoe) em branco e prata, com detalhes azul-marinho. Robusto; combina com jeans amplo e moletom.",
     "imageUrl": "/catalogo/tenis/tenis-masc-casual-esportivo-branco.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "tenis-masc-treino-branco-preto",
+    "nome": "Tênis de Treino Branco com Detalhe Preto",
+    "categoria": "tenis",
+    "genero": "masculino",
+    "tipo": "tênis",
+    "subtipo": "treino",
+    "cor": "branco",
+    "corDetalhe": "branco com logo e sola pretos",
+    "material": "tela e material sintético",
+    "modelagem": "cano baixo",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "esportivo"
+      ],
+      "contexto": [
+        "faculdade",
+        "passeios",
+        "shopping"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Tênis de treino branco com logo e detalhes da sola em preto. Confortável e esportivo; combina com calça de moletom e camiseta.",
+    "imageUrl": "/catalogo/tenis/tenis-masc-treino-branco-preto.jpg",
     "linkCompra": null
   },
   {
@@ -4143,6 +4673,72 @@
     },
     "descricao": "Vestido slip de cetim vinho, alcinhas e decote degagê, com caimento enviesado até a canela. Sofisticado para jantares e festas.",
     "imageUrl": "/catalogo/vestido/vestido-midi-vermelho.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "cinto-masc-dupla-face-marrom-preto",
+    "nome": "Cinto Dupla Face Marrom e Preto",
+    "categoria": "acessorio",
+    "genero": "masculino",
+    "tipo": "cinto",
+    "subtipo": "cinto-dupla-face",
+    "cor": "marrom",
+    "corDetalhe": "marrom-café de um lado e preto do outro, fivela grafite",
+    "material": "couro",
+    "modelagem": "largura média",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "basico",
+        "tradicional"
+      ],
+      "contexto": [
+        "trabalho",
+        "faculdade",
+        "passeios",
+        "restaurantes"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Cinto de couro reversível, marrom de um lado e preto do outro, com fivela giratória grafite. Versátil: acompanha calçados marrons ou pretos com jeans e sarja.",
+    "imageUrl": "/catalogo/acessorio/cinto-masc-dupla-face-marrom-preto.jpg",
+    "linkCompra": null
+  },
+  {
+    "id": "cinto-masc-couro-preto-envernizado",
+    "nome": "Cinto de Couro Preto Envernizado",
+    "categoria": "acessorio",
+    "genero": "masculino",
+    "tipo": "cinto",
+    "subtipo": "cinto-social",
+    "cor": "preto",
+    "corDetalhe": "preto envernizado com fivela prateada",
+    "material": "couro",
+    "modelagem": "largura média",
+    "comprimento": null,
+    "estampa": false,
+    "marcante": false,
+    "tags": {
+      "estilo": [
+        "elegante",
+        "tradicional",
+        "basico"
+      ],
+      "contexto": [
+        "trabalho",
+        "restaurantes",
+        "bares"
+      ],
+      "paleta": [
+        "neutra"
+      ]
+    },
+    "descricao": "Cinto de couro preto com acabamento brilhante e fivela retangular prateada. Arremata alfaiataria e jeans escuro; combina com mocassim e sapatos pretos.",
+    "imageUrl": "/catalogo/acessorio/cinto-masc-couro-preto-envernizado.jpg",
     "linkCompra": null
   }
 ]
