@@ -18,6 +18,7 @@ export function paraCatalogo(peca) {
     tipo: peca.tipo,
     cor: peca.cor,
     corDetalhe: peca.corDetalhe,
+    tons: peca.tons,
     subtipo: peca.subtipo,
     material: peca.material,
     modelagem: peca.modelagem,

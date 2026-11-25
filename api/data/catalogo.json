@@ -8,6 +8,9 @@
     "subtipo": "baguete",
     "cor": "azul",
     "corDetalhe": "azul-claro",
+    "tons": [
+      "pastel"
+    ],
     "material": "camurça",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -40,6 +43,10 @@
     "subtipo": "bowling",
     "cor": "vermelho",
     "corDetalhe": "vermelho-vinho",
+    "tons": [
+      "terroso",
+      "escuro"
+    ],
     "material": "couro sintético envernizado",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -72,6 +79,10 @@
     "subtipo": "hobo",
     "cor": "preto",
     "corDetalhe": "preto com leve brilho",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "macia",
     "comprimento": null,
@@ -106,6 +117,10 @@
     "subtipo": "hobo",
     "cor": "preto",
     "corDetalhe": "preto brilhante",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético envernizado",
     "modelagem": "macia",
     "comprimento": null,
@@ -138,6 +153,10 @@
     "subtipo": "estruturada",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -172,6 +191,9 @@
     "subtipo": "tote",
     "cor": "branco",
     "corDetalhe": "off-white com alças e acabamento caramelo",
+    "tons": [
+      "neutro"
+    ],
     "material": "lona com couro",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -206,6 +228,9 @@
     "subtipo": "tote",
     "cor": "bege",
     "corDetalhe": "bege-claro com alças marrom-escuras",
+    "tons": [
+      "neutro"
+    ],
     "material": "nylon",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -239,6 +264,9 @@
     "subtipo": "transversal",
     "cor": "branco",
     "corDetalhe": "branco com alça e detalhes pretos",
+    "tons": [
+      "neutro"
+    ],
     "material": "nylon",
     "modelagem": "pequena, transversal",
     "comprimento": null,
@@ -272,6 +300,9 @@
     "subtipo": "transversal",
     "cor": "branco",
     "corDetalhe": "off-white",
+    "tons": [
+      "neutro"
+    ],
     "material": "nylon",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -304,6 +335,10 @@
     "subtipo": "transversal",
     "cor": "preto",
     "corDetalhe": "preto com detalhe grafite",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "poliéster",
     "modelagem": "pequena, transversal",
     "comprimento": null,
@@ -337,6 +372,10 @@
     "subtipo": "transversal-neoprene",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "neoprene",
     "modelagem": "pequena, transversal",
     "comprimento": null,
@@ -370,6 +409,10 @@
     "subtipo": "utilitaria",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "nylon",
     "modelagem": "média, de ombro, com bolsos e fivelas",
     "comprimento": null,
@@ -403,6 +446,11 @@
     "subtipo": "grande",
     "cor": "marrom",
     "corDetalhe": "marrom-café",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "couro",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -435,6 +483,10 @@
     "subtipo": "grande",
     "cor": "marrom",
     "corDetalhe": "marrom com monograma e alças caramelo",
+    "tons": [
+      "terroso",
+      "neutro"
+    ],
     "material": "couro sintético",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -467,6 +519,9 @@
     "subtipo": "trancada",
     "cor": "branco",
     "corDetalhe": "off-white",
+    "tons": [
+      "neutro"
+    ],
     "material": "couro sintético trançado",
     "modelagem": "macia",
     "comprimento": null,
@@ -499,6 +554,9 @@
     "subtipo": "ombro",
     "cor": "branco",
     "corDetalhe": "off-white com lenço creme de poá marrom",
+    "tons": [
+      "neutro"
+    ],
     "material": "couro sintético",
     "modelagem": "macia",
     "comprimento": null,
@@ -531,6 +589,9 @@
     "subtipo": "meia-lua",
     "cor": "branco",
     "corDetalhe": "off-white",
+    "tons": [
+      "neutro"
+    ],
     "material": "couro sintético",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -565,6 +626,10 @@
     "subtipo": "meia-lua",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "estruturada",
     "comprimento": null,
@@ -598,6 +663,9 @@
     "subtipo": "barrel",
     "cor": "branco",
     "corDetalhe": "off-white (creme)",
+    "tons": [
+      "neutro"
+    ],
     "material": "sarja de algodão",
     "modelagem": "barrel (curva nas pernas)",
     "comprimento": "longa",
@@ -631,6 +699,10 @@
     "subtipo": "cargo",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "tecido de algodão leve",
     "modelagem": "ampla, com bolsos laterais e cordão na barra",
     "comprimento": "longa",
@@ -664,6 +736,10 @@
     "subtipo": "fluida",
     "cor": "preto",
     "corDetalhe": "preto e off-white",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "viscose",
     "modelagem": "ampla e fluida",
     "comprimento": "longa",
@@ -696,6 +772,10 @@
     "subtipo": "barrel",
     "cor": "cinza",
     "corDetalhe": "cinza-escuro estonado",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "jeans",
     "modelagem": "barrel (curva nas pernas)",
     "comprimento": "longa",
@@ -730,6 +810,9 @@
     "subtipo": "pantalona",
     "cor": "jeans",
     "corDetalhe": "azul-médio",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "ajustada no quadril e ampla na barra",
     "comprimento": "longa",
@@ -763,6 +846,9 @@
     "subtipo": "flare",
     "cor": "branco",
     "corDetalhe": "off-white",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "ajustada no quadril e ampla na barra",
     "comprimento": "longa",
@@ -796,6 +882,9 @@
     "subtipo": "mom",
     "cor": "jeans",
     "corDetalhe": "azul-médio",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "reta folgada",
     "comprimento": "longa",
@@ -828,6 +917,9 @@
     "subtipo": "pantacourt",
     "cor": "branco",
     "corDetalhe": "off-white com pesponto caramelo",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "cropped (acima do tornozelo)",
@@ -861,6 +953,9 @@
     "subtipo": "reta",
     "cor": "jeans",
     "corDetalhe": "azul-claro",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "reta",
     "comprimento": "longa",
@@ -893,6 +988,9 @@
     "subtipo": "reta",
     "cor": "jeans",
     "corDetalhe": "azul-claro",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "reta",
     "comprimento": "longa",
@@ -926,6 +1024,10 @@
     "subtipo": "reta",
     "cor": "jeans",
     "corDetalhe": "azul-escuro (índigo)",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "jeans",
     "modelagem": "reta",
     "comprimento": "longa",
@@ -960,6 +1062,9 @@
     "subtipo": "reta",
     "cor": "jeans",
     "corDetalhe": "azul-médio",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "reta",
     "comprimento": "longa",
@@ -993,6 +1098,10 @@
     "subtipo": "reta",
     "cor": "preto",
     "corDetalhe": "preto lavado",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "jeans",
     "modelagem": "reta",
     "comprimento": "longa",
@@ -1027,6 +1136,9 @@
     "subtipo": "wide-leg",
     "cor": "jeans",
     "corDetalhe": "azul-claro",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1061,6 +1173,9 @@
     "subtipo": "wide-leg",
     "cor": "jeans",
     "corDetalhe": "azul-claro estonado com efeito vintage",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1093,6 +1208,9 @@
     "subtipo": "wide-leg",
     "cor": "jeans",
     "corDetalhe": "azul-claro estonado",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1125,6 +1243,10 @@
     "subtipo": "wide-leg",
     "cor": "jeans",
     "corDetalhe": "azul-escuro (índigo)",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1159,6 +1281,10 @@
     "subtipo": "wide-leg",
     "cor": "jeans",
     "corDetalhe": "azul-escuro com desgaste vintage",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1192,6 +1318,10 @@
     "subtipo": "wide-leg",
     "cor": "preto",
     "corDetalhe": "preto estonado",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1225,6 +1355,9 @@
     "subtipo": "wide-leg",
     "cor": "jeans",
     "corDetalhe": "azul-médio",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1258,6 +1391,9 @@
     "subtipo": "listrada",
     "cor": "jeans",
     "corDetalhe": "azul-médio com riscas brancas",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1291,6 +1427,9 @@
     "subtipo": "wide-leg",
     "cor": "jeans",
     "corDetalhe": "azul-médio",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1323,6 +1462,9 @@
     "subtipo": "listrada",
     "cor": "azul",
     "corDetalhe": "azul-claro com listras brancas",
+    "tons": [
+      "pastel"
+    ],
     "material": "algodão leve",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1355,6 +1497,9 @@
     "subtipo": "pantalona",
     "cor": "branco",
     "corDetalhe": "branco",
+    "tons": [
+      "neutro"
+    ],
     "material": "malha",
     "modelagem": "ampla e fluida",
     "comprimento": "longa",
@@ -1387,6 +1532,10 @@
     "subtipo": "cetim",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "cetim",
     "modelagem": "ampla e fluida",
     "comprimento": "longa",
@@ -1420,6 +1569,11 @@
     "subtipo": "couro",
     "cor": "marrom",
     "corDetalhe": "marrom-chocolate",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1452,6 +1606,10 @@
     "subtipo": "linho",
     "cor": "bege",
     "corDetalhe": "areia (bege-claro)",
+    "tons": [
+      "terroso",
+      "neutro"
+    ],
     "material": "linho",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1485,6 +1643,11 @@
     "subtipo": "wide-leg",
     "cor": "marrom",
     "corDetalhe": "marrom-café com pesponto branco",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "sarja",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1518,6 +1681,10 @@
     "subtipo": "alfaiataria-prega",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "tecido de alfaiataria",
     "modelagem": "reta com pregas",
     "comprimento": "longa",
@@ -1551,6 +1718,10 @@
     "subtipo": "alfaiataria",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "tecido de alfaiataria",
     "modelagem": "reta com pregas",
     "comprimento": "longa",
@@ -1585,6 +1756,9 @@
     "subtipo": "alfaiataria-clara",
     "cor": "branco",
     "corDetalhe": "branco",
+    "tons": [
+      "neutro"
+    ],
     "material": "tecido de alfaiataria",
     "modelagem": "reta com prega",
     "comprimento": "longa",
@@ -1619,6 +1793,10 @@
     "subtipo": "alfaiataria",
     "cor": "cinza",
     "corDetalhe": "cinza-chumbo",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "tecido de alfaiataria",
     "modelagem": "reta",
     "comprimento": "longa (cropped no tornozelo)",
@@ -1652,6 +1830,10 @@
     "subtipo": "alfaiataria",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "alfaiataria",
     "modelagem": "reta",
     "comprimento": "longa",
@@ -1683,6 +1865,9 @@
     "subtipo": "alfaiataria",
     "cor": "cinza",
     "corDetalhe": "cinza-mescla",
+    "tons": [
+      "neutro"
+    ],
     "material": "alfaiataria",
     "modelagem": "reta ampla com pregas",
     "comprimento": "longa",
@@ -1714,6 +1899,9 @@
     "subtipo": "moletom",
     "cor": "cinza",
     "corDetalhe": "cinza-claro mesclado",
+    "tons": [
+      "neutro"
+    ],
     "material": "moletom de algodão",
     "modelagem": "jogger, com cordão e punho na barra",
     "comprimento": "longa",
@@ -1746,6 +1934,9 @@
     "subtipo": "moletom",
     "cor": "cinza",
     "corDetalhe": "cinza-mescla claro",
+    "tons": [
+      "neutro"
+    ],
     "material": "moletom",
     "modelagem": "ampla",
     "comprimento": "longa",
@@ -1777,6 +1968,10 @@
     "subtipo": "moletom",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "moletom de algodão",
     "modelagem": "jogger, com cordão e punho na barra",
     "comprimento": "longa",
@@ -1811,6 +2006,9 @@
     "subtipo": "saia-curta",
     "cor": "jeans",
     "corDetalhe": "azul-claro",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "reta",
     "comprimento": "curta (mini)",
@@ -1843,6 +2041,10 @@
     "subtipo": "saia-longa",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "crepe",
     "modelagem": "evasê",
     "comprimento": "longa",
@@ -1876,6 +2078,9 @@
     "subtipo": "saia-midi",
     "cor": "branco",
     "corDetalhe": "off-white perolado",
+    "tons": [
+      "neutro"
+    ],
     "material": "cetim",
     "modelagem": "evasê",
     "comprimento": "midi",
@@ -1908,6 +2113,9 @@
     "subtipo": "assimetrica",
     "cor": "branco",
     "corDetalhe": "off-white",
+    "tons": [
+      "neutro"
+    ],
     "material": "malha",
     "modelagem": "ajustada e drapeada",
     "comprimento": "regular",
@@ -1940,6 +2148,10 @@
     "subtipo": "cavada",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha canelada",
     "modelagem": "ajustada",
     "comprimento": "regular",
@@ -1973,6 +2185,9 @@
     "subtipo": "cavada",
     "cor": "vermelho",
     "corDetalhe": "vermelho-cereja",
+    "tons": [
+      "vibrante"
+    ],
     "material": "malha canelada",
     "modelagem": "ajustada",
     "comprimento": "regular",
@@ -2004,6 +2219,10 @@
     "subtipo": "ombro-a-ombro",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha",
     "modelagem": "ajustada e drapeada",
     "comprimento": "cropped",
@@ -2036,6 +2255,10 @@
     "subtipo": "decote-quadrado",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha texturizada",
     "modelagem": "ajustada",
     "comprimento": "cropped",
@@ -2068,6 +2291,10 @@
     "subtipo": "body",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha",
     "modelagem": "ajustada",
     "comprimento": "regular",
@@ -2101,6 +2328,9 @@
     "subtipo": "camisa-listrada",
     "cor": "azul",
     "corDetalhe": "azul-claro com listras brancas finas",
+    "tons": [
+      "pastel"
+    ],
     "material": "algodão",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -2136,6 +2366,9 @@
     "subtipo": "camisa",
     "cor": "azul",
     "corDetalhe": "azul-marinho",
+    "tons": [
+      "escuro"
+    ],
     "material": "malha de algodão",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -2169,6 +2402,9 @@
     "subtipo": "camisa-sarja",
     "cor": "branco",
     "corDetalhe": "off-white (creme)",
+    "tons": [
+      "neutro"
+    ],
     "material": "sarja de algodão",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -2202,6 +2438,10 @@
     "subtipo": "camisa-de-time",
     "cor": "preto",
     "corDetalhe": "preto com detalhes brancos",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "poliéster (dry-fit)",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -2236,6 +2476,10 @@
     "subtipo": "camisa-de-time",
     "cor": "vermelho",
     "corDetalhe": "vinho com gola e faixas creme",
+    "tons": [
+      "terroso",
+      "escuro"
+    ],
     "material": "poliéster (dry-fit)",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -2269,6 +2513,9 @@
     "subtipo": "basica",
     "cor": "branco",
     "corDetalhe": "branco",
+    "tons": [
+      "neutro"
+    ],
     "material": "malha de algodão",
     "modelagem": "ajustada",
     "comprimento": "regular",
@@ -2302,6 +2549,9 @@
     "subtipo": "basica",
     "cor": "branco",
     "corDetalhe": "branco",
+    "tons": [
+      "neutro"
+    ],
     "material": "malha de algodão",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -2335,6 +2585,9 @@
     "subtipo": "basica",
     "cor": "cinza",
     "corDetalhe": "cinza mescla",
+    "tons": [
+      "neutro"
+    ],
     "material": "malha de algodão",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -2368,6 +2621,11 @@
     "subtipo": "basica",
     "cor": "marrom",
     "corDetalhe": "marrom-café",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "malha",
     "modelagem": "ajustada",
     "comprimento": "regular",
@@ -2400,6 +2658,10 @@
     "subtipo": "basica",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha de algodão",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -2434,6 +2696,10 @@
     "subtipo": "basica",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha",
     "modelagem": "ajustada",
     "comprimento": "regular",
@@ -2467,6 +2733,11 @@
     "subtipo": "henley",
     "cor": "marrom",
     "corDetalhe": "marrom-café",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "malha canelada",
     "modelagem": "ajustada",
     "comprimento": "regular",
@@ -2499,6 +2770,9 @@
     "subtipo": "estampada",
     "cor": "bege",
     "corDetalhe": "off-white com cerejas vermelhas",
+    "tons": [
+      "neutro"
+    ],
     "material": "malha de algodão",
     "modelagem": "reta",
     "comprimento": "regular",
@@ -2532,6 +2806,9 @@
     "subtipo": "estampada",
     "cor": "branco",
     "corDetalhe": "off-white com estampa azul",
+    "tons": [
+      "neutro"
+    ],
     "material": "malha de algodão",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -2566,6 +2843,10 @@
     "subtipo": "estampada",
     "cor": "verde",
     "corDetalhe": "verde-musgo estonado com estampa creme",
+    "tons": [
+      "terroso",
+      "escuro"
+    ],
     "material": "malha de algodão",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -2599,6 +2880,9 @@
     "subtipo": "ringer",
     "cor": "azul",
     "corDetalhe": "azul-marinho com gola e mangas brancas",
+    "tons": [
+      "escuro"
+    ],
     "material": "malha de algodão",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -2633,6 +2917,9 @@
     "subtipo": "listrada",
     "cor": "branco",
     "corDetalhe": "off-white com listras pretas finas",
+    "tons": [
+      "neutro"
+    ],
     "material": "malha de algodão",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -2667,6 +2954,9 @@
     "subtipo": "regata",
     "cor": "branco",
     "corDetalhe": "branco",
+    "tons": [
+      "neutro"
+    ],
     "material": "malha",
     "modelagem": "ajustada",
     "comprimento": "regular",
@@ -2698,6 +2988,10 @@
     "subtipo": "regata",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha",
     "modelagem": "ajustada",
     "comprimento": "regular",
@@ -2730,6 +3024,9 @@
     "subtipo": "top",
     "cor": "branco",
     "corDetalhe": "off-white",
+    "tons": [
+      "neutro"
+    ],
     "material": "tecido leve com renda",
     "modelagem": "ajustada no busto e evasê",
     "comprimento": "regular",
@@ -2762,6 +3059,10 @@
     "subtipo": "blazer",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "crepe de alfaiataria",
     "modelagem": "reta",
     "comprimento": "regular",
@@ -2794,6 +3095,9 @@
     "subtipo": "camisa",
     "cor": "branco",
     "corDetalhe": "branco",
+    "tons": [
+      "neutro"
+    ],
     "material": "algodão (tricoline)",
     "modelagem": "oversize",
     "comprimento": "alongada",
@@ -2828,6 +3132,9 @@
     "subtipo": "camisa-xadrez",
     "cor": "verde",
     "corDetalhe": "xadrez verde, creme e branco",
+    "tons": [
+      "vibrante"
+    ],
     "material": "algodão",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -2862,6 +3169,9 @@
     "subtipo": "camisa-linho",
     "cor": "branco",
     "corDetalhe": "branco",
+    "tons": [
+      "neutro"
+    ],
     "material": "linho",
     "modelagem": "oversize",
     "comprimento": "alongada",
@@ -2895,6 +3205,9 @@
     "subtipo": "cardigan-lacos",
     "cor": "azul",
     "corDetalhe": "azul-acinzentado claro",
+    "tons": [
+      "pastel"
+    ],
     "material": "tricô trançado",
     "modelagem": "ampla com mangas bufantes",
     "comprimento": "cropped",
@@ -2928,6 +3241,9 @@
     "subtipo": "cardigan-curto",
     "cor": "bege",
     "corDetalhe": "creme",
+    "tons": [
+      "neutro"
+    ],
     "material": "tricô canelado",
     "modelagem": "ampla com mangas bufantes",
     "comprimento": "cropped",
@@ -2961,6 +3277,9 @@
     "subtipo": "cardigan-longo",
     "cor": "bege",
     "corDetalhe": "creme",
+    "tons": [
+      "neutro"
+    ],
     "material": "tricô",
     "modelagem": "oversize",
     "comprimento": "longo",
@@ -2994,6 +3313,10 @@
     "subtipo": "couro",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "oversize com elástico na barra",
     "comprimento": "regular",
@@ -3028,6 +3351,9 @@
     "subtipo": "corta-vento",
     "cor": "azul",
     "corDetalhe": "azul-marinho com recortes creme",
+    "tons": [
+      "escuro"
+    ],
     "material": "nylon",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -3061,6 +3387,10 @@
     "subtipo": "jaqueta-bordada",
     "cor": "preto",
     "corDetalhe": "preto com recortes e bordado brancos",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "nylon",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -3095,6 +3425,10 @@
     "subtipo": "jaqueta-esportiva",
     "cor": "preto",
     "corDetalhe": "preto com listras brancas",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "poliéster",
     "modelagem": "reta",
     "comprimento": "regular",
@@ -3125,6 +3459,10 @@
     "subtipo": "jaqueta-esportiva",
     "cor": "preto",
     "corDetalhe": "preto com vivo branco",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "nylon",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -3158,6 +3496,9 @@
     "subtipo": "harrington",
     "cor": "azul",
     "corDetalhe": "azul-marinho",
+    "tons": [
+      "escuro"
+    ],
     "material": "sarja",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -3193,6 +3534,9 @@
     "subtipo": "jeans",
     "cor": "jeans",
     "corDetalhe": "azul-claro estonado",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -3227,6 +3571,9 @@
     "subtipo": "jeans",
     "cor": "jeans",
     "corDetalhe": "azul-claro",
+    "tons": [
+      "neutro"
+    ],
     "material": "jeans",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -3260,6 +3607,11 @@
     "subtipo": "couro",
     "cor": "marrom",
     "corDetalhe": "marrom-café",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -3293,6 +3645,10 @@
     "subtipo": "jaqueta-racing",
     "cor": "vermelho",
     "corDetalhe": "vinho com recortes branco e preto",
+    "tons": [
+      "terroso",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "oversize com elástico na barra",
     "comprimento": "regular",
@@ -3327,6 +3683,11 @@
     "subtipo": "couro",
     "cor": "marrom",
     "corDetalhe": "marrom-café",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "oversize com elástico na barra",
     "comprimento": "regular",
@@ -3361,6 +3722,9 @@
     "subtipo": "moletom-careca",
     "cor": "bege",
     "corDetalhe": "off-white (creme)",
+    "tons": [
+      "neutro"
+    ],
     "material": "moletom de algodão",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -3393,6 +3757,9 @@
     "subtipo": "moletom-ziper",
     "cor": "cinza",
     "corDetalhe": "cinza-claro mesclado",
+    "tons": [
+      "neutro"
+    ],
     "material": "moletom de algodão",
     "modelagem": "oversize",
     "comprimento": "cropped",
@@ -3425,6 +3792,10 @@
     "subtipo": "moletom-capuz",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "moletom de algodão",
     "modelagem": "oversize",
     "comprimento": "regular",
@@ -3459,6 +3830,10 @@
     "subtipo": "polo-rugby",
     "cor": "preto",
     "corDetalhe": "listras largas preto e off-white, gola branca",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha de algodão",
     "modelagem": "regular",
     "comprimento": "regular",
@@ -3494,6 +3869,10 @@
     "subtipo": "sobretudo",
     "cor": "bege",
     "corDetalhe": "areia claro",
+    "tons": [
+      "terroso",
+      "neutro"
+    ],
     "material": "lã",
     "modelagem": "reta com faixa na cintura",
     "comprimento": "longo",
@@ -3526,6 +3905,10 @@
     "subtipo": "sobretudo",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "lã",
     "modelagem": "reta, trespassada",
     "comprimento": "longo",
@@ -3559,6 +3942,9 @@
     "subtipo": "sueter",
     "cor": "branco",
     "corDetalhe": "off-white com listras azul-marinho",
+    "tons": [
+      "neutro"
+    ],
     "material": "tricô",
     "modelagem": "ampla",
     "comprimento": "regular",
@@ -3593,6 +3979,10 @@
     "subtipo": "trench-curto",
     "cor": "bege",
     "corDetalhe": "bege-areia",
+    "tons": [
+      "terroso",
+      "neutro"
+    ],
     "material": "gabardine",
     "modelagem": "reta com faixa na cintura",
     "comprimento": "curto",
@@ -3626,6 +4016,10 @@
     "subtipo": "bota",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "cano médio",
     "comprimento": null,
@@ -3659,6 +4053,10 @@
     "subtipo": "mocassim",
     "cor": "preto",
     "corDetalhe": "preto envernizado",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro",
     "modelagem": "sola tratorada",
     "comprimento": null,
@@ -3691,6 +4089,10 @@
     "subtipo": "mocassim",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético",
     "modelagem": "sola tratorada",
     "comprimento": null,
@@ -3724,6 +4126,11 @@
     "subtipo": "mule",
     "cor": "marrom",
     "corDetalhe": "marrom-café",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "couro",
     "modelagem": "salto médio fino",
     "comprimento": null,
@@ -3755,6 +4162,9 @@
     "subtipo": "sandalia-salto",
     "cor": "branco",
     "corDetalhe": "off-white",
+    "tons": [
+      "neutro"
+    ],
     "material": "couro sintético",
     "modelagem": "salto alto fino",
     "comprimento": null,
@@ -3786,6 +4196,10 @@
     "subtipo": "scarpin",
     "cor": "preto",
     "corDetalhe": "preto brilhante",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro sintético envernizado",
     "modelagem": "salto médio fino",
     "comprimento": null,
@@ -3818,6 +4232,9 @@
     "subtipo": "casual",
     "cor": "branco",
     "corDetalhe": "branco",
+    "tons": [
+      "neutro"
+    ],
     "material": "couro",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -3851,6 +4268,9 @@
     "subtipo": "casual",
     "cor": "branco",
     "corDetalhe": "branco total",
+    "tons": [
+      "neutro"
+    ],
     "material": "couro",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -3884,6 +4304,9 @@
     "subtipo": "chunky",
     "cor": "azul",
     "corDetalhe": "azul-claro e branco",
+    "tons": [
+      "pastel"
+    ],
     "material": "couro sintético",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -3916,6 +4339,11 @@
     "subtipo": "minimalista",
     "cor": "marrom",
     "corDetalhe": "marrom-chocolate com sola branca",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "camurça",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -3950,6 +4378,10 @@
     "subtipo": "sola-alta",
     "cor": "preto",
     "corDetalhe": "preto com sola branca",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro e camurça",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -3984,6 +4416,10 @@
     "subtipo": "casual",
     "cor": "preto",
     "corDetalhe": "preto com sola branca",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4016,6 +4452,9 @@
     "subtipo": "retro",
     "cor": "azul",
     "corDetalhe": "azul-marinho com listras brancas e sola marrom",
+    "tons": [
+      "escuro"
+    ],
     "material": "couro e camurça",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4049,6 +4488,9 @@
     "subtipo": "retro",
     "cor": "branco",
     "corDetalhe": "branco com listras pretas, camurça cinza e sola caramelo",
+    "tons": [
+      "neutro"
+    ],
     "material": "couro e camurça",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4082,6 +4524,9 @@
     "subtipo": "retro",
     "cor": "branco",
     "corDetalhe": "branco com recortes pretos",
+    "tons": [
+      "neutro"
+    ],
     "material": "couro",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4117,6 +4562,9 @@
     "subtipo": "retro",
     "cor": "branco",
     "corDetalhe": "off-white com detalhes azul-marinho",
+    "tons": [
+      "neutro"
+    ],
     "material": "couro",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4151,6 +4599,9 @@
     "subtipo": "retro",
     "cor": "verde",
     "corDetalhe": "verde-escuro com listras creme e sola marrom",
+    "tons": [
+      "escuro"
+    ],
     "material": "couro e camurça",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4184,6 +4635,10 @@
     "subtipo": "cano-alto",
     "cor": "preto",
     "corDetalhe": "preto com faixa e sola brancas",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "camurça e lona",
     "modelagem": "cano alto",
     "comprimento": null,
@@ -4219,6 +4674,9 @@
     "subtipo": "corrida",
     "cor": "branco",
     "corDetalhe": "branco com prata e cinza",
+    "tons": [
+      "neutro"
+    ],
     "material": "tela e sintético",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4251,6 +4709,10 @@
     "subtipo": "corrida",
     "cor": "preto",
     "corDetalhe": "preto com logo e sola brancos",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "tela",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4284,6 +4746,9 @@
     "subtipo": "corrida",
     "cor": "branco",
     "corDetalhe": "branco e prata com detalhes azul-marinho",
+    "tons": [
+      "neutro"
+    ],
     "material": "tela e material sintético",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4317,6 +4782,9 @@
     "subtipo": "treino",
     "cor": "branco",
     "corDetalhe": "branco com logo e sola pretos",
+    "tons": [
+      "neutro"
+    ],
     "material": "tela e material sintético",
     "modelagem": "cano baixo",
     "comprimento": null,
@@ -4348,6 +4816,10 @@
     "subtipo": "curto",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha encorpada",
     "modelagem": "ajustada com saia evasê",
     "comprimento": "curto",
@@ -4381,6 +4853,10 @@
     "subtipo": "curto",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha",
     "modelagem": "ajustada com saia evasê",
     "comprimento": "curto",
@@ -4413,6 +4889,10 @@
     "subtipo": "curto",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "cetim",
     "modelagem": "ajustada no busto e evasê",
     "comprimento": "curto",
@@ -4444,6 +4924,9 @@
     "subtipo": "curto",
     "cor": "branco",
     "corDetalhe": "off-white",
+    "tons": [
+      "neutro"
+    ],
     "material": "tricô",
     "modelagem": "ajustada",
     "comprimento": "curto",
@@ -4476,6 +4959,10 @@
     "subtipo": "esportivo",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "poliéster (dry-fit)",
     "modelagem": "evasê",
     "comprimento": "curto",
@@ -4507,6 +4994,9 @@
     "subtipo": "frente-unica",
     "cor": "branco",
     "corDetalhe": "branco com contas marrons",
+    "tons": [
+      "neutro"
+    ],
     "material": "algodão",
     "modelagem": "evasê em camadas",
     "comprimento": "longo",
@@ -4538,6 +5028,9 @@
     "subtipo": "tomara-que-caia",
     "cor": "branco",
     "corDetalhe": "off-white",
+    "tons": [
+      "neutro"
+    ],
     "material": "tafetá",
     "modelagem": "corpo ajustado e saia godê",
     "comprimento": "longo",
@@ -4569,6 +5062,10 @@
     "subtipo": "longo",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "malha encorpada",
     "modelagem": "ajustada (sereia)",
     "comprimento": "longo",
@@ -4599,6 +5096,9 @@
     "subtipo": "longo",
     "cor": "azul",
     "corDetalhe": "azul-marinho",
+    "tons": [
+      "escuro"
+    ],
     "material": "malha",
     "modelagem": "ajustada",
     "comprimento": "longo",
@@ -4631,6 +5131,9 @@
     "subtipo": "longo",
     "cor": "azul",
     "corDetalhe": "azul-claro",
+    "tons": [
+      "pastel"
+    ],
     "material": "cetim",
     "modelagem": "fluida (corte enviesado)",
     "comprimento": "longo",
@@ -4662,6 +5165,10 @@
     "subtipo": "longo",
     "cor": "vermelho",
     "corDetalhe": "vinho",
+    "tons": [
+      "terroso",
+      "escuro"
+    ],
     "material": "cetim",
     "modelagem": "ajustada com babado na barra",
     "comprimento": "longo",
@@ -4693,6 +5200,9 @@
     "subtipo": "longo",
     "cor": "bege",
     "corDetalhe": "amarelo-manteiga claro",
+    "tons": [
+      "pastel"
+    ],
     "material": "linho",
     "modelagem": "evasê",
     "comprimento": "longo",
@@ -4725,6 +5235,9 @@
     "subtipo": "midi",
     "cor": "azul",
     "corDetalhe": "azul-marinho",
+    "tons": [
+      "escuro"
+    ],
     "material": "malha",
     "modelagem": "ajustada com saia evasê",
     "comprimento": "midi",
@@ -4757,6 +5270,10 @@
     "subtipo": "midi",
     "cor": "preto",
     "corDetalhe": "preto",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "cetim",
     "modelagem": "evasê (corte enviesado)",
     "comprimento": "midi",
@@ -4790,6 +5307,10 @@
     "subtipo": "midi",
     "cor": "vermelho",
     "corDetalhe": "vinho",
+    "tons": [
+      "terroso",
+      "escuro"
+    ],
     "material": "cetim",
     "modelagem": "fluida (corte enviesado)",
     "comprimento": "midi",
@@ -4821,6 +5342,11 @@
     "subtipo": "cinto-dupla-face",
     "cor": "marrom",
     "corDetalhe": "marrom-café de um lado e preto do outro, fivela grafite",
+    "tons": [
+      "terroso",
+      "neutro",
+      "escuro"
+    ],
     "material": "couro",
     "modelagem": "largura média",
     "comprimento": null,
@@ -4854,6 +5380,10 @@
     "subtipo": "cinto-social",
     "cor": "preto",
     "corDetalhe": "preto envernizado com fivela prateada",
+    "tons": [
+      "neutro",
+      "escuro"
+    ],
     "material": "couro",
     "modelagem": "largura média",
     "comprimento": null,

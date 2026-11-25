@@ -73,6 +73,8 @@ model Peca {
   tipo        String?
   cor         String // família de cor usada pelo motor de regras (ver CORES_NEUTRAS em capsula.js)
   corDetalhe  String? // tom exato (off-white, vinho, azul-marinho...)
+  // pastel, terroso, neutro, vibrante, escuro (ver tons.js): usados pelo chatbot ("um vestido em tons pastéis")
+  tons        String[]      @default([])
   subtipo     String // modelo, usado para variar a cápsula dentro da categoria
   material    String?
   modelagem   String?

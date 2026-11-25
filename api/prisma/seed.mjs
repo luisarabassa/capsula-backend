@@ -11,6 +11,7 @@ import { fileURLToPath } from "url";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { GENEROS_PECA } from "../generos.js";
+import { tomValido } from "../tons.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const caminho = path.join(__dirname, "..", "data", "catalogo.json");
@@ -32,6 +33,7 @@ function paraBanco(item) {
     tipo: item.tipo ?? null,
     cor: item.cor,
     corDetalhe: item.corDetalhe ?? null,
+    tons: item.tons ?? [],
     subtipo: item.subtipo,
     material: item.material ?? null,
     modelagem: item.modelagem ?? null,
@@ -54,6 +56,11 @@ async function main() {
   const semGenero = catalogo.filter((item) => item.genero !== undefined && !GENEROS_PECA.includes(item.genero));
   if (semGenero.length > 0) {
     throw new Error(`Gênero inválido (use ${GENEROS_PECA.join(", ")}): ${semGenero.map((item) => item.id).join(", ")}`);
+  }
+
+  const tonsInvalidos = catalogo.filter((item) => (item.tons ?? []).some((tom) => !tomValido(tom)));
+  if (tonsInvalidos.length > 0) {
+    throw new Error(`Tom inválido (use pastel, terroso, neutro, vibrante ou escuro): ${tonsInvalidos.map((item) => item.id).join(", ")}`);
   }
 
   const antes = await prisma.peca.count();

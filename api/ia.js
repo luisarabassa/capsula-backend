@@ -71,6 +71,7 @@ function formatarCatalogo(catalogo, cotas) {
           if (item.tipo) partes.push(item.tipo);
           if (item.subtipo) partes.push(`modelo: ${item.subtipo}`);
           if (item.cor) partes.push(`cor: ${item.cor}${item.corDetalhe && item.corDetalhe !== item.cor ? ` (${item.corDetalhe})` : ""}`);
+          if (item.tons?.length) partes.push(`tons: ${item.tons.join(",")}`);
           if (item.material) partes.push(item.material);
           const forma = [item.modelagem, item.comprimento].filter(Boolean).join(", ");
           if (forma) partes.push(forma);

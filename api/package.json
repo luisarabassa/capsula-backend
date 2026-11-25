@@ -5,6 +5,7 @@
     "dev": "node server.js",
     "postinstall": "prisma generate",
     "enriquecer:catalogo": "node scripts/enriquecer-catalogo.mjs",
+    "classificar:tons": "node scripts/classificar-tons.mjs",
     "pesquisar:modelos": "node scripts/listar-modelos.mjs",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

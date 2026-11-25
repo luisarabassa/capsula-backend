@@ -310,6 +310,7 @@ O script `npm run enriquecer:catalogo` deduz `cor`, `subtipo`, `estampa` e `marc
 1. Salve a foto em `capsula-frontend/public/catalogo/<categoria>/<id>.jpg`. O nome do arquivo é o `id` da peça (minúsculas, sem acento, palavras separadas por hífen).
 2. Acrescente a peça no `data/catalogo.json` com `id`, `nome`, `categoria`, `genero`, `tipo`, `imageUrl` e as tags; mantenha a ordem de categoria, tipo e nome.
 3. Rode `npm run enriquecer:catalogo` para pré-preencher `cor`, `subtipo`, `estampa` e `marcante`, e complete à mão `corDetalhe`, `material`, `modelagem`, `comprimento` e `descricao`.
+   Rode `npm run classificar:tons` para sugerir os `tons` da peça (`pastel`, `terroso`, `neutro`, `vibrante`, `escuro`; uma peça pode ter mais de um) e confira a sugestão. O chatbot usa os tons para atender pedidos como "um vestido em tons pastéis".
 4. Rode `npm run db:seed` e reinicie a API (o catálogo é lido só quando ela sobe).
 5. No deploy: com a `DIRECT_URL` do Neon no `.env`, rode `npm run db:deploy` (se houver migração nova) e `npm run db:seed`; depois apague a `DIRECT_URL`.
 
@@ -325,6 +326,7 @@ O script `npm run enriquecer:catalogo` deduz `cor`, `subtipo`, `estampa` e `marc
 | `npm run db:studio` | Abre o Prisma Studio no navegador para ver as tabelas |
 | `npm run db:limpar` | Apaga na hora as cápsulas anônimas antigas |
 | `npm run enriquecer:catalogo` | Acrescenta cor, subtipo, estampa e marcante às peças do catálogo |
+| `npm run classificar:tons` | Sugere os tons (pastel, terroso, neutro, vibrante, escuro) das peças que ainda não têm (`-- --ver` só mostra) |
 | `npm run pesquisar:modelos` | Lista os modelos gratuitos disponíveis hoje no OpenRouter |
 
 Comandos do Docker: `docker compose stop` / `start` para desligar e ligar o banco; `docker compose down -v` apaga o banco inteiro (depois rode `db:deploy` e `db:seed` de novo).
