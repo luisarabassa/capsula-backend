@@ -14,6 +14,7 @@ import { exigirJson, rotaNaoEncontrada, tratarErros } from "./middlewares/erros.
 import { rotasAuth } from "./routes/auth.js";
 import { rotasConta } from "./routes/conta.js";
 import { rotasCapsulas } from "./routes/capsulas.js";
+import { rotasChat } from "./routes/chat.js";
 
 const app = express();
 
@@ -60,6 +61,7 @@ app.use("/api", exigirJson, lerSessao);
 app.use("/api/auth", rotasAuth);
 app.use("/api/conta", rotasConta);
 app.use("/api", rotasCapsulas(catalogo));
+app.use("/api", rotasChat(catalogo));
 
 app.use("/api", rotaNaoEncontrada);
 app.use(tratarErros);

@@ -70,6 +70,7 @@ No dia a dia, basta o Docker estar ligado e rodar `npm run dev`.
 | `LIMITE_GERACAO_DIA` | Não | Gerações por IP por dia (padrão: `20`) |
 | `DIAS_RETENCAO_ANONIMAS` | Não | Dias que uma cápsula não salva fica no banco (padrão: `7`) |
 | `LIMITE_CAPSULAS_SALVAS` | Não | Máximo de cápsulas salvas por conta (padrão: `50`) |
+| `LIMITE_CHAT_HORA` | Não | Mensagens para o chatbot por IP por hora (padrão: `40`) |
 | `TRUST_PROXY` | Não | Quantos proxies existem na frente da API: `0` local, `1` atrás do proxy da hospedagem. Um valor alto demais permite forjar o IP e fugir do limite |
 | `JWT_SECRET` | Sim | Segredo (mín. 32 caracteres) que assina o token da sessão. Trocar derruba todos os logins |
 | `EMAIL_HASH_KEY` | Sim | Segredo (mín. 32 caracteres) do hash do e-mail usado no login. **Não troque depois de ter contas** |
@@ -104,7 +105,14 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 | `DELETE /api/capsulas/:id` | Sim | Exclui a cápsula salva (de verdade, sem lixeira) |
 | `POST /api/capsulas/:id/compartilhar` | Sim | Cria o link de compartilhamento (ou devolve o que já existe) → `{ shareToken }` |
 | `DELETE /api/capsulas/:id/compartilhar` | Sim | Para de compartilhar: o link deixa de funcionar na hora |
-| `GET /api/compartilhadas/:token` | Não | Cápsula compartilhada, só leitura: nome, data, explicação e peças |
+| `GET /api/compartilhadas/:token` | Não | Cápsula compartilhada, só leitura: nome, data, explicação, peças e (se a dona quis) complementos |
+| `PATCH /api/capsulas/:id/compartilhamento` | Sim | `complementos` (true/false) → o link mostra ou não os complementos |
+| `POST /api/capsulas/:id/chat` | Dona* | `mensagem`, `historico` → resposta da estilista (proposta, escolher, confirmar ou mensagem) |
+| `POST /api/capsulas/:id/chat/continuar` | Dona* | `pedido` → "Outra opção", peça escolhida na grade ou confirmação, sem chamar a IA |
+| `POST /api/capsulas/:id/ajustes` | Dona* | `acao`, `trocas: [{ sai, entra }]` → aplica a mudança confirmada |
+| `POST /api/capsulas/:id/ajustes/desfazer` | Dona* | Desfaz a última mudança (de novo, desfaz a anterior) |
+
+\* Cápsula salva: só a dona logada. Cápsula recém-gerada (ainda não salva): quem a gerou, pelo mesmo IP, por até 24 h. Os outros recebem `404`.
 
 Todas as requisições que enviam dados (`POST`, `PATCH`, `DELETE`) precisam do cabeçalho `Content-Type: application/json`, mesmo sem corpo (mande `{}`); sem ele, a resposta é `415`.
 
@@ -139,13 +147,34 @@ As rotas de `/api/capsulas` só enxergam as cápsulas de quem está logado (RNF0
 
 `nome` pode ser `null` (o front mostra "Cápsula de" + a data). `capa` traz até 4 imagens, na ordem de exibição (vestido, camiseta, casaco, calça).
 
-`GET /api/capsulas/:id` devolve `id`, `nome`, `salvaEm`, `criadoEm`, `respostas` (`genero`, `faixaEtaria`, `estilos`, `contextos`, `paleta`, `consumo`), `explicacao`, `fallback`, `shareToken` (`null` se não está compartilhada) e `itens` no mesmo formato da geração, com `ativa` em cada peça. As peças vêm do banco, então a cápsula continua completa mesmo se uma peça sair do catálogo.
+`GET /api/capsulas/:id` devolve `id`, `nome`, `salvaEm`, `criadoEm`, `respostas` (`genero`, `faixaEtaria`, `estilos`, `contextos`, `paleta`, `consumo`), `explicacao`, `fallback`, `shareToken` (`null` se não está compartilhada), `compartilharComplementos`, `itens` (as 12 peças) e `complementos` (até 4) no mesmo formato da geração, com `ativa` em cada peça, e `podeDesfazer` (há mudança do chatbot para desfazer). As peças vêm do banco, então a cápsula continua completa mesmo se uma peça sair do catálogo.
+
+### Chatbot de ajuste (RF010 a RF012)
+
+A pessoa conversa com a "estilista" enquanto vê a cápsula. A IA só **interpreta** o pedido (o que trocar, adicionar, tirar ou trazer de volta, e com que características: tons, cores, material, tipo, estilo, peça com que precisa combinar); quem escolhe a peça é o motor, com os mesmos pesos da geração (`chat.js`). Se a IA falhar, um interpretador por palavras-chave cobre os pedidos básicos (RNF011). Orçamento da IA no chat: 22 s (RNF002: menos de 30 s).
+
+- **Trocar** é o padrão: as 12 peças continuam 12, na mesma categoria (bolsa e cinto dividem a vaga de complemento). Com mais de uma peça possível ("troca uma calça"), a resposta é `escolher` e a pessoa toca na peça.
+- **Adicionar** só quando a pessoa pede: a peça vai para os **complementos**, até 4. **Tirar** vale só para complementos; nas 12, vira uma proposta de troca.
+- **Sem repetir:** a troca nunca oferece peça que já esteve na cápsula ou que já foi mostrada (`capsulas.pecasVistas`). Quando acabam, a resposta é `confirmar` ("quer rever as que já apareceram?"). A pessoa pode pedir para **voltar** com uma peça de antes.
+- **Pedido explícito vence os limites:** com tom, cor, tipo ou material pedidos, o motor ignora as regras de jeans, destaques e idade. Se só existir em outra parte do catálogo (homem pedindo vestido), a resposta é `confirmar` antes de mostrar.
+- Nada muda até a pessoa confirmar (`POST .../ajustes`), e o servidor confere tudo de novo. Cada mudança fica em `ajustes_capsula`, e **desfazer** volta uma de cada vez.
+
+Respostas de `.../chat` e `.../chat/continuar`:
+
+| `tipo` | Campos |
+|---|---|
+| `proposta` | `texto`, `acao` (`trocar`, `adicionar`, `remover`, `voltar`), `trocas: [{ sai, entra }]` (peças completas; `sai` nulo ao adicionar, `entra` nulo ao tirar), `pedido`, `haMais` |
+| `escolher` | `texto`, `opcoes` (peças que a pessoa pode tocar), `pedido` |
+| `confirmar` | `texto`, `botao`, `pedido` (mande-o em `.../chat/continuar` se a pessoa aceitar) |
+| `mensagem` | `texto`, `sugestoes` (opcional) |
+
+`.../ajustes` e `.../ajustes/desfazer` devolvem `texto`, `entraram` (ids, para destacar na grade), `itens`, `complementos` e `podeDesfazer`.
 
 ### Compartilhar por link (RF013, RNF006)
 
 - **Link:** o front monta `/c/<shareToken>`. O token tem 256 bits aleatórios (43 caracteres em base64url) e só é criado quando a dona clica em "Compartilhar". O id da cápsula não aparece no link, e não dá para adivinhar o link de outra cápsula.
 - **Compartilhar de novo** (com o link ativo) devolve o mesmo token. Depois de parar de compartilhar, compartilhar outra vez gera um link novo, e o antigo continua sem funcionar.
-- **Quem vê:** qualquer pessoa com o link, sem login, só leitura. `GET /api/compartilhadas/:token` devolve `nome`, `salvaEm`, `explicacao` e `itens` (com `ativa`). Não devolve o id da cápsula, as respostas do questionário (faixa etária, prioridades etc.) nem nada da dona.
+- **Quem vê:** qualquer pessoa com o link, sem login, só leitura. `GET /api/compartilhadas/:token` devolve `nome`, `salvaEm`, `explicacao`, `itens` (com `ativa`) e `complementos` (vazio se a dona escolheu não mostrar). Não devolve o id da cápsula, as respostas do questionário (faixa etária, prioridades etc.) nem nada da dona.
 - **Link que não funciona** (token apagado, que nunca existiu ou com formato errado): sempre `404` "Este link não está mais disponível.".
 - **Excluir a cápsula ou a conta** apaga o token junto, então o link para de funcionar.
 - A resposta pública vai com `Cache-Control: no-store`, para ninguém continuar vendo uma cópia guardada depois que a dona para de compartilhar. Limite: 120 aberturas a cada 15 min por IP (contra robôs tentando adivinhar links).
@@ -236,7 +265,8 @@ PostgreSQL 17 com [Prisma](https://www.prisma.io) 7 (ORM e migrações). Localme
 |---|---|
 | `pecas` | Catálogo de peças, preenchido pelo seed. Tags em colunas de lista (`estilos`, `contextos`, `paletas`). Peça retirada do catálogo fica com `ativa = false` |
 | `capsulas` | Cada geração: respostas do questionário, explicação, se usou fallback, modelo, tempo e tokens. `usuarioId` vazio = cápsula anônima (ainda não salva) |
-| `capsula_pecas` | As 12 peças de cada cápsula, na ordem |
+| `capsula_pecas` | As 12 peças de cada cápsula (posições 0 a 11) e os complementos do chatbot (`complemento = true`, até 4) |
+| `ajustes_capsula` | Cada mudança feita pelo chatbot (`trocas`, o texto pedido, se foi desfeita), para desfazer e para a análise do TCC |
 | `usuarios` | Contas. E-mail guardado como hash (para o login) e cifrado (para exibir); telefone cifrado; senha com bcrypt; `versaoSessao` para derrubar sessões |
 | `tokens_redefinicao` | Links de "esqueci minha senha" (só o hash do token, validade e quando foi usado) |
 
@@ -338,6 +368,8 @@ api/
 ├── server.js                 # configuração do Express, rotas e agendamentos
 ├── ia.js                     # prompt, comunicação com o OpenRouter e rodízio de modelos
 ├── capsula.js                # motor de regras que monta a cápsula
+├── chat.js                   # chatbot: interpreta o pedido (IA ou palavras-chave) e escolhe as peças
+├── tons.js                   # tons das peças (pastel, terroso, neutro, vibrante, escuro)
 ├── faixas.js                 # faixas etárias aceitas no questionário
 ├── generos.js                # respostas de gênero e quais peças servem para cada uma
 ├── email.js                  # envio de e-mail (link de redefinição de senha)
@@ -345,11 +377,13 @@ api/
 │   ├── auth.js               # cadastro, login, logout, eu, esqueci/redefinir senha
 │   ├── conta.js              # editar perfil, trocar senha, excluir conta
 │   ├── capsulas.js           # gerar, salvar, listar, ver, renomear, excluir e compartilhar cápsula
+│   ├── chat.js               # chatbot, ajustes, desfazer e complementos no link
 │   └── esquemas.js           # validação das entradas (Zod)
 ├── db/
 │   ├── prisma.js             # conexão única com o banco
 │   ├── pecas.js              # leitura do catálogo
 │   ├── capsulas.js           # gerações, contagem por IP, cápsulas salvas, links e limpeza
+│   ├── ajustes.js            # mudanças do chatbot, peças vistas e desfazer
 │   ├── usuarios.js           # contas, senhas e links de redefinição
 │   └── cripto.js             # hash do IP e do e-mail, cifra AES-256-GCM
 ├── middlewares/
@@ -422,4 +456,5 @@ São dois projetos na Vercel: a API (este repositório, pasta `api`) e o front (
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
 - Ainda não há testes automatizados (meta do projeto: cobertura acima de 80%).
 - Quem recebe um link ainda não pode salvar uma cópia da cápsula na própria conta.
-- Planejado: validar a rota de geração com Zod e integrar o chatbot de ajuste da cápsula.
+- O catálogo tem poucas peças de alguns tons (só 2 vestidos pastéis, poucas calças de moletom femininas); como o chatbot não repete peças, essas opções acabam rápido.
+- Planejado: validar a rota de geração com Zod.

@@ -79,5 +79,33 @@ export const renomearCapsula = z.object({ nome: nomeCapsula.nullable() });
 
 export const idCapsula = z.uuid();
 
+// --- chatbot (RF010 a RF012) ---
+const idPeca = z.string().regex(/^[a-z0-9-]{1,80}$/, "Peça inválida.");
+
+export const mensagemChat = z.object({
+  mensagem: texto("Escreva sua mensagem.").trim().min(1, "Escreva sua mensagem.").max(500, "A mensagem pode ter no máximo 500 caracteres."),
+  // contexto da conversa (RNF009): as últimas mensagens, guardadas no front
+  historico: z
+    .array(z.object({ autor: z.enum(["pessoa", "estilista"]), texto: z.string().max(600) }))
+    .max(10)
+    .default([])
+});
+
+// "Outra opção", a escolha da peça e as confirmações devolvem o pedido que a API mandou;
+// o conteúdo é conferido de novo em chat.js (sanitizarPedido)
+export const continuarChat = z.object({ pedido: z.record(z.string(), z.unknown(), { error: "Pedido inválido." }) });
+
+export const ajuste = z.object({
+  acao: z.enum(["trocar", "adicionar", "remover", "voltar"], { error: "Ação inválida." }),
+  trocas: z
+    .array(z.object({ sai: idPeca.nullable(), entra: idPeca.nullable() }))
+    .min(1, "Nada para mudar.")
+    .max(12),
+  pedido: z.string().max(500).optional(),
+  liberarGenero: z.boolean().optional()
+});
+
+export const compartilharComplementos = z.object({ complementos: z.boolean({ error: "Informe se o link mostra os complementos." }) });
+
 // token do link de compartilhamento: 32 bytes em base64url = 43 caracteres
 export const tokenCompartilhamento = z.string().regex(/^[A-Za-z0-9_-]{43}$/);

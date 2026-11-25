@@ -43,6 +43,19 @@ export const limiteEsqueciSenha = limite({
   mensagem: "Muitos pedidos de redefinição de senha."
 });
 
+// chatbot: cada mensagem pode chamar a IA, então tem um teto por rede
+export const limiteChat = limite({
+  janelaMs: 60 * MINUTO,
+  maximo: Number(process.env.LIMITE_CHAT_HORA) || 40,
+  mensagem: "Muitas mensagens para a estilista a partir desta rede."
+});
+
+export const limiteAjustes = limite({
+  janelaMs: 60 * MINUTO,
+  maximo: 150,
+  mensagem: "Muitas mudanças na cápsula a partir desta rede."
+});
+
 // página pública da cápsula compartilhada: folgado para quem abre o link várias vezes,
 // mas segura um robô tentando adivinhar links
 export const limiteCompartilhada = limite({
