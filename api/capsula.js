@@ -73,9 +73,13 @@ const PESO = {
   conceitual35Mais: 6,        // penalidade (35+): peça conceitual fora do estilo escolhido
   conceitual35MaisClassico: 10, // a mesma, quando a pessoa escolheu básico ou tradicional
   camisetaOversizeMulher35Mais: 8, // penalidade (mulher 35+): camiseta oversize
-  camisaDeTimeMulher35Mais: 15,    // penalidade (mulher 35+): camisa de time (já inclui a de oversize)
+  camisaDeTimeMulher35Mais: 100,   // penalidade (mulher 35+): camisa de time sai (ver CHANCE_CAMISA_DE_TIME)
   violacaoDeRegra: 100        // regras de combinação: na prática só quebra se não houver saída
 };
+
+// mulher 35+ que escolheu o estilo esportivo: em quantas gerações a camisa de time fica
+// liberada (0.2 = mais ou menos 1 a cada 5). Sem o estilo esportivo, ela nunca é liberada.
+const CHANCE_CAMISA_DE_TIME = 0.2;
 
 // modelos com cara de tendência jovem (camisa de time, cargo, barrel)
 const SUBTIPOS_CONCEITUAIS = ["camisa-de-time", "cargo", "barrel"];
@@ -115,12 +119,14 @@ function penalidadeIdade(item, perfil) {
     }
   }
 
-  // mulher 35+: camisetas oversize e camisas de time aparecem bem menos, qualquer que
-  // seja o estilo escolhido (vale só para camisetas; casacos amplos continuam iguais).
+  // mulher 35+: camisa de time só entra para quem escolheu o estilo esportivo, e mesmo
+  // assim raramente; camisetas oversize aparecem bem menos, qualquer que seja o estilo
+  // (vale só para camisetas; casacos amplos continuam iguais).
   // Oversize com estilo tradicional (ex.: a listrada navy) é clássica e fica de fora da regra.
   if (perfil.genero === "mulher" && item.categoria === "camiseta") {
-    if (item.subtipo === "camisa-de-time") pontos += PESO.camisaDeTimeMulher35Mais;
-    else if ((item.modelagem ?? "").includes("oversize") && !item.tags.estilo.includes("tradicional")) {
+    if (item.subtipo === "camisa-de-time") {
+      if (!perfil.camisaDeTimeLiberada) pontos += PESO.camisaDeTimeMulher35Mais;
+    } else if ((item.modelagem ?? "").includes("oversize") && !item.tags.estilo.includes("tradicional")) {
       pontos += PESO.camisetaOversizeMulher35Mais;
     }
   }
@@ -236,6 +242,11 @@ function embaralhar(lista) {
 export function montarCapsula(catalogo, idsEscolhidosPelaIA, perfil, sorteio = embaralhar) {
   const idsDaIA = new Set(idsEscolhidosPelaIA);
   const selecionadas = [];
+  // sorteio feito uma vez por cápsula (ver CHANCE_CAMISA_DE_TIME)
+  perfil = {
+    ...perfil,
+    camisaDeTimeLiberada: (perfil.estilos ?? []).includes("esportivo") && Math.random() < CHANCE_CAMISA_DE_TIME
+  };
   const cotas = cotasDo(perfil.genero);
   const pecas = pecasDoGenero(catalogo, perfil.genero);
 
