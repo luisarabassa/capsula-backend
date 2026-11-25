@@ -11,7 +11,7 @@ datasource db {
   provider = "postgresql"
 }
 
-// mesmas categorias das COTAS em capsula.js
+// categorias das peças (as vagas da cápsula ficam em capsula.js; o complemento aceita bolsa ou acessorio)
 enum Categoria {
   bolsa
   calca
@@ -19,6 +19,7 @@ enum Categoria {
   casaco
   tenis
   vestido
+  acessorio
 }
 
 // RF001, RF002, RNF005

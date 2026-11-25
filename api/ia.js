@@ -1,5 +1,5 @@
 // IA generativa (OpenRouter): monta o prompt, consulta os modelos em rodízio e valida a resposta
-import { TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques, cotasDo, limitesJeans, minimoMasculinas } from "./capsula.js";
+import { TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques, cotasDo, limitesJeans, minimoMasculinas, categoriasDaVaga } from "./capsula.js";
 import { FAIXAS_ETARIAS } from "./faixas.js";
 import { GENEROS, pecasDoGenero } from "./generos.js";
 
@@ -31,7 +31,9 @@ const MAX_TOKENS = 1500;       // folga pra modelos que "pensam" antes de respon
 
 function composicaoTexto(genero) {
   return Object.entries(cotasDo(genero))
-    .map(([categoria, n]) => `${n} ${categoria}`)
+    .map(([vaga, n]) =>
+      vaga === "complemento" ? `${n} complemento (uma peça de "bolsa" OU de "acessorio", não as duas)` : `${n} ${vaga}`
+    )
     .join(", ");
 }
 
@@ -60,6 +62,7 @@ export function prepararCatalogo(catalogo) {
 
 function formatarCatalogo(catalogo, cotas) {
   return Object.keys(cotas)
+    .flatMap(categoriasDaVaga)
     .map((categoria) => {
       const linhas = catalogo
         .filter((item) => item.categoria === categoria)
@@ -94,18 +97,17 @@ export function descreverModelos() {
 // monta o texto que vai pra LLM, com o perfil do usuário e o catálogo
 export function montarPrompt({ genero, faixaEtaria, estilos, contextos, paleta, consumo }) {
   const prioridades = consumo.map((id) => CONSUMO[id]).filter(Boolean);
-  const jeans = limitesJeans(genero);
-  const temBolsa = (cotasDo(genero).bolsa ?? 0) > 0;
-  const acabamento = temBolsa
-    ? "Tênis e bolsa aparecem em todos os looks, então escolha peças neutras para eles (no máximo 1 peça de destaque entre tênis e bolsa, e o primeiro tênis sempre neutro)."
-    : "Os calçados aparecem em todos os looks, então o primeiro calçado é sempre neutro e no máximo 1 deles pode ser peça de destaque.";
+  const jeans = limitesJeans();
+  const temVestido = (cotasDo(genero).vestido ?? 0) > 0;
+  const acabamento =
+    "Os calçados e a bolsa (ou o acessório) aparecem em todos os looks, então escolha peças neutras para eles (no máximo 1 peça de destaque entre eles, e o primeiro calçado sempre neutro).";
   const minimo = Object.entries(minimoMasculinas(genero));
   const mistura = minimo.length
     ? `\n- O catálogo tem peças femininas e masculinas (ids com "-masc-" são masculinos). Misture as duas: inclua pelo menos ${minimo.map(([categoria, n]) => `${n} ${categoria}`).join(", ")} masculino(s).`
     : "";
-  const combinacao = temBolsa
-    ? "O vestido, os tênis e a bolsa precisam combinar entre si e com o restante."
-    : "Os calçados precisam combinar com todas as calças e partes de cima.";
+  const combinacao = temVestido
+    ? "O vestido, os calçados e a bolsa (ou o acessório) precisam combinar entre si e com o restante."
+    : "Os calçados e o complemento precisam combinar com todas as calças e partes de cima.";
 
   return `Você é a IA curadora de guarda-roupa cápsula da Cápsula.
 
@@ -118,7 +120,7 @@ Paleta de cor preferida: ${paleta}
 Prioridades de consumo: ${prioridades.length ? prioridades.join("; ") : "não informadas"}
 
 CATÁLOGO DISPONÍVEL, agrupado por categoria, no formato "- id | tipo | modelo | cor (tom) | material | modelagem, comprimento | estilo | contexto | paleta | descrição" (escolha SOMENTE ids que aparecem aqui, nunca invente um id novo).
-Cada categoria é um grupo da composição: "calca" inclui calças e saias; "camiseta" inclui camisetas, blusas, regatas, body, top e algumas camisas; "casaco" inclui jaquetas, moletons, blazer, cardigãs, suéter, camisas e sobretudos; "tenis" inclui tênis, botas, mocassim e saltos. Use o tipo, a modelagem e a descrição para montar looks coerentes entre si:
+Cada categoria é um grupo da composição: "calca" inclui calças e saias; "camiseta" inclui camisetas, blusas, regatas, body, top e algumas camisas; "casaco" inclui jaquetas, moletons, blazer, cardigãs, suéter, camisas e sobretudos; "tenis" inclui tênis, botas, mocassim e saltos; "acessorio" inclui cintos. Use o tipo, a modelagem e a descrição para montar looks coerentes entre si:
 ${CATALOGO_PARA_PROMPT[genero] ?? CATALOGO_PARA_PROMPT["nao-binario"]}
 
 REGRAS OBRIGATÓRIAS:

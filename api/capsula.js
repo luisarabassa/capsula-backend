@@ -4,13 +4,24 @@ import { pecasDoGenero } from "./generos.js";
 export const COTAS = { bolsa: 1, calca: 3, camiseta: 3, casaco: 2, tenis: 2, vestido: 1 };
 export const TOTAL_PECAS = Object.values(COTAS).reduce((soma, n) => soma + n, 0);
 
-// quem se identifica como homem recebe uma cápsula sem vestido e sem bolsa: as duas
-// vagas viram mais uma calça e mais uma camiseta (continua com 12 peças).
-// Mulher e pessoa não binária usam a composição de COTAS.
-const COTAS_HOMEM = { calca: 4, camiseta: 4, casaco: 2, tenis: 2 };
+// "complemento" é uma vaga que aceita uma bolsa OU um acessório (cinto): o motor escolhe
+// a peça que combina mais com o perfil. As outras vagas têm o nome da própria categoria.
+const VAGAS = { complemento: ["bolsa", "acessorio"] };
+
+export function categoriasDaVaga(vaga) {
+  return VAGAS[vaga] ?? [vaga];
+}
+
+// homem: sem vestido; a vaga da bolsa vira o complemento (bolsa ou cinto) e a do vestido,
+// mais uma camiseta. Pessoa não binária: composição de COTAS com o complemento no lugar da
+// bolsa. Mulher: COTAS. Sempre 12 peças.
+const COTAS_HOMEM = { calca: 3, camiseta: 4, casaco: 2, tenis: 2, complemento: 1 };
+const COTAS_NAO_BINARIO = { calca: 3, camiseta: 3, casaco: 2, tenis: 2, vestido: 1, complemento: 1 };
 
 export function cotasDo(genero) {
-  return genero === "homem" ? COTAS_HOMEM : COTAS;
+  if (genero === "homem") return COTAS_HOMEM;
+  if (genero === "nao-binario") return COTAS_NAO_BINARIO;
+  return COTAS;
 }
 
 // na cápsula de pessoa não binária, quantas peças masculinas cada categoria precisa ter.
@@ -25,21 +36,16 @@ export function minimoMasculinas(genero) {
 // ordem em que as categorias são escolhidas: primeiro as peças que definem a base
 // do guarda-roupa, depois o vestido, e por último tênis e bolsa, que precisam
 // combinar com tudo o que já foi escolhido
-const ORDEM_ESCOLHA = ["casaco", "calca", "camiseta", "vestido", "tenis", "bolsa"];
+const ORDEM_ESCOLHA = ["casaco", "calca", "camiseta", "vestido", "tenis", "bolsa", "complemento"];
 
 // peças de "acabamento": aparecem em todo look, então precisam ser versáteis
-const ACABAMENTO = ["tenis", "bolsa"];
+const ACABAMENTO = ["tenis", "bolsa", "acessorio"];
 
-// no máximo 2 peças jeans na cápsula inteira, e só 1 delas pode ser calça.
-// Na cápsula de homem são 4 calças e quase todas as calças masculinas do catálogo são
-// jeans, então o limite é maior (revise quando entrarem calças de outros tecidos)
-const LIMITES_JEANS = {
-  padrao: { total: 2, calcas: 1 },
-  homem: { total: 4, calcas: 3 }
-};
+// no máximo 2 peças jeans na cápsula inteira, e só 1 delas pode ser calça (vale para todos)
+const LIMITE_JEANS = { total: 2, calcas: 1 };
 
-export function limitesJeans(genero) {
-  return LIMITES_JEANS[genero] ?? LIMITES_JEANS.padrao;
+export function limitesJeans() {
+  return LIMITE_JEANS;
 }
 
 // cores que combinam com quase tudo; o que não está aqui conta como peça de destaque
@@ -110,7 +116,7 @@ function pontuarCandidata(item, selecionadas, perfil, idsDaIA) {
     }
 
     if (ACABAMENTO.includes(item.categoria)) {
-      // no máximo 1 peça de destaque entre tênis e bolsa
+      // no máximo 1 peça de destaque entre tênis e bolsa (ou acessório)
       const destaquesNoAcabamento = selecionadas.filter(
         (p) => ACABAMENTO.includes(p.categoria) && ehDestaque(p)
       ).length;
@@ -120,8 +126,8 @@ function pontuarCandidata(item, selecionadas, perfil, idsDaIA) {
       const jaTemTenis = selecionadas.some((p) => p.categoria === "tenis");
       if (item.categoria === "tenis" && !jaTemTenis) pontos -= PESO.violacaoDeRegra;
 
-      // a bolsa só vira destaque se a pessoa escolheu a paleta colorida
-      if (item.categoria === "bolsa" && perfil.paleta !== "colorida") {
+      // bolsa e acessório só viram destaque se a pessoa escolheu a paleta colorida
+      if (item.categoria !== "tenis" && perfil.paleta !== "colorida") {
         pontos -= PESO.violacaoDeRegra;
       }
     }
@@ -129,7 +135,7 @@ function pontuarCandidata(item, selecionadas, perfil, idsDaIA) {
 
   // jeans demais deixa a cápsula repetitiva
   if (ehJeans(item)) {
-    const limite = limitesJeans(perfil.genero);
+    const limite = limitesJeans();
     if (selecionadas.filter(ehJeans).length >= limite.total) pontos -= PESO.violacaoDeRegra;
     const calcasJeans = selecionadas.filter((p) => p.categoria === "calca" && ehJeans(p)).length;
     if (item.categoria === "calca" && calcasJeans >= limite.calcas) {
@@ -175,18 +181,19 @@ export function montarCapsula(catalogo, idsEscolhidosPelaIA, perfil, sorteio = e
   const cotas = cotasDo(perfil.genero);
   const pecas = pecasDoGenero(catalogo, perfil.genero);
 
-  for (const categoria of ORDEM_ESCOLHA) {
-    const cota = cotas[categoria] ?? 0;
+  for (const vaga of ORDEM_ESCOLHA) {
+    const cota = cotas[vaga] ?? 0;
     if (cota === 0) continue;
-    let candidatas = sorteio(pecas.filter((item) => item.categoria === categoria));
+    const categorias = categoriasDaVaga(vaga);
+    let candidatas = sorteio(pecas.filter((item) => categorias.includes(item.categoria)));
 
-    const minimo = minimoMasculinas(perfil.genero)[categoria] ?? 0;
+    const minimo = minimoMasculinas(perfil.genero)[vaga] ?? 0;
 
     for (let n = 0; n < cota && candidatas.length > 0; n++) {
       // se as vagas que sobram na categoria são só as que faltam para o mínimo de
       // peças masculinas, a escolha fica entre as masculinas
       const masculinasEscolhidas = selecionadas.filter(
-        (p) => p.categoria === categoria && p.genero === "masculino"
+        (p) => categorias.includes(p.categoria) && p.genero === "masculino"
       ).length;
       const faltam = minimo - masculinasEscolhidas;
       const masculinas = candidatas.filter((item) => item.genero === "masculino");

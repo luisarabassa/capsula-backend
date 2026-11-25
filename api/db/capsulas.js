@@ -90,7 +90,7 @@ export async function salvarNaConta(capsulaId, usuarioId, nome) {
 }
 
 // ordem em que as categorias aparecem na tela
-const ORDEM_CATEGORIAS = ["vestido", "camiseta", "casaco", "calca", "bolsa", "tenis"];
+const ORDEM_CATEGORIAS = ["vestido", "camiseta", "casaco", "calca", "bolsa", "tenis", "acessorio"];
 
 // capa da lista: até 4 imagens, uma de cada categoria na ordem da tela (vestido, camiseta,
 // casaco, calça); se faltar categoria, completa com as outras peças

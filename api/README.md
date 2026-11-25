@@ -257,16 +257,18 @@ A cápsula tem sempre **12 peças**. A composição e as peças possíveis depen
 | Resposta | Peças que podem entrar | Composição |
 |---|---|---|
 | `mulher` | femininas e unissex | 1 bolsa, 3 calças, 3 camisetas, 2 casacos, 2 tênis e 1 vestido |
-| `homem` | masculinas e unissex | 4 calças, 4 camisetas, 2 casacos e 2 tênis |
-| `nao-binario` | todas | 1 bolsa, 3 calças, 3 camisetas, 2 casacos, 2 tênis e 1 vestido, com pelo menos 1 peça masculina em calças, camisetas, casacos e tênis |
+| `homem` | masculinas e unissex | 3 calças, 4 camisetas, 2 casacos, 2 tênis e 1 complemento (bolsa ou cinto) |
+| `nao-binario` | todas | 3 calças, 3 camisetas, 2 casacos, 2 tênis, 1 vestido e 1 complemento (bolsa ou cinto), com pelo menos 1 peça masculina em calças, camisetas, casacos e tênis |
+
+O **complemento** é uma vaga que aceita uma peça de `bolsa` ou de `acessorio`: o motor fica com a que combina mais com o perfil (por exemplo, bolsa transversal para um estilo esportivo e cinto para um estilo tradicional).
 
 O motor de regras (`capsula.js`) escolhe peça por peça, e cada escolha considera o que já foi escolhido:
 
 - **Afinidade:** pontua estilo, contexto e paleta em comum com o perfil.
 - **Variedade:** penaliza repetir o mesmo modelo ou a mesma cor dentro de uma categoria.
 - **Peças de destaque** (cor forte, estampa ou marcadas como `marcante`): há um limite conforme a paleta escolhida, com 1 para `neutra`, 2 para `contraste` e 4 para `colorida`.
-- **Tênis e bolsa** aparecem em todos os looks, então o primeiro tênis é sempre neutro e há no máximo uma peça de destaque entre tênis e bolsa. A bolsa só vira destaque na paleta `colorida`.
-- **Jeans:** no máximo duas peças jeans na cápsula, e só uma delas pode ser calça. Na cápsula de homem o limite é 4 peças e 3 calças, porque quase todas as calças masculinas do catálogo são jeans.
+- **Tênis e bolsa (ou acessório)** aparecem em todos os looks, então o primeiro tênis é sempre neutro e há no máximo uma peça de destaque entre eles. Bolsa e acessório só viram destaque na paleta `colorida`.
+- **Jeans:** no máximo duas peças jeans na cápsula, e só uma delas pode ser calça (para todos os gêneros).
 - **Harmonia:** cores repetidas entre categorias e estilos parecidos ganham um pequeno bônus.
 
 Os pesos ficam no objeto `PESO` no topo de `capsula.js`.
@@ -281,7 +283,7 @@ Cada peça tem:
 |---|---|
 | `id` | Identificador fixo, igual ao nome da foto. Não mude depois que a peça estiver em cápsulas salvas |
 | `nome` | Nome padronizado: tipo + modelo ou detalhe + cor exata (ex.: "Bolsa Bowling de Verniz Vermelho-Vinho") |
-| `categoria` | Grupo da composição da cápsula: `bolsa`, `calca` (calças e saias), `camiseta` (camisetas, blusas, regatas, body, top e as camisas masculinas), `casaco` (jaquetas, moletons, blazer, cardigãs, suéter, camisas e sobretudos), `tenis` (tênis, botas, mocassim e saltos) e `vestido` |
+| `categoria` | Grupo da composição da cápsula: `bolsa`, `calca` (calças e saias), `camiseta` (camisetas, blusas, regatas, body, top e as camisas masculinas), `casaco` (jaquetas, moletons, blazer, cardigãs, suéter, camisas e sobretudos), `tenis` (tênis, botas, mocassim e saltos), `vestido` e `acessorio` (cintos) |
 | `genero` | `feminino`, `masculino` ou `unissex`. Define para quem a peça pode ser escolhida (ver [A cápsula](#a-cápsula)). Sem o campo, o seed considera `feminino` |
 | `tipo` | O que a peça é de fato: saia, blusa, regata, bota, scarpin etc. |
 | `subtipo` | Modelo (ex.: `wide-leg`, `meia-lua`, `retro`). O motor evita repetir o mesmo modelo dentro da categoria |
@@ -410,7 +412,7 @@ São dois projetos na Vercel: a API (este repositório, pasta `api`) e o front (
 
 ## Limitações conhecidas e próximos passos
 
-- O catálogo masculino ainda é pequeno (30 peças) e tem só uma calça que não é jeans; vale incluir calças de sarja, alfaiataria e bermudas.
+- O catálogo masculino ainda é menor que o feminino; com o motor só de regras (sem a IA), perfis parecidos recebem cápsulas parecidas.
 - Os limites de login e cadastro ficam na memória: com mais de uma instância da API, cada uma conta separado.
 - O limite de gerações é só por IP e os valores atuais são provisórios. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
