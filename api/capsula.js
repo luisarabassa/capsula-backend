@@ -1,4 +1,5 @@
 import { pecasDoGenero } from "./generos.js";
+import { faixa35Mais } from "./faixas.js";
 
 // composição fixa da cápsula: quantas peças de cada categoria (total = 12)
 export const COTAS = { bolsa: 1, calca: 3, camiseta: 3, casaco: 2, tenis: 2, vestido: 1 };
@@ -68,8 +69,51 @@ const PESO = {
   harmoniaMaxima: 3,          // máximo de peças contadas no bônus de harmonia
   estiloEmComum: 0.25,        // bônus por tag de estilo compartilhada com peças já escolhidas
   estiloEmComumMaximo: 8,     // máximo de tags contadas nesse bônus
+  curta35Mais: 20,            // penalidade (35+): saia ou vestido curto
+  conceitual35Mais: 6,        // penalidade (35+): peça conceitual fora do estilo escolhido
+  conceitual35MaisClassico: 10, // a mesma, quando a pessoa escolheu básico ou tradicional
   violacaoDeRegra: 100        // regras de combinação: na prática só quebra se não houver saída
 };
+
+// modelos com cara de tendência jovem (camisa de time, cargo, barrel)
+const SUBTIPOS_CONCEITUAIS = ["camisa-de-time", "cargo", "barrel"];
+
+// saia ou vestido curto (comprimento "curto", "curta (mini)"...)
+export function ehCurta(item) {
+  return ["calca", "vestido"].includes(item.categoria) && (item.comprimento ?? "").startsWith("curt");
+}
+
+// peça conceitual: marcante, estampada, cropped ou de um modelo de tendência jovem
+export function ehConceitual(item) {
+  return (
+    item.marcante === true ||
+    item.estampa === true ||
+    (item.comprimento ?? "").startsWith("cropped") ||
+    SUBTIPOS_CONCEITUAIS.includes(item.subtipo)
+  );
+}
+
+// a partir de 35 anos: evita saias e vestidos curtos e, se a pessoa não escolheu o estilo
+// criativo, evita peças conceituais que não tenham um estilo dela além de básico,
+// tradicional ou elegante (quem escolheu romântico continua recebendo peças românticas
+// marcantes, por exemplo). É penalidade, não proibição: sem alternativa, a peça entra.
+function penalidadeIdade(item, perfil) {
+  if (!faixa35Mais(perfil.faixaEtaria)) return 0;
+  let pontos = 0;
+  if (ehCurta(item)) pontos += PESO.curta35Mais;
+
+  const estilos = perfil.estilos ?? [];
+  if (ehConceitual(item) && !estilos.includes("criativo")) {
+    const estiloProprio = item.tags.estilo.some(
+      (tag) => estilos.includes(tag) && !["basico", "tradicional", "elegante"].includes(tag)
+    );
+    if (!estiloProprio) {
+      const classico = estilos.includes("basico") || estilos.includes("tradicional");
+      pontos += classico ? PESO.conceitual35MaisClassico : PESO.conceitual35Mais;
+    }
+  }
+  return pontos;
+}
 
 export function limiteDestaques(paleta) {
   return LIMITE_DESTAQUES[paleta] ?? LIMITE_PADRAO;
@@ -98,6 +142,8 @@ function pontuarCandidata(item, selecionadas, perfil, idsDaIA) {
   let pontos = pontuarAfinidade(item, perfil);
 
   if (idsDaIA.has(item.id)) pontos += PESO.bonusIA;
+
+  pontos -= penalidadeIdade(item, perfil);
 
   // variedade dentro da categoria (evita "a mesma peça em outra cor")
   const daCategoria = selecionadas.filter((p) => p.categoria === item.categoria);

@@ -66,7 +66,7 @@ export function rotasCapsulas(catalogo) {
       return res.status(400).json({ erro: "As listas devem conter apenas textos." });
     }
 
-    const perfil = { genero, estilos, contextos, paleta };
+    const perfil = { genero, faixaEtaria, estilos, contextos, paleta };
     const prompt = montarPrompt({ ...perfil, faixaEtaria, consumo });
 
     let idsDaIA = [];

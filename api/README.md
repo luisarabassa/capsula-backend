@@ -270,6 +270,7 @@ O motor de regras (`capsula.js`) escolhe peça por peça, e cada escolha conside
 - **Tênis e bolsa (ou acessório)** aparecem em todos os looks, então o primeiro tênis é sempre neutro e há no máximo uma peça de destaque entre eles. Bolsa e acessório só viram destaque na paleta `colorida`.
 - **Jeans:** no máximo duas peças jeans na cápsula, e só uma delas pode ser calça (para todos os gêneros).
 - **Harmonia:** cores repetidas entre categorias e estilos parecidos ganham um pequeno bônus.
+- **35 anos ou mais** (`35a44` em diante): saias e vestidos curtos são evitados. Peças conceituais (marcantes, estampadas, cropped, camisa de time, cargo, barrel) também, a não ser que a pessoa tenha escolhido o estilo criativo ou que a peça seja de um estilo dela além de básico, tradicional e elegante (romântico ou esportivo, por exemplo). A penalidade é maior para quem escolheu básico ou tradicional. São penalidades, não proibições: sem alternativa no catálogo, a peça entra.
 
 Os pesos ficam no objeto `PESO` no topo de `capsula.js`.
 

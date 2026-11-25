@@ -1,6 +1,6 @@
 // IA generativa (OpenRouter): monta o prompt, consulta os modelos em rodízio e valida a resposta
 import { TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques, cotasDo, limitesJeans, minimoMasculinas, categoriasDaVaga } from "./capsula.js";
-import { FAIXAS_ETARIAS } from "./faixas.js";
+import { FAIXAS_ETARIAS, faixa35Mais } from "./faixas.js";
 import { GENEROS, pecasDoGenero } from "./generos.js";
 
 const API_KEY = process.env.OPENROUTER_API_KEY;
@@ -131,7 +131,8 @@ REGRAS OBRIGATÓRIAS:
 - Evite excesso de jeans: no máximo ${jeans.total} peças jeans na cápsula inteira e no máximo ${jeans.calcas} ${jeans.calcas === 1 ? "calça jeans" : "calças jeans"}.
 - ${combinacao}${mistura}
 - O catálogo não tem preço nem qualidade, então use o estilo como indicador das prioridades: peças "basico" e de paleta neutra tendem a ser mais versáteis; "tradicional" e "elegante" tendem a ser mais duráveis; "criativo" e "romantico" tendem a gerar identificação imediata.
-- Considere a faixa etária para escolher modelagens e propostas coerentes com a fase de vida e a rotina típica dessa idade, sem estereótipos: a idade ajusta a escolha, mas o estilo declarado tem prioridade.
+- Considere a faixa etária para escolher modelagens e propostas coerentes com a fase de vida e a rotina típica dessa idade, sem estereótipos: a idade ajusta a escolha, mas o estilo declarado tem prioridade.${faixa35Mais(faixaEtaria) ? `
+- Para esta faixa etária (35 anos ou mais): não escolha saias nem vestidos curtos (comprimento "curto" ou "mini"); prefira midi e longos. ${estilos.includes("criativo") ? "" : "Evite peças conceituais ou de tendência jovem (marcantes, estampadas, cropped, camisa de time, cargo, barrel)" + (estilos.includes("basico") || estilos.includes("tradicional") ? ", principalmente porque a pessoa escolheu um estilo básico ou tradicional: priorize peças atemporais e bem cortadas." : ", a menos que sejam do estilo que a pessoa escolheu.")}` : ""}
 - Cite as prioridades de consumo na explicação, em linguagem natural, sem citar nomes de tags entre aspas.
 - Não pense alto. Não explique seu raciocínio antes da resposta.
 - Responda EXCLUSIVAMENTE um objeto JSON estrito, começando com { e terminando com }.

@@ -10,6 +10,14 @@ export const FAIXAS_ETARIAS = {
   "65mais": "65 anos ou mais"
 };
 
+// a partir de 35 anos o motor evita peças curtas (saias e vestidos curtos) e peças muito
+// conceituais, quando não combinam com o estilo que a pessoa escolheu (ver capsula.js)
+const FAIXAS_35_MAIS = ["35a44", "45a54", "55a64", "65mais"];
+
+export function faixa35Mais(valor) {
+  return FAIXAS_35_MAIS.includes(valor);
+}
+
 export function faixaValida(valor) {
   return typeof valor === "string" && Object.hasOwn(FAIXAS_ETARIAS, valor);
 }
