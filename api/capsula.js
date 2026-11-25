@@ -67,6 +67,7 @@ const PESO = {
   destaqueAcimaDoLimite: 10,  // penalidade: estourou o limite de peças de destaque
   harmoniaPorPeca: 0.5,       // bônus por peça de outra categoria com a mesma cor
   harmoniaMaxima: 3,          // máximo de peças contadas no bônus de harmonia
+  estiloNovoNaCategoria: 3,   // bônus: traz para a categoria um estilo escolhido que ainda não está nela
   estiloEmComum: 0.25,        // bônus por tag de estilo compartilhada com peças já escolhidas
   estiloEmComumMaximo: 8,     // máximo de tags contadas nesse bônus
   curta35Mais: 20,            // penalidade (35+): saia ou vestido curto
@@ -165,6 +166,13 @@ function pontuarCandidata(item, selecionadas, perfil, idsDaIA) {
 
   // variedade dentro da categoria (evita "a mesma peça em outra cor")
   const daCategoria = selecionadas.filter((p) => p.categoria === item.categoria);
+
+  // equilíbrio de estilos: quem escolheu dois estilos (ex.: criativo e esportivo) deve ver os
+  // dois nas calças, nos tênis etc., e não só o que tem mais afinidade com as ocasiões
+  const estiloNovo = (perfil.estilos ?? []).some(
+    (estilo) => item.tags.estilo.includes(estilo) && !daCategoria.some((p) => p.tags.estilo.includes(estilo))
+  );
+  if (daCategoria.length > 0 && estiloNovo) pontos += PESO.estiloNovoNaCategoria;
   if (item.subtipo && daCategoria.some((p) => p.subtipo === item.subtipo)) {
     pontos -= PESO.mesmoModeloNaCategoria;
   }
