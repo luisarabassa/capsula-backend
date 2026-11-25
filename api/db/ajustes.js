@@ -3,13 +3,11 @@
 import { prisma } from "./prisma.js";
 import { paraCatalogo } from "./pecas.js";
 import { separarItens } from "./capsulas.js";
+import { LIMITE_COMPLEMENTOS } from "../capsula.js";
 
 const DIA_MS = 24 * 60 * 60 * 1000;
 
-// máximo de complementos (uma linha da grade de 4 colunas)
-export const LIMITE_COMPLEMENTOS = 4;
-// primeira posição dos complementos (as 12 peças ficam de 0 a 11)
-const POSICAO_COMPLEMENTOS = 12;
+export { LIMITE_COMPLEMENTOS };
 
 export class ConflitoAjuste extends Error {}
 
@@ -32,7 +30,8 @@ export async function buscarParaAjuste(capsulaId, { usuarioId, ipHash }) {
       contextos: true,
       paleta: true,
       pecasVistas: true,
-      itens: { orderBy: { posicao: "asc" }, select: { posicao: true, complemento: true, peca: true } }
+      itens: { orderBy: { posicao: "asc" }, select: { posicao: true, complemento: true, peca: true } },
+      ajustes: { orderBy: { criadoEm: "desc" }, take: 30, select: { trocas: true, desfeito: true } }
     }
   });
   if (!capsula) return null;
@@ -47,6 +46,17 @@ export async function buscarParaAjuste(capsulaId, { usuarioId, ipHash }) {
     complemento,
     peca: paraCatalogo(peca)
   }));
+  // peças que já estiveram na cápsula e saíram, da mais recente para a mais antiga
+  // (as que saíram numa troca e as que saíram ao desfazer): base do "volta aquele vestido"
+  const atuais = new Set(itens.map((item) => item.peca.id));
+  const saidas = [];
+  for (const { trocas, desfeito } of capsula.ajustes) {
+    for (const troca of trocas) {
+      const saiu = desfeito ? troca.entrou : troca.saiu;
+      if (saiu && !atuais.has(saiu) && !saidas.includes(saiu)) saidas.push(saiu);
+    }
+  }
+
   return {
     id: capsula.id,
     perfil: {
@@ -59,7 +69,8 @@ export async function buscarParaAjuste(capsulaId, { usuarioId, ipHash }) {
     },
     itens,
     // as peças atuais sempre contam como vistas (cápsulas antigas podem ter a lista vazia)
-    pecasVistas: [...new Set([...capsula.pecasVistas, ...itens.map((item) => item.peca.id)])]
+    pecasVistas: [...new Set([...capsula.pecasVistas, ...atuais])],
+    saidas
   };
 }
 
@@ -106,12 +117,6 @@ async function executarTrocas(tx, capsulaId, trocas) {
       if (count !== 1) throw new ConflitoAjuste();
     }
   }
-}
-
-// próxima posição livre para um complemento
-export function proximaPosicaoComplemento(itens) {
-  const usadas = itens.filter((item) => item.complemento).map((item) => item.posicao);
-  return Math.max(POSICAO_COMPLEMENTOS - 1, ...usadas) + 1;
 }
 
 // grava um ajuste: troca as peças, registra no histórico e marca as que entraram como vistas

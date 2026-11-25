@@ -5,6 +5,9 @@ import { faixa35Mais } from "./faixas.js";
 export const COTAS = { bolsa: 1, calca: 3, camiseta: 3, casaco: 2, tenis: 2, vestido: 1 };
 export const TOTAL_PECAS = Object.values(COTAS).reduce((soma, n) => soma + n, 0);
 
+// peças que o chatbot pode adicionar além das 12 (uma linha da grade de 4 colunas)
+export const LIMITE_COMPLEMENTOS = 4;
+
 // "complemento" é uma vaga que aceita uma bolsa OU um acessório (cinto): o motor escolhe
 // a peça que combina mais com o perfil. As outras vagas têm o nome da própria categoria.
 const VAGAS = { complemento: ["bolsa", "acessorio"] };
