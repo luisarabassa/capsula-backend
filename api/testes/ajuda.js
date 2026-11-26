@@ -1,0 +1,113 @@
+// Funções de apoio dos testes de rota (com banco)
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { vi, expect } from "vitest";
+import request from "supertest";
+import { prisma } from "../db/prisma.js";
+import { carregarCatalogo } from "../db/pecas.js";
+import { prepararCatalogo } from "../ia.js";
+import { criarApp } from "../app.js";
+import { enviados } from "../email.js";
+
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+// catálogo do JSON, no mesmo formato que a API usa (para os testes sem banco)
+export function catalogoDoJson() {
+  return JSON.parse(fs.readFileSync(path.join(raiz, "data", "catalogo.json"), "utf-8"));
+}
+
+let pronto;
+// o app de verdade (app.js) com o catálogo lido do banco de teste
+export async function obterApp() {
+  pronto ??= (async () => {
+    const catalogo = await carregarCatalogo();
+    prepararCatalogo(catalogo);
+    return { app: criarApp(catalogo), catalogo };
+  })();
+  return pronto;
+}
+
+// apaga tudo o que os testes criam (o catálogo fica)
+export async function limparBanco() {
+  await prisma.$executeRawUnsafe(
+    'TRUNCATE usuarios, capsulas, capsula_pecas, ajustes_capsula, tokens_redefinicao, tokens_confirmacao, limites_tentativas CASCADE'
+  );
+  enviados.length = 0;
+}
+
+export { enviados };
+
+// último e-mail de um tipo (ver testes/setup.js) e o token do link dele
+export function ultimoEmail(tipo) {
+  const lista = enviados.filter((e) => e.tipo === tipo);
+  return lista[lista.length - 1];
+}
+
+export function tokenDoLink(link) {
+  return new URL(link).searchParams.get("token");
+}
+
+// resposta no formato do OpenRouter
+export function respostaIA(conteudo, modelo = "modelo-teste-a") {
+  return {
+    ok: true,
+    status: 200,
+    text: async () => "",
+    json: async () => ({
+      model: modelo,
+      usage: { total_tokens: 42 },
+      choices: [{ message: { content: typeof conteudo === "string" ? conteudo : JSON.stringify(conteudo) }, finish_reason: "stop" }]
+    })
+  };
+}
+
+// a IA responde estas respostas, uma por chamada (a última se repete)
+export function simularIA(...respostas) {
+  let i = 0;
+  const fetchFalso = vi.fn(async () => {
+    const r = respostas[Math.min(i++, respostas.length - 1)];
+    if (r instanceof Error) throw r;
+    return r;
+  });
+  vi.stubGlobal("fetch", fetchFalso);
+  return fetchFalso;
+}
+
+export const PERFIL = {
+  genero: "mulher",
+  faixaEtaria: "25a34",
+  estilos: ["basico", "elegante"],
+  contextos: ["trabalho", "restaurantes"],
+  paleta: "neutra",
+  consumo: ["versatCusto"]
+};
+
+// cada "rede" é um IP diferente (o app confia em 1 proxy nos testes)
+export const REDE_A = "203.0.113.10";
+export const REDE_B = "198.51.100.20";
+
+// requisição JSON com cookie (agente do Supertest) a partir de uma rede
+export function chamar(agente, metodo, url, corpo, rede = REDE_A) {
+  const req = agente[metodo](url).set("X-Forwarded-For", rede);
+  // como o front: toda escrita vai em JSON (a API recusa escrita sem JSON, ver erros.js)
+  if (corpo === undefined) return metodo === "get" ? req : req.send({});
+  return req.send(corpo);
+}
+
+export async function gerarCapsula(agente, perfil = PERFIL, rede = REDE_A) {
+  const res = await chamar(agente, "post", "/api/capsula/gerar", perfil, rede);
+  expect(res.status).toBe(200);
+  return res.body;
+}
+
+// cria a conta pelo caminho de verdade (cadastro + link do e-mail) e deixa o agente logado
+export async function criarConta(app, { nome = "Ana Teste", email = "ana@teste.com", senha = "senha-boa-123" } = {}, rede = REDE_A) {
+  const agente = request.agent(app);
+  const cadastro = await chamar(agente, "post", "/api/auth/cadastro", { nome, email, senha }, rede);
+  expect(cadastro.status).toBe(202);
+  const token = tokenDoLink(ultimoEmail("confirmacao").link);
+  const confirmado = await chamar(agente, "post", "/api/auth/confirmar-email", { token }, rede);
+  expect(confirmado.status).toBe(200);
+  return { agente, usuario: confirmado.body.usuario, email, senha };
+}

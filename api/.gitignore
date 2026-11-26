@@ -8,3 +8,5 @@ __pycache__/
 .DS_Store
 __MACOSX
 *.bak
+# relatório de cobertura dos testes (npm run test:cobertura)
+cobertura/

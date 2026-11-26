@@ -360,24 +360,52 @@ O script `npm run enriquecer:catalogo` deduz `cor`, `subtipo`, `estampa` e `marc
 | `npm run db:seed` | Carrega o `data/catalogo.json` na tabela `pecas` |
 | `npm run db:studio` | Abre o Prisma Studio no navegador para ver as tabelas |
 | `npm run db:limpar` | Apaga na hora as cápsulas anônimas antigas |
+| `npm test` | Roda os testes automatizados (precisa do banco de teste, ver abaixo) |
+| `npm run test:cobertura` | Roda os testes e gera o relatório de cobertura em `cobertura/` |
+| `npm run test:watch` | Roda os testes de novo a cada arquivo salvo |
 | `npm run enriquecer:catalogo` | Acrescenta cor, subtipo, estampa e marcante às peças do catálogo |
 | `npm run classificar:tons` | Sugere os tons (pastel, terroso, neutro, vibrante, escuro) das peças que ainda não têm (`-- --ver` só mostra) |
 | `npm run pesquisar:modelos` | Lista os modelos gratuitos disponíveis hoje no OpenRouter |
 
 Comandos do Docker: `docker compose stop` / `start` para desligar e ligar o banco; `docker compose down -v` apaga o banco inteiro (depois rode `db:deploy` e `db:seed` de novo).
 
+## Testes automatizados (RNF012)
+
+Vitest + Supertest, com o app de verdade (`app.js`) e um **banco de teste separado** do banco de desenvolvimento.
+
+```bash
+docker compose up -d postgres-teste   # banco de teste (porta 5434, fica na memória do contêiner)
+npm test                              # roda todos os testes
+npm run test:cobertura                # + relatório de cobertura (abra cobertura/index.html)
+```
+
+- **Banco:** a cada execução, `testes/preparar-banco.js` apaga tudo no banco de teste, aplica as migrações de `prisma/migrations` e carrega o `data/catalogo.json`. Ele se recusa a rodar se o nome do banco não tiver "teste" (nunca apaga o banco de desenvolvimento). Para usar outro banco: `DATABASE_URL_TESTE=postgresql://.../meu_banco_teste npm test`.
+- **Variáveis:** os testes não usam o `.env` (`testes/config.js` define tudo, com segredos falsos).
+- **IA e e-mail sempre simulados** (`testes/setup.js`): nenhuma chamada ao OpenRouter e nenhum e-mail de verdade. Os testes leem os links de confirmação dos e-mails simulados.
+- **Redes diferentes:** os testes mandam o cabeçalho `X-Forwarded-For` (o app confia em 1 proxy nos testes) para simular pessoas em redes diferentes.
+- **Cobertura mínima:** 80% de linhas, comandos e funções (70% de ramificações); abaixo disso, `npm run test:cobertura` falha. `server.js` fica de fora (só abre a porta).
+
+| Pasta | O que testa |
+|---|---|
+| `testes/unidade/` | Funções sem banco: motor da cápsula, chatbot (interpretação, conferência do pedido da IA, escolha de peças, validação de ajustes), IA (prompt, rodízio de modelos, `textoSeguro`), esquemas do Zod, criptografia, e-mails, faixas, gêneros e tons |
+| `testes/rotas/` | Rotas com o banco: cadastro com confirmação por e-mail, login e limites, esqueci a senha, conta (troca de e-mail e de senha pelo e-mail), geração, Minhas cápsulas, compartilhamento por link, chatbot e limpeza |
+
+Testes de segurança incluídos: mudar o id na URL (IDOR), link compartilhado sem dados da dona, nenhuma resposta revela quem tem conta, links de uso único e com prazo, limites de tentativa, injeção de prompt (geração e chatbot), campos extras ignorados (`admin: true`), escrita só em JSON (CSRF), rotas inexistentes (`/api/admin`) e cabeçalhos de segurança.
+
 ## Estrutura
 
 ```
 api/
-├── server.js                 # configuração do Express, rotas e agendamentos
+├── server.js                 # sobe a API: carrega o catálogo, abre a porta e agenda a limpeza
+├── app.js                    # app do Express: middlewares e rotas (usado também pelos testes)
+├── opcoes.js                 # respostas aceitas no questionário
 ├── ia.js                     # prompt, comunicação com o OpenRouter e rodízio de modelos
 ├── capsula.js                # motor de regras que monta a cápsula
 ├── chat.js                   # chatbot: interpreta o pedido (IA ou palavras-chave) e escolhe as peças
 ├── tons.js                   # tons das peças (pastel, terroso, neutro, vibrante, escuro)
 ├── faixas.js                 # faixas etárias aceitas no questionário
 ├── generos.js                # respostas de gênero e quais peças servem para cada uma
-├── email.js                  # envio de e-mail (link de redefinição de senha)
+├── email.js                  # envio de e-mail (confirmação, troca de e-mail/senha, redefinição)
 ├── routes/
 │   ├── auth.js               # cadastro, login, logout, eu, esqueci/redefinir senha
 │   ├── conta.js              # editar perfil, trocar senha, excluir conta
@@ -404,7 +432,9 @@ api/
 ├── data/
 │   └── catalogo.json         # fonte do catálogo (usado pelo seed)
 ├── scripts/                  # utilitários de uso pontual
-├── docker-compose.yml        # PostgreSQL local
+├── testes/                   # testes automatizados (unidade/ e rotas/) e a preparação do banco de teste
+├── vitest.config.js          # configuração dos testes e da cobertura
+├── docker-compose.yml        # PostgreSQL local (desenvolvimento e teste)
 ├── prisma.config.ts          # configuração do Prisma
 ├── vercel.json               # região da função na Vercel (São Paulo)
 └── .env.example

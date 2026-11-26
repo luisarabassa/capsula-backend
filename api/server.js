@@ -1,32 +1,14 @@
 // dotenv primeiro: os outros módulos leem o .env assim que são carregados
 import "dotenv/config";
-import express from "express";
-import cors from "cors";
-import helmet from "helmet";
-import cookieParser from "cookie-parser";
 import { prisma } from "./db/prisma.js";
 import { carregarCatalogo } from "./db/pecas.js";
 import { limparAnonimas } from "./db/capsulas.js";
 import { limparTokensVencidos } from "./db/usuarios.js";
 import { limparLimitesVencidos } from "./middlewares/limites.js";
 import { prepararCatalogo, verificarModelos, descreverModelos } from "./ia.js";
-import { lerSessao } from "./middlewares/sessao.js";
-import { exigirJson, rotaNaoEncontrada, tratarErros } from "./middlewares/erros.js";
-import { rotasAuth } from "./routes/auth.js";
-import { rotasConta } from "./routes/conta.js";
-import { rotasCapsulas } from "./routes/capsulas.js";
-import { rotasChat } from "./routes/chat.js";
+import { criarApp } from "./app.js";
 
-const app = express();
-
-// quantos proxies existem na frente do servidor (0 no seu computador, 1 no staging atrás
-// do proxy da hospedagem). Com o valor certo, req.ip é o IP real do usuário; com um valor
-// alto demais, qualquer um forjaria o IP pelo cabeçalho X-Forwarded-For e fugiria do limite.
-app.set("trust proxy", Number(process.env.TRUST_PROXY) || 0);
 const PORT = process.env.PORT || 3000;
-
-// endereço do front: único site que pode chamar a API com o cookie de sessão
-const FRONT_URL = process.env.FRONT_URL || "http://localhost:5173";
 
 // carrega o catálogo do banco uma única vez, quando o servidor sobe, e guarda em memória:
 // cada geração usa essa cópia e não consulta o banco (RNF010).
@@ -53,19 +35,8 @@ if (!porGenero.masculino) {
   console.warn("AVISO: nenhuma peça masculina no catálogo. Pare a API, rode npm run db:generate e npm run db:seed e suba de novo.");
 }
 
-app.use(helmet());
-app.use(cors({ origin: FRONT_URL, credentials: true }));
-app.use(express.json({ limit: "50kb" }));
-app.use(cookieParser());
-app.use("/api", exigirJson, lerSessao);
-
-app.use("/api/auth", rotasAuth);
-app.use("/api/conta", rotasConta);
-app.use("/api", rotasCapsulas(catalogo));
-app.use("/api", rotasChat(catalogo));
-
-app.use("/api", rotaNaoEncontrada);
-app.use(tratarErros);
+// middlewares e rotas ficam em app.js (o mesmo app é usado pelos testes)
+const app = criarApp(catalogo);
 
 // no Express 5, se a porta não abrir (ex.: já tem outro servidor nela), o erro chega
 // aqui no callback em vez de derrubar o processo; sem esta checagem ele "sobe" e fecha calado

@@ -1,4 +1,4 @@
-# Postgres local para desenvolvimento.
+# Postgres local para desenvolvimento (postgres) e para os testes automatizados (postgres-teste).
 # Subir:   docker compose up -d
 # Parar:   docker compose down        (os dados continuam no volume)
 # Zerar:   docker compose down -v     (apaga o banco; depois rode migrate + seed de novo)
@@ -19,6 +19,27 @@ services:
       - capsula-pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U capsula -d capsula"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # banco só dos testes automatizados (npm test): separado do banco de desenvolvimento.
+  # Os testes apagam e recriam tudo nele a cada execução. Fica na memória (tmpfs): rápido e
+  # sem volume, então some ao parar o contêiner (os testes recriam sozinhos).
+  postgres-teste:
+    image: postgres:17-alpine
+    container_name: capsula-postgres-teste
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: capsula
+      POSTGRES_PASSWORD: capsula
+      POSTGRES_DB: capsula_teste
+    ports:
+      - "5434:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U capsula -d capsula_teste"]
       interval: 5s
       timeout: 5s
       retries: 10
