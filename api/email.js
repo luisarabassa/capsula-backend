@@ -90,6 +90,31 @@ export function enviarAvisoContaExistente({ para, nome, linkEntrar, linkSenha })
   });
 }
 
+export function enviarLinkTrocaSenha({ para, nome, link }) {
+  const primeiroNome = nome.split(" ")[0];
+  const paragrafo = "Recebemos um pedido para trocar a senha da sua conta na Cápsula. A senha nova só passa a valer depois que você abrir o link abaixo (ele vale por 30 minutos e só pode ser usado uma vez). Depois disso, sua conta é desconectada de todos os aparelhos.";
+  const rodape = "Se não foi você, não abra o link: sua senha continua a mesma. Recomendamos trocar sua senha, porque alguém pode ter entrado na sua conta.";
+  return enviar({
+    para,
+    assunto: "Confirme a troca de senha na Cápsula",
+    texto: `Oi, ${primeiroNome}!\n\n${paragrafo}\n\n${link}\n\n${rodape}`,
+    html: htmlComLink({ primeiroNome, paragrafo, link, botao: "Confirmar a senha nova", rodape })
+  });
+}
+
+// depois da troca de e-mail: o endereço antigo fica sabendo (se não foi a dona, ela age rápido)
+export function enviarAvisoEmailTrocado({ para, nome }) {
+  const primeiroNome = nome.split(" ")[0];
+  const paragrafo = "O e-mail da sua conta na Cápsula foi trocado e este endereço não está mais ligado a ela.";
+  const rodape = "Se não foi você, responda este e-mail ou fale com a equipe da Cápsula.";
+  return enviar({
+    para,
+    assunto: "O e-mail da sua conta na Cápsula foi trocado",
+    texto: `Oi, ${primeiroNome}!\n\n${paragrafo}\n\n${rodape}`,
+    html: htmlComLink({ primeiroNome, paragrafo, link: null, botao: "", rodape })
+  });
+}
+
 export function enviarLinkTrocaEmail({ para, nome, link }) {
   const primeiroNome = nome.split(" ")[0];
   const paragrafo = "Recebemos um pedido para usar este e-mail na sua conta da Cápsula. Para confirmar a troca, abra o link abaixo (ele vale por 2 horas e só pode ser usado uma vez).";

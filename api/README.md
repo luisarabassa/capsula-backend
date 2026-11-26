@@ -96,8 +96,9 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 | `GET /api/auth/eu` | Não | `{ usuario }` da pessoa logada, ou `{ usuario: null }` |
 | `POST /api/auth/esqueci-senha` | Não | `email` → envia o link de redefinição (resposta sempre igual) |
 | `POST /api/auth/redefinir-senha` | Não | `token`, `novaSenha` → grava a senha nova e derruba todas as sessões |
-| `PATCH /api/conta` | Sim | `nome`, `email`, `telefone`, `faixaEtaria` (só os campos enviados; `telefone: ""` apaga). O `email` não muda na hora: vai um link para o e-mail novo (`emailPendente` + `mensagem` na resposta) |
-| `PATCH /api/conta/senha` | Sim | `senhaAtual`, `novaSenha` → troca a senha e derruba as outras sessões |
+| `PATCH /api/conta` | Sim | `nome`, `email`, `telefone`, `faixaEtaria` (só os campos enviados; `telefone: ""` apaga). Trocar o `email` pede `senhaAtual` e não muda na hora: vai um link para o e-mail novo (`emailPendente` + `mensagem` na resposta); depois da troca, o e-mail antigo recebe um aviso |
+| `PATCH /api/conta/senha` | Sim | `senhaAtual`, `novaSenha` → manda um link (30 min) para o e-mail da conta; a senha só muda no clique |
+| `POST /api/auth/confirmar-troca-senha` | Não | `token` (do link) → grava a senha nova e derruba todas as sessões |
 | `DELETE /api/conta` | Sim | `senha` → apaga a conta e as cápsulas salvas |
 | `POST /api/capsulas/:id/salvar` | Sim | `nome` (opcional) → salva na conta uma cápsula gerada há menos de 24 h (`409` se a conta já tem o máximo de salvas) |
 | `GET /api/capsulas` | Sim | Lista as cápsulas salvas da pessoa, da mais recente para a mais antiga |

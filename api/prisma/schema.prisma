@@ -47,13 +47,16 @@ model Usuario {
   @@map("usuarios")
 }
 
-// "esqueci minha senha": link de uso único, válido por 30 min.
+// "esqueci minha senha" e troca de senha pela conta: link de uso único, válido por 30 min.
+// Na troca pela conta, a senha nova (já em hash) fica aqui e só vale depois do clique no link.
 // Só o hash SHA-256 do token fica no banco; o token aberto vai apenas no link do e-mail.
 model TokenRedefinicao {
   id        String    @id @default(uuid()) @db.Uuid
   usuarioId String    @db.Uuid
   usuario   Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
   tokenHash String    @unique
+  // só na troca de senha pela conta; null no "esqueci minha senha"
+  novaSenhaHash String?
   expiraEm  DateTime
   usadoEm   DateTime?
   criadoEm  DateTime  @default(now())

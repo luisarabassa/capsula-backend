@@ -1,13 +1,13 @@
 // /api/conta: editar perfil, trocar senha e excluir a conta (todas exigem login)
 import { Router } from "express";
 import { validar } from "../middlewares/validar.js";
-import { exigirLogin, iniciarSessao, encerrarSessao } from "../middlewares/sessao.js";
+import { exigirLogin, encerrarSessao } from "../middlewares/sessao.js";
 import { limiteLogin } from "../middlewares/limites.js";
 import * as esquemas from "./esquemas.js";
 import {
-  atualizarPerfil, pedirTrocaDeEmail, trocarSenha, excluirUsuario, senhaConfere, paraPublico
+  atualizarPerfil, pedirTrocaDeEmail, pedirTrocaDeSenha, excluirUsuario, senhaConfere, paraPublico
 } from "../db/usuarios.js";
-import { enviarLinkTrocaEmail } from "../email.js";
+import { enviarLinkTrocaEmail, enviarLinkTrocaSenha } from "../email.js";
 import { waitUntil } from "@vercel/functions";
 
 const FRONT_URL = process.env.FRONT_URL || "http://localhost:5173";
@@ -15,17 +15,28 @@ const FRONT_URL = process.env.FRONT_URL || "http://localhost:5173";
 export const rotasConta = Router();
 rotasConta.use(exigirLogin);
 
-// O e-mail não muda na hora: vai um link para o endereço novo e a troca só acontece no clique.
-// Se o e-mail novo já for de outra conta, nada é enviado, mas a resposta é a mesma (não dá
-// para descobrir pela tela da conta quem tem conta na Cápsula).
-rotasConta.patch("/", validar(esquemas.editarPerfil), async (req, res) => {
-  const { email, ...resto } = req.dados;
+// O e-mail não muda na hora: pede a senha atual, vai um link para o endereço novo e a troca só
+// acontece no clique. Se o e-mail novo já for de outra conta, nada é enviado, mas a resposta é a
+// mesma (não dá para descobrir pela tela da conta quem tem conta na Cápsula).
+// A senha é conferida antes de qualquer mudança: errou, nada muda (conta no limite do login).
+rotasConta.patch("/", limiteLogin, validar(esquemas.editarPerfil), async (req, res) => {
+  const { email, senhaAtual, ...resto } = req.dados;
+  const mudaEmail = email !== undefined && paraPublico(req.usuario).email !== email;
+  if (mudaEmail) {
+    if (!senhaAtual) {
+      return res.status(400).json({ erro: "Informe sua senha para trocar o e-mail.", campos: { senhaAtual: "Informe sua senha para trocar o e-mail." } });
+    }
+    if (!(await senhaConfere(req.usuario, senhaAtual))) {
+      return res.status(400).json({ erro: "Senha incorreta.", campos: { senhaAtual: "Senha incorreta." } });
+    }
+  }
+
   const usuario = Object.values(resto).some((v) => v !== undefined)
     ? await atualizarPerfil(req.usuario.id, resto)
     : req.usuario;
 
   let emailPendente = null;
-  if (email !== undefined && paraPublico(req.usuario).email !== email) {
+  if (mudaEmail) {
     emailPendente = email;
     const token = await pedirTrocaDeEmail(req.usuario, email);
     if (token) {
@@ -44,14 +55,19 @@ rotasConta.patch("/", validar(esquemas.editarPerfil), async (req, res) => {
   });
 });
 
-// troca a senha, derruba as outras sessões e mantém esta logada com um token novo
+// troca de senha: confere a senha atual e manda um link para o e-mail da conta. A senha nova só
+// vale depois do clique (POST /api/auth/confirmar-troca-senha), que derruba todas as sessões.
 rotasConta.patch("/senha", limiteLogin, validar(esquemas.trocarSenha), async (req, res) => {
   if (!(await senhaConfere(req.usuario, req.dados.senhaAtual))) {
     return res.status(400).json({ erro: "Senha atual incorreta.", campos: { senhaAtual: "Senha atual incorreta." } });
   }
-  const usuario = await trocarSenha(req.usuario.id, req.dados.novaSenha);
-  iniciarSessao(res, usuario);
-  res.json({ ok: true });
+  const token = await pedirTrocaDeSenha(req.usuario, req.dados.novaSenha);
+  const email = paraPublico(req.usuario).email;
+  waitUntil(
+    enviarLinkTrocaSenha({ para: email, nome: req.usuario.nome, link: `${FRONT_URL}/confirmar-senha?token=${token}` })
+      .catch((erro) => console.error("[e-mail] falha ao enviar o link de troca de senha:", erro.message))
+  );
+  res.json({ ok: true, mensagem: `Enviamos um link para ${email}. Sua senha só muda depois que você abrir esse link.` });
 });
 
 // as duas rotas que conferem a senha usam o mesmo limite do login (só as falhas contam)

@@ -6,10 +6,10 @@ import { iniciarSessao, encerrarSessao } from "../middlewares/sessao.js";
 import { limiteLogin, limiteCadastro, limiteEsqueciSenha } from "../middlewares/limites.js";
 import * as esquemas from "./esquemas.js";
 import {
-  registrarCadastro, confirmarEmailComToken, conferirCredenciais, paraPublico, buscarPorId,
+  registrarCadastro, confirmarEmailComToken, confirmarTrocaDeSenha, conferirCredenciais, paraPublico, buscarPorId,
   criarTokenRedefinicao, redefinirSenhaComToken
 } from "../db/usuarios.js";
-import { enviarLinkRedefinicao, enviarLinkConfirmacao, enviarAvisoContaExistente } from "../email.js";
+import { enviarLinkRedefinicao, enviarLinkConfirmacao, enviarAvisoContaExistente, enviarAvisoEmailTrocado } from "../email.js";
 import { waitUntil } from "@vercel/functions";
 import { hashIp } from "../db/cripto.js";
 import { salvarPendenteNaConta } from "../db/capsulas.js";
@@ -59,6 +59,9 @@ rotasAuth.post("/confirmar-email", validar(esquemas.confirmarEmail), async (req,
     return res.status(400).json({ erro: "Este link é inválido ou expirou. Faça o cadastro de novo para receber outro." });
   }
   let { usuario } = confirmado;
+  if (confirmado.emailAntigo) {
+    enviarDepois(enviarAvisoEmailTrocado({ para: confirmado.emailAntigo, nome: usuario.nome }), "o aviso de e-mail trocado");
+  }
   let capsulaSalva = null;
   if (confirmado.capsulaId) {
     try {
@@ -106,6 +109,17 @@ rotasAuth.post("/esqueci-senha", limiteEsqueciSenha, validar(esquemas.esqueciSen
     enviarDepois(enviarLinkRedefinicao({ para: req.dados.email, nome: criado.usuario.nome, link }), "o link de redefinição");
   }
   res.json({ ok: true, mensagem: "Se houver uma conta com este e-mail, enviamos um link para criar uma senha nova." });
+});
+
+// clique no link da troca de senha pedida na conta: a senha nova passa a valer e todas as
+// sessões caem (inclusive a deste navegador); a pessoa entra de novo com a senha nova
+rotasAuth.post("/confirmar-troca-senha", validar(esquemas.confirmarTrocaSenha), async (req, res) => {
+  const ok = await confirmarTrocaDeSenha(req.dados.token);
+  if (!ok) {
+    return res.status(400).json({ erro: "Este link é inválido ou expirou. Peça a troca de senha de novo na sua conta." });
+  }
+  encerrarSessao(res);
+  res.json({ ok: true, mensagem: "Senha alterada. Entre com a senha nova." });
 });
 
 rotasAuth.post("/redefinir-senha", validar(esquemas.redefinirSenha), async (req, res) => {

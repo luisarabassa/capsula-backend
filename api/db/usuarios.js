@@ -95,8 +95,8 @@ export async function registrarCadastro({ nome, email, telefone, senha, capsulaP
 }
 
 // usa o link de confirmação (uma vez só). No cadastro, libera a conta; na troca de e-mail,
-// grava o e-mail novo. Devolve { usuario, capsulaId } (capsulaId: cápsula a salvar, do
-// cadastro) ou null (link inválido, vencido, ou o e-mail novo foi usado por outra conta).
+// grava o e-mail novo. Devolve { usuario, capsulaId, emailAntigo } (capsulaId: cápsula a
+// salvar, do cadastro; emailAntigo: na troca de e-mail) ou null (link inválido, vencido, ou o e-mail novo foi usado por outra conta).
 export async function confirmarEmailComToken(token) {
   const registro = await prisma.tokenConfirmacao.findUnique({ where: { tokenHash: hashToken(token) } });
   if (!registro || registro.expiraEm < new Date()) return null;
@@ -106,13 +106,17 @@ export async function confirmarEmailComToken(token) {
   if (count === 0) return null;
 
   const data = { emailConfirmadoEm: new Date() };
+  // na troca de e-mail, o endereço antigo recebe um aviso de que a troca aconteceu
+  let emailAntigo = null;
   if (registro.novoEmailHash) {
+    const antes = await prisma.usuario.findUnique({ where: { id: registro.usuarioId }, select: { emailCifrado: true } });
+    emailAntigo = antes ? decifrar(antes.emailCifrado) : null;
     data.emailHash = registro.novoEmailHash;
     data.emailCifrado = registro.novoEmailCifrado;
   }
   try {
     const usuario = await prisma.usuario.update({ where: { id: registro.usuarioId }, data });
-    return { usuario, capsulaId: registro.capsulaId };
+    return { usuario, capsulaId: registro.capsulaId, emailAntigo };
   } catch (erro) {
     if (emailDuplicado(erro)) return null;
     throw erro;
@@ -162,7 +166,10 @@ export function definirFaixaEtaria(id, faixaEtaria) {
 // troca a senha e soma 1 na versão da sessão: todos os tokens antigos deixam de valer.
 // Os links de redefinição pendentes também são apagados.
 export async function trocarSenha(id, novaSenha) {
-  const senhaHash = await gerarHashSenha(novaSenha);
+  return gravarSenhaHash(id, await gerarHashSenha(novaSenha));
+}
+
+async function gravarSenhaHash(id, senhaHash) {
   const [usuario] = await prisma.$transaction([
     prisma.usuario.update({
       where: { id },
@@ -204,7 +211,8 @@ export async function criarTokenRedefinicao(email) {
 // expirado ou já usado.
 export async function redefinirSenhaComToken(token, novaSenha) {
   const registro = await prisma.tokenRedefinicao.findUnique({ where: { tokenHash: hashToken(token) } });
-  if (!registro || registro.usadoEm || registro.expiraEm < new Date()) return false;
+  // o link da troca de senha pela conta não serve para escolher outra senha aqui
+  if (!registro || registro.novaSenhaHash || registro.usadoEm || registro.expiraEm < new Date()) return false;
 
   // marca como usado só se ainda não estiver: se duas requisições chegarem juntas, só uma passa
   const { count } = await prisma.tokenRedefinicao.updateMany({
@@ -216,6 +224,35 @@ export async function redefinirSenhaComToken(token, novaSenha) {
   await trocarSenha(registro.usuarioId, novaSenha);
   // o link chegou no e-mail e foi aberto: isso também confirma o e-mail de uma conta pendente
   await prisma.usuario.updateMany({ where: { id: registro.usuarioId, emailConfirmadoEm: null }, data: { emailConfirmadoEm: new Date() } });
+  return true;
+}
+
+// --- troca de senha pela conta (sempre confirmada pelo e-mail) ---
+
+// a pessoa logada informou a senha atual e a nova: a nova fica guardada (em hash) num link
+// enviado ao e-mail da conta e só passa a valer no clique. Os links anteriores deixam de valer.
+export async function pedirTrocaDeSenha(usuario, novaSenha) {
+  const novaSenhaHash = await gerarHashSenha(novaSenha);
+  const token = gerarTokenAleatorio();
+  await prisma.$transaction([
+    prisma.tokenRedefinicao.deleteMany({ where: { usuarioId: usuario.id } }),
+    prisma.tokenRedefinicao.create({
+      data: { usuarioId: usuario.id, tokenHash: hashToken(token), novaSenhaHash, expiraEm: new Date(Date.now() + VALIDADE_TOKEN_MS) }
+    })
+  ]);
+  return token;
+}
+
+// clique no link da troca de senha: grava a senha nova e derruba todas as sessões
+export async function confirmarTrocaDeSenha(token) {
+  const registro = await prisma.tokenRedefinicao.findUnique({ where: { tokenHash: hashToken(token) } });
+  if (!registro || !registro.novaSenhaHash || registro.usadoEm || registro.expiraEm < new Date()) return false;
+  const { count } = await prisma.tokenRedefinicao.updateMany({
+    where: { id: registro.id, usadoEm: null },
+    data: { usadoEm: new Date() }
+  });
+  if (count === 0) return false;
+  await gravarSenhaHash(registro.usuarioId, registro.novaSenhaHash);
   return true;
 }
 

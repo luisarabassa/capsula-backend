@@ -51,8 +51,15 @@ export const login = z.object({
 
 export const faixaEtaria = z.enum(Object.keys(FAIXAS_ETARIAS), { error: "Faixa etária inválida." });
 
+// senhaAtual: obrigatória só quando o e-mail muda (conferido na rota)
 export const editarPerfil = z
-  .object({ nome: nome.optional(), email: email.optional(), telefone: telefone.optional(), faixaEtaria: faixaEtaria.optional() })
+  .object({
+    nome: nome.optional(),
+    email: email.optional(),
+    telefone: telefone.optional(),
+    faixaEtaria: faixaEtaria.optional(),
+    senhaAtual: senhaInformada.optional()
+  })
   .refine((d) => Object.values(d).some((v) => v !== undefined), "Nada para atualizar.");
 
 export const trocarSenha = z.object({
@@ -63,6 +70,10 @@ export const trocarSenha = z.object({
 export const excluirConta = z.object({ senha: senhaInformada });
 
 export const esqueciSenha = z.object({ email });
+
+export const confirmarTrocaSenha = z.object({
+  token: texto("Link inválido.").min(20, "Link inválido.").max(200, "Link inválido.")
+});
 
 export const confirmarEmail = z.object({
   token: texto("Link inválido.").min(20, "Link inválido.").max(200, "Link inválido.")
