@@ -91,6 +91,24 @@ export async function salvarNaConta(capsulaId, usuarioId, nome, ipHash) {
   return "salva";
 }
 
+// a cápsula ainda pode ser salva por quem está nesta rede? (as mesmas condições de salvarNaConta)
+export async function podeSalvar(capsulaId, ipHash) {
+  const capsula = await prisma.capsula.findFirst({
+    where: { id: capsulaId, usuarioId: null, ipHash, criadoEm: { gte: new Date(Date.now() - DIA_MS) } },
+    select: { id: true }
+  });
+  return Boolean(capsula);
+}
+
+// salva a cápsula guardada no link de confirmação do cadastro. A rede já foi conferida no
+// cadastro (podeSalvar), então aqui vale de qualquer aparelho; o resto das regras de
+// salvarNaConta continua (ainda anônima, menos de 24 h, limite de cápsulas).
+export async function salvarPendenteNaConta(capsulaId, usuarioId) {
+  const capsula = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { ipHash: true } });
+  if (!capsula) return "nao-encontrada";
+  return salvarNaConta(capsulaId, usuarioId, null, capsula.ipHash);
+}
+
 // linhas de capsula_pecas -> { itens: as 12 peças, complementos: as adicionadas pelo chatbot }.
 // As peças vêm do banco (e não do catálogo em memória, que só tem as ativas), assim a
 // cápsula continua completa mesmo se uma peça sair do catálogo.

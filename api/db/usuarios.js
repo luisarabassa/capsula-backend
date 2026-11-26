@@ -2,6 +2,7 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "./prisma.js";
 import { hashEmail, normalizarEmail, cifrar, decifrar, gerarTokenAleatorio, hashToken } from "./cripto.js";
+import { podeSalvar } from "./capsulas.js";
 
 const CUSTO_BCRYPT = 12;
 const VALIDADE_TOKEN_MS = 30 * 60 * 1000; // link de redefinição vale 30 min
@@ -35,7 +36,8 @@ export function emailDuplicado(erro) {
 
 // cria (ou apaga e recria) o link de confirmação; os anteriores da pessoa deixam de valer.
 // novoEmail: na troca de e-mail, o endereço que só vai para a conta depois do clique.
-async function criarTokenConfirmacao(usuarioId, novoEmail = null) {
+// capsulaId: no cadastro, a cápsula que será salva na conta quando o link for aberto.
+async function criarTokenConfirmacao(usuarioId, { novoEmail = null, capsulaId = null } = {}) {
   const token = gerarTokenAleatorio();
   await prisma.$transaction([
     prisma.tokenConfirmacao.deleteMany({ where: { usuarioId } }),
@@ -45,6 +47,7 @@ async function criarTokenConfirmacao(usuarioId, novoEmail = null) {
         tokenHash: hashToken(token),
         novoEmailHash: novoEmail ? hashEmail(novoEmail) : null,
         novoEmailCifrado: novoEmail ? cifrar(normalizarEmail(novoEmail)) : null,
+        capsulaId,
         expiraEm: new Date(Date.now() + VALIDADE_CONFIRMACAO_MS)
       }
     })
@@ -59,7 +62,9 @@ async function criarTokenConfirmacao(usuarioId, novoEmail = null) {
 //   os dados são trocados pelos novos e um link novo é enviado (quem confirma é a dona do e-mail);
 // - { tipo: "existente", usuario }: a conta já existe e está confirmada; nada muda nela.
 // O hash da senha é calculado nos três casos, para a resposta demorar o mesmo tempo.
-export async function registrarCadastro({ nome, email, telefone, senha }) {
+// capsulaPendente: a cápsula que a pessoa queria salvar; só vai para o link se puder ser salva
+// por quem está cadastrando (ipHash = rede de quem gerou). Se não puder, é ignorada em silêncio.
+export async function registrarCadastro({ nome, email, telefone, senha, capsulaPendente }, ipHash) {
   const senhaHash = await gerarHashSenha(senha);
   const emailHash = hashEmail(email);
   const dados = { nome, telefoneCifrado: telefone ? cifrar(telefone) : null, senhaHash };
@@ -80,16 +85,17 @@ export async function registrarCadastro({ nome, email, telefone, senha }) {
       });
     } catch (erro) {
       // duas requisições com o mesmo e-mail ao mesmo tempo: a outra criou primeiro
-      if (emailDuplicado(erro)) return registrarCadastro({ nome, email, telefone, senha });
+      if (emailDuplicado(erro)) return registrarCadastro({ nome, email, telefone, senha, capsulaPendente }, ipHash);
       throw erro;
     }
   }
-  return { tipo, usuario, token: await criarTokenConfirmacao(usuario.id) };
+  const capsulaId = capsulaPendente && (await podeSalvar(capsulaPendente, ipHash)) ? capsulaPendente : null;
+  return { tipo, usuario, token: await criarTokenConfirmacao(usuario.id, { capsulaId }) };
 }
 
 // usa o link de confirmação (uma vez só). No cadastro, libera a conta; na troca de e-mail,
-// grava o e-mail novo. Devolve o usuário atualizado ou null (link inválido, vencido, ou o
-// e-mail novo foi usado por outra conta enquanto isso).
+// grava o e-mail novo. Devolve { usuario, capsulaId } (capsulaId: cápsula a salvar, do
+// cadastro) ou null (link inválido, vencido, ou o e-mail novo foi usado por outra conta).
 export async function confirmarEmailComToken(token) {
   const registro = await prisma.tokenConfirmacao.findUnique({ where: { tokenHash: hashToken(token) } });
   if (!registro || registro.expiraEm < new Date()) return null;
@@ -104,7 +110,8 @@ export async function confirmarEmailComToken(token) {
     data.emailCifrado = registro.novoEmailCifrado;
   }
   try {
-    return await prisma.usuario.update({ where: { id: registro.usuarioId }, data });
+    const usuario = await prisma.usuario.update({ where: { id: registro.usuarioId }, data });
+    return { usuario, capsulaId: registro.capsulaId };
   } catch (erro) {
     if (emailDuplicado(erro)) return null;
     throw erro;
@@ -119,7 +126,7 @@ export async function pedirTrocaDeEmail(usuario, novoEmail) {
   if (emailHash === usuario.emailHash) return null;
   const dono = await prisma.usuario.findUnique({ where: { emailHash }, select: { id: true } });
   if (dono) return null;
-  return criarTokenConfirmacao(usuario.id, novoEmail);
+  return criarTokenConfirmacao(usuario.id, { novoEmail });
 }
 
 export function buscarPorId(id) {

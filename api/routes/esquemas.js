@@ -39,7 +39,9 @@ export const cadastro = z.object({
   nome,
   email,
   telefone: telefone.optional(),
-  senha: senhaNova
+  senha: senhaNova,
+  // cápsula que a pessoa clicou em "Salvar" antes de ter conta (id inválido é só ignorado)
+  capsulaPendente: z.uuid().optional().catch(undefined)
 });
 
 export const login = z.object({

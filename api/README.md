@@ -90,7 +90,7 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 |---|---|---|
 | `POST /api/capsula/gerar` | Não | Gera uma cápsula (detalhes abaixo) |
 | `POST /api/auth/cadastro` | Não | `nome`, `email`, `telefone` (opcional), `senha` → `202` com a mesma mensagem sempre ("enviamos um link"); a conta só entra depois da confirmação |
-| `POST /api/auth/confirmar-email` | Não | `token` (do link do e-mail) → confirma o cadastro ou a troca de e-mail e já entra |
+| `POST /api/auth/confirmar-email` | Não | `token` (do link do e-mail) → confirma o cadastro ou a troca de e-mail e já entra; `capsulaSalva` é a cápsula que a pessoa tinha clicado em Salvar antes do cadastro (o cadastro aceita `capsulaPendente`), salva agora mesmo se o link for aberto em outro aparelho |
 | `POST /api/auth/login` | Não | `email`, `senha` → entra |
 | `POST /api/auth/logout` | Não | Sai (apaga o cookie) |
 | `GET /api/auth/eu` | Não | `{ usuario }` da pessoa logada, ou `{ usuario: null }` |

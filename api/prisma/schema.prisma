@@ -71,6 +71,10 @@ model TokenConfirmacao {
   tokenHash        String   @unique
   novoEmailHash    String?
   novoEmailCifrado String?
+  // cápsula que a pessoa clicou em "Salvar" antes de se cadastrar: é salva na conta quando o
+  // link for aberto, em qualquer aparelho. Só entra aqui se, no cadastro, a cápsula era dela
+  // (mesma rede de quem gerou, até 24 h), a mesma regra do "salvar"
+  capsulaId        String?  @db.Uuid
   expiraEm         DateTime
   criadoEm         DateTime @default(now())
 

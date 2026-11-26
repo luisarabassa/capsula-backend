@@ -6,11 +6,13 @@ import { iniciarSessao, encerrarSessao } from "../middlewares/sessao.js";
 import { limiteLogin, limiteCadastro, limiteEsqueciSenha } from "../middlewares/limites.js";
 import * as esquemas from "./esquemas.js";
 import {
-  registrarCadastro, confirmarEmailComToken, conferirCredenciais, paraPublico,
+  registrarCadastro, confirmarEmailComToken, conferirCredenciais, paraPublico, buscarPorId,
   criarTokenRedefinicao, redefinirSenhaComToken
 } from "../db/usuarios.js";
 import { enviarLinkRedefinicao, enviarLinkConfirmacao, enviarAvisoContaExistente } from "../email.js";
 import { waitUntil } from "@vercel/functions";
+import { hashIp } from "../db/cripto.js";
+import { salvarPendenteNaConta } from "../db/capsulas.js";
 
 const FRONT_URL = process.env.FRONT_URL || "http://localhost:5173";
 
@@ -28,7 +30,7 @@ const MENSAGEM_CADASTRO = "Enviamos um link de confirmação para o seu e-mail. 
 // cadastro quem tem conta na Cápsula. A conta só passa a entrar depois do clique no link;
 // se o e-mail já tinha conta, a dona recebe um aviso no lugar do link.
 rotasAuth.post("/cadastro", limiteCadastro, validar(esquemas.cadastro), async (req, res) => {
-  const { tipo, usuario, token } = await registrarCadastro(req.dados);
+  const { tipo, usuario, token } = await registrarCadastro(req.dados, hashIp(req.ip));
   if (tipo === "existente") {
     enviarDepois(
       enviarAvisoContaExistente({
@@ -48,14 +50,29 @@ rotasAuth.post("/cadastro", limiteCadastro, validar(esquemas.cadastro), async (r
   res.status(202).json({ ok: true, mensagem: MENSAGEM_CADASTRO });
 });
 
-// clique no link do e-mail (cadastro ou troca de e-mail): confirma e já deixa a pessoa logada
+// clique no link do e-mail (cadastro ou troca de e-mail): confirma e já deixa a pessoa logada.
+// Se a pessoa tinha clicado em "Salvar" antes do cadastro, a cápsula é salva agora, mesmo que o
+// link seja aberto em outro aparelho. capsulaSalva: o id dela, ou null se não deu (passou de 24 h).
 rotasAuth.post("/confirmar-email", validar(esquemas.confirmarEmail), async (req, res) => {
-  const usuario = await confirmarEmailComToken(req.dados.token);
-  if (!usuario) {
+  const confirmado = await confirmarEmailComToken(req.dados.token);
+  if (!confirmado) {
     return res.status(400).json({ erro: "Este link é inválido ou expirou. Faça o cadastro de novo para receber outro." });
   }
+  let { usuario } = confirmado;
+  let capsulaSalva = null;
+  if (confirmado.capsulaId) {
+    try {
+      const resultado = await salvarPendenteNaConta(confirmado.capsulaId, usuario.id);
+      if (resultado === "salva" || resultado === "ja-salva") {
+        capsulaSalva = confirmado.capsulaId;
+        usuario = (await buscarPorId(usuario.id)) ?? usuario; // a faixa etária da cápsula vai para o perfil
+      }
+    } catch (erro) {
+      console.error("[banco] não foi possível salvar a cápsula do cadastro:", erro.message);
+    }
+  }
   iniciarSessao(res, usuario);
-  res.json({ usuario: paraPublico(usuario) });
+  res.json({ usuario: paraPublico(usuario), capsulaSalva });
 });
 
 rotasAuth.post("/login", limiteLogin, validar(esquemas.login), async (req, res) => {
