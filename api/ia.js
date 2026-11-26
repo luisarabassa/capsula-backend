@@ -135,7 +135,7 @@ REGRAS OBRIGATÓRIAS:
 - Considere a faixa etária para escolher modelagens e propostas coerentes com a fase de vida e a rotina típica dessa idade, sem estereótipos: a idade ajusta a escolha, mas o estilo declarado tem prioridade.${faixa35Mais(faixaEtaria) ? `
 - Para esta faixa etária (35 anos ou mais): não escolha saias nem vestidos curtos (comprimento "curto" ou "mini"); prefira midi e longos. ${genero === "mulher" ? (estilos.includes("esportivo") ? "Use camisa de time só em último caso e evite camisetas oversize (a não ser as clássicas, de estilo tradicional). " : "Não escolha camisas de time e evite camisetas oversize (a não ser as clássicas, de estilo tradicional). ") : ""}${estilos.includes("criativo") ? "" : "Evite peças conceituais ou de tendência jovem (marcantes, estampadas, cropped, camisa de time, cargo, barrel)" + (estilos.includes("basico") || estilos.includes("tradicional") ? ", principalmente porque a pessoa escolheu um estilo básico ou tradicional: priorize peças atemporais e bem cortadas." : ", a menos que sejam do estilo que a pessoa escolheu.")}` : ""}
 - Cite as prioridades de consumo na explicação, em linguagem natural, sem citar nomes de tags entre aspas.
-- Na explicação, fale só da cápsula: nunca escreva links, endereços de sites, e-mails, telefones nem código.
+- Na explicação, fale só da cápsula: nunca escreva links, endereços de sites, e-mails, telefones nem código. Não cite a idade, a faixa etária nem como a pessoa se identifica (a explicação aparece no link compartilhado).
 - Não pense alto. Não explique seu raciocínio antes da resposta.
 - Responda EXCLUSIVAMENTE um objeto JSON estrito, começando com { e terminando com }.
 

@@ -52,7 +52,7 @@ rotasAuth.post("/cadastro", limiteCadastro, validar(esquemas.cadastro), async (r
 
 // clique no link do e-mail (cadastro ou troca de e-mail): confirma e já deixa a pessoa logada.
 // Se a pessoa tinha clicado em "Salvar" antes do cadastro, a cápsula é salva agora, mesmo que o
-// link seja aberto em outro aparelho. capsulaSalva: o id dela, ou null se não deu (passou de 24 h).
+// link seja aberto em outro aparelho. capsulaSalva: o id dela, ou null se não deu (a cápsula já tinha mais de 24 h ou passou do limite de salvas).
 rotasAuth.post("/confirmar-email", validar(esquemas.confirmarEmail), async (req, res) => {
   const confirmado = await confirmarEmailComToken(req.dados.token);
   if (!confirmado) {

@@ -6,8 +6,9 @@ import { podeSalvar } from "./capsulas.js";
 
 const CUSTO_BCRYPT = 12;
 const VALIDADE_TOKEN_MS = 30 * 60 * 1000; // link de redefinição vale 30 min
-const VALIDADE_CONFIRMACAO_MS = 24 * 60 * 60 * 1000; // link de confirmação de e-mail vale 24 h
-const DIAS_CONTA_NAO_CONFIRMADA = 7; // conta nunca confirmada é apagada depois disso
+const HORA_MS = 60 * 60 * 1000;
+const VALIDADE_CONFIRMACAO_MS = 2 * HORA_MS; // link de confirmação de e-mail vale 2 h
+const HORAS_CONTA_NAO_CONFIRMADA = 24; // conta nunca confirmada é apagada depois disso
 
 // hash de uma senha qualquer, usado para o login demorar o mesmo tempo
 // quando o e-mail não existe (assim não dá para descobrir quais e-mails têm conta)
@@ -226,7 +227,7 @@ export async function limparTokensVencidos() {
     prisma.tokenRedefinicao.deleteMany({ where: { OR: [{ expiraEm: { lt: agora } }, { usadoEm: { not: null } }] } }),
     prisma.tokenConfirmacao.deleteMany({ where: { expiraEm: { lt: agora } } }),
     prisma.usuario.deleteMany({
-      where: { emailConfirmadoEm: null, criadoEm: { lt: new Date(agora.getTime() - DIAS_CONTA_NAO_CONFIRMADA * 24 * 60 * 60 * 1000) } }
+      where: { emailConfirmadoEm: null, atualizadoEm: { lt: new Date(agora.getTime() - HORAS_CONTA_NAO_CONFIRMADA * HORA_MS) } }
     })
   ]);
   return count;

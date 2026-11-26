@@ -62,7 +62,7 @@ function htmlComLink({ primeiroNome, paragrafo, link, botao, rodape }) {
 
 export function enviarLinkConfirmacao({ para, nome, link }) {
   const primeiroNome = nome.split(" ")[0];
-  const paragrafo = "Falta só um passo para criar sua conta na Cápsula: confirme seu e-mail pelo link abaixo (ele vale por 24 horas e só pode ser usado uma vez).";
+  const paragrafo = "Falta só um passo para criar sua conta na Cápsula: confirme seu e-mail pelo link abaixo (ele vale por 2 horas e só pode ser usado uma vez).";
   const rodape = "Se não foi você que se cadastrou, é só ignorar este e-mail: nenhuma conta será criada.";
   return enviar({
     para,
@@ -92,7 +92,7 @@ export function enviarAvisoContaExistente({ para, nome, linkEntrar, linkSenha })
 
 export function enviarLinkTrocaEmail({ para, nome, link }) {
   const primeiroNome = nome.split(" ")[0];
-  const paragrafo = "Recebemos um pedido para usar este e-mail na sua conta da Cápsula. Para confirmar a troca, abra o link abaixo (ele vale por 24 horas e só pode ser usado uma vez).";
+  const paragrafo = "Recebemos um pedido para usar este e-mail na sua conta da Cápsula. Para confirmar a troca, abra o link abaixo (ele vale por 2 horas e só pode ser usado uma vez).";
   const rodape = "Se não foi você, ignore este e-mail: nada muda.";
   return enviar({
     para,

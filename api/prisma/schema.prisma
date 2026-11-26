@@ -62,7 +62,7 @@ model TokenRedefinicao {
   @@map("tokens_redefinicao")
 }
 
-// link de confirmação de e-mail (cadastro ou troca de e-mail), uso único, válido por 24 h.
+// link de confirmação de e-mail (cadastro ou troca de e-mail), uso único, válido por 2 h.
 // Na troca de e-mail, o novo endereço fica aqui até o clique no link; só então vai para a conta.
 model TokenConfirmacao {
   id               String   @id @default(uuid()) @db.Uuid
