@@ -89,13 +89,14 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 | Rota | Login | O que faz |
 |---|---|---|
 | `POST /api/capsula/gerar` | Não | Gera uma cápsula (detalhes abaixo) |
-| `POST /api/auth/cadastro` | Não | `nome`, `email`, `telefone` (opcional), `senha` → cria a conta e já entra |
+| `POST /api/auth/cadastro` | Não | `nome`, `email`, `telefone` (opcional), `senha` → `202` com a mesma mensagem sempre ("enviamos um link"); a conta só entra depois da confirmação |
+| `POST /api/auth/confirmar-email` | Não | `token` (do link do e-mail) → confirma o cadastro ou a troca de e-mail e já entra |
 | `POST /api/auth/login` | Não | `email`, `senha` → entra |
 | `POST /api/auth/logout` | Não | Sai (apaga o cookie) |
 | `GET /api/auth/eu` | Não | `{ usuario }` da pessoa logada, ou `{ usuario: null }` |
 | `POST /api/auth/esqueci-senha` | Não | `email` → envia o link de redefinição (resposta sempre igual) |
 | `POST /api/auth/redefinir-senha` | Não | `token`, `novaSenha` → grava a senha nova e derruba todas as sessões |
-| `PATCH /api/conta` | Sim | `nome`, `email`, `telefone`, `faixaEtaria` (só os campos enviados; `telefone: ""` apaga) |
+| `PATCH /api/conta` | Sim | `nome`, `email`, `telefone`, `faixaEtaria` (só os campos enviados; `telefone: ""` apaga). O `email` não muda na hora: vai um link para o e-mail novo (`emailPendente` + `mensagem` na resposta) |
 | `PATCH /api/conta/senha` | Sim | `senhaAtual`, `novaSenha` → troca a senha e derruba as outras sessões |
 | `DELETE /api/conta` | Sim | `senha` → apaga a conta e as cápsulas salvas |
 | `POST /api/capsulas/:id/salvar` | Sim | `nome` (opcional) → salva na conta uma cápsula gerada há menos de 24 h (`409` se a conta já tem o máximo de salvas) |
@@ -123,8 +124,9 @@ Todas as requisições que enviam dados (`POST`, `PATCH`, `DELETE`) precisam do 
 - **Senha:** bcrypt (custo 12), de 8 a 72 caracteres.
 - **E-mail e telefone (RNF005):** o e-mail é guardado como HMAC-SHA256 (`emailHash`, usado no login) e cifrado com AES-256-GCM (`emailCifrado`, para exibir na conta). O telefone é guardado só cifrado.
 - **Esqueci a senha:** link com token aleatório de uso único, válido por 30 min. O banco guarda só o hash do token. Pedir um link novo invalida o anterior.
-- **Mensagens:** o login responde sempre "E-mail ou senha incorretos.", exista ou não a conta. O cadastro avisa quando o e-mail já tem conta (`409`).
-- **Limites por IP** (na memória do servidor; reiniciar zera): login 10 tentativas erradas a cada 15 min (as rotas de trocar senha e excluir conta entram na mesma conta), cadastro 5 por hora, esqueci a senha 3 por hora. Passou do limite: `429` com `tenteNovamenteEmSegundos`.
+- **Confirmação de e-mail:** o cadastro cria a conta sem poder entrar (`emailConfirmadoEm` nulo) e envia um link de uso único, válido por 24 h (tabela `tokens_confirmacao`, só o hash). Se o e-mail já tem conta confirmada, nada muda nela e a dona recebe um aviso no lugar do link; se havia um cadastro nunca confirmado, os dados são trocados e vai um link novo. Cadastros nunca confirmados são apagados depois de 7 dias. Abrir o link de "esqueci a senha" também confirma o e-mail.
+- **Mensagens (ninguém descobre quem tem conta):** o login responde sempre "E-mail ou senha incorretos…" (e-mail inexistente, conta não confirmada ou senha errada, com o mesmo tempo de resposta); o cadastro e o "esqueci a senha" respondem sempre a mesma mensagem; trocar o e-mail na conta para um e-mail de outra conta responde igual (só não envia o link).
+- **Limites por IP** (contados no banco, tabela `limites_tentativas`, para valerem em todas as instâncias da Vercel): login 10 tentativas erradas a cada 15 min (as rotas de trocar senha e excluir conta entram na mesma conta), cadastro 5 por hora, esqueci a senha 3 por hora. Passou do limite: `429` com `tenteNovamenteEmSegundos`.
 - **Erros de validação** voltam com `400` e uma mensagem por campo:
 
 ```json
@@ -191,6 +193,8 @@ Respostas de `.../chat` e `.../chat/continuar`:
 | `contextos` | lista de texto | Sim | `trabalho`, `faculdade`, `restaurantes`, `shopping`, `bares`, `passeios` |
 | `paleta` | texto | Sim | `neutra`, `contraste`, `colorida` |
 | `consumo` | lista de texto | Não | `qualiDurab`, `versatCusto`, `identif` |
+
+Só esses valores são aceitos (`opcoes.js`, até 2 estilos); qualquer outro texto responde `400`. Assim nenhum texto livre chega ao prompt da IA (proteção contra injeção de prompt). A explicação devolvida pela IA também é descartada (e trocada pelo texto padrão) se trouxer link, e-mail, telefone ou HTML.
 
 ```json
 {
@@ -388,7 +392,7 @@ api/
 │   └── cripto.js             # hash do IP e do e-mail, cifra AES-256-GCM
 ├── middlewares/
 │   ├── limiteGeracao.js      # limite de gerações por IP
-│   ├── limites.js            # limites de login, cadastro, esqueci a senha e link público
+│   ├── limites.js            # limites (no banco) de login, cadastro, esqueci a senha, chat e link público
 │   ├── sessao.js             # cookie de sessão (JWT) e exigirLogin
 │   ├── validar.js            # aplica os esquemas do Zod
 │   └── erros.js              # JSON obrigatório, 404 e tratador de erros
@@ -432,7 +436,7 @@ São dois projetos na Vercel: a API (este repositório, pasta `api`) e o front (
 **Na Vercel, a API funciona diferente do seu computador:**
 
 - Cada acesso pode subir uma instância nova da função. O catálogo é lido do banco a cada instância nova, e a limpeza das cápsulas anônimas roda quando uma instância sobe (não de 24 em 24 h).
-- Os limites de login, cadastro e link compartilhado ficam na memória de cada instância, então valem por instância.
+- Os limites de login, cadastro, chat e link compartilhado são contados no banco, então valem para todas as instâncias.
 - **IP de quem acessa:** como as chamadas passam pelo front antes de chegar à API, confira se a API recebe o IP de cada pessoa e não um IP só da Vercel. Teste: gere cápsulas pelo celular no 4G e pelo computador no Wi-Fi; se o limite de um bloquear o outro, todos estão contando como o mesmo IP e o limite por IP precisa ser revisto.
 
 ## Problemas comuns
@@ -451,7 +455,6 @@ São dois projetos na Vercel: a API (este repositório, pasta `api`) e o front (
 ## Limitações conhecidas e próximos passos
 
 - O catálogo masculino ainda é menor que o feminino; com o motor só de regras (sem a IA), perfis parecidos recebem cápsulas parecidas.
-- Os limites de login e cadastro ficam na memória: com mais de uma instância da API, cada uma conta separado.
 - O limite de gerações é só por IP e os valores atuais são provisórios. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
 - Ainda não há testes automatizados (meta do projeto: cobertura acima de 80%).

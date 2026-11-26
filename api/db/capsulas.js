@@ -68,9 +68,9 @@ export async function limparAnonimas(dias) {
 export const LIMITE_CAPSULAS_SALVAS = Number(process.env.LIMITE_CAPSULAS_SALVAS) || 50;
 
 // liga uma cápsula anônima à conta da pessoa. Só vale para cápsula ainda não salva e
-// gerada há menos de 24 h. Devolve "salva", "ja-salva" (já era desta pessoa),
+// gerada há menos de 24 h, a partir da mesma rede (ipHash) de quem está salvando. Devolve "salva", "ja-salva" (já era desta pessoa),
 // "limite" (a conta já tem o máximo de cápsulas salvas) ou "nao-encontrada".
-export async function salvarNaConta(capsulaId, usuarioId, nome) {
+export async function salvarNaConta(capsulaId, usuarioId, nome, ipHash) {
   const existente = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { usuarioId: true } });
   // clicar em Salvar duas vezes (ou voltar do login) não deve dar erro
   if (existente?.usuarioId === usuarioId) return "ja-salva";
@@ -80,7 +80,7 @@ export async function salvarNaConta(capsulaId, usuarioId, nome) {
   if (salvas >= LIMITE_CAPSULAS_SALVAS) return "limite";
 
   const { count } = await prisma.capsula.updateMany({
-    where: { id: capsulaId, usuarioId: null, criadoEm: { gte: new Date(Date.now() - DIA_MS) } },
+    where: { id: capsulaId, usuarioId: null, ipHash, criadoEm: { gte: new Date(Date.now() - DIA_MS) } },
     data: { usuarioId, salvaEm: new Date(), nome: nome ?? null }
   });
   if (count === 0) return "nao-encontrada";

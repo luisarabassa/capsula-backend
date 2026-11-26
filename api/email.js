@@ -1,4 +1,5 @@
-// Envio de e-mails (por enquanto só o link de "esqueci minha senha").
+// Envio de e-mails: redefinição de senha, confirmação de e-mail (cadastro e troca de e-mail)
+// e o aviso para quem tenta criar uma conta com um e-mail que já tem conta.
 // Com SMTP_USER e SMTP_PASS no .env, envia de verdade (ex.: Gmail com senha de app).
 // Sem eles, só mostra o e-mail no terminal, para testar no computador.
 import nodemailer from "nodemailer";
@@ -46,5 +47,57 @@ export function enviarLinkRedefinicao({ para, nome, link }) {
       `O link abaixo vale por 30 minutos e só pode ser usado uma vez.</p>` +
       `<p><a href="${escaparHtml(link)}">Criar uma senha nova</a></p>` +
       `<p>Se não foi você, é só ignorar este e-mail: sua senha continua a mesma.</p>`
+  });
+}
+
+// pedaço comum dos e-mails com botão: texto em HTML escapado + link
+function htmlComLink({ primeiroNome, paragrafo, link, botao, rodape }) {
+  return (
+    `<p>Oi, ${escaparHtml(primeiroNome)}!</p>` +
+    `<p>${escaparHtml(paragrafo)}</p>` +
+    (link ? `<p><a href="${escaparHtml(link)}">${escaparHtml(botao)}</a></p>` : "") +
+    `<p>${escaparHtml(rodape)}</p>`
+  );
+}
+
+export function enviarLinkConfirmacao({ para, nome, link }) {
+  const primeiroNome = nome.split(" ")[0];
+  const paragrafo = "Falta só um passo para criar sua conta na Cápsula: confirme seu e-mail pelo link abaixo (ele vale por 24 horas e só pode ser usado uma vez).";
+  const rodape = "Se não foi você que se cadastrou, é só ignorar este e-mail: nenhuma conta será criada.";
+  return enviar({
+    para,
+    assunto: "Confirme seu e-mail na Cápsula",
+    texto: `Oi, ${primeiroNome}!\n\n${paragrafo}\n\n${link}\n\n${rodape}`,
+    html: htmlComLink({ primeiroNome, paragrafo, link, botao: "Confirmar meu e-mail", rodape })
+  });
+}
+
+// alguém tentou se cadastrar com um e-mail que já tem conta: a dona do e-mail é avisada
+// (e a tela de cadastro mostrou a mesma mensagem de sempre, sem revelar nada)
+export function enviarAvisoContaExistente({ para, nome, linkEntrar, linkSenha }) {
+  const primeiroNome = nome.split(" ")[0];
+  const paragrafo = "Alguém tentou criar uma conta na Cápsula com este e-mail, mas você já tem uma conta aqui. Se foi você, é só entrar. Se esqueceu a senha, crie uma nova pelo segundo link.";
+  const rodape = "Se não foi você, ignore este e-mail: sua conta e sua senha continuam as mesmas.";
+  return enviar({
+    para,
+    assunto: "Você já tem uma conta na Cápsula",
+    texto: `Oi, ${primeiroNome}!\n\n${paragrafo}\n\nEntrar: ${linkEntrar}\nEsqueci minha senha: ${linkSenha}\n\n${rodape}`,
+    html:
+      `<p>Oi, ${escaparHtml(primeiroNome)}!</p>` +
+      `<p>${escaparHtml(paragrafo)}</p>` +
+      `<p><a href="${escaparHtml(linkEntrar)}">Entrar na minha conta</a> · <a href="${escaparHtml(linkSenha)}">Criar uma senha nova</a></p>` +
+      `<p>${escaparHtml(rodape)}</p>`
+  });
+}
+
+export function enviarLinkTrocaEmail({ para, nome, link }) {
+  const primeiroNome = nome.split(" ")[0];
+  const paragrafo = "Recebemos um pedido para usar este e-mail na sua conta da Cápsula. Para confirmar a troca, abra o link abaixo (ele vale por 24 horas e só pode ser usado uma vez).";
+  const rodape = "Se não foi você, ignore este e-mail: nada muda.";
+  return enviar({
+    para,
+    assunto: "Confirme seu novo e-mail na Cápsula",
+    texto: `Oi, ${primeiroNome}!\n\n${paragrafo}\n\n${link}\n\n${rodape}`,
+    html: htmlComLink({ primeiroNome, paragrafo, link, botao: "Confirmar o novo e-mail", rodape })
   });
 }

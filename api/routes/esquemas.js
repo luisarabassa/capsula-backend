@@ -1,6 +1,8 @@
 // Regras de validação das entradas (Zod). As mensagens aparecem para a pessoa no front.
 import { z } from "zod";
 import { FAIXAS_ETARIAS } from "../faixas.js";
+import { GENEROS } from "../generos.js";
+import { ESTILOS, CONTEXTOS, PALETAS, PRIORIDADES, MAX_ESTILOS } from "../opcoes.js";
 
 const texto = (mensagem) => z.string({ error: mensagem });
 
@@ -60,6 +62,10 @@ export const excluirConta = z.object({ senha: senhaInformada });
 
 export const esqueciSenha = z.object({ email });
 
+export const confirmarEmail = z.object({
+  token: texto("Link inválido.").min(20, "Link inválido.").max(200, "Link inválido.")
+});
+
 export const redefinirSenha = z.object({
   token: texto("Link inválido.").min(20, "Link inválido.").max(200, "Link inválido."),
   novaSenha: senhaNova
@@ -71,6 +77,24 @@ const nomeCapsula = z
   .trim()
   .max(60, "O nome da cápsula pode ter no máximo 60 caracteres.")
   .transform((n) => n || null);
+
+// --- geração da cápsula ---
+// só os ids do questionário: nenhum texto livre chega ao prompt da IA (contra injeção de prompt)
+function listaDe(valores, campo, maximo) {
+  return z
+    .array(z.enum(valores, { error: `Valor inválido em '${campo}'.` }), { error: `Campo '${campo}' deve ser uma lista.` })
+    .max(maximo, `Escolha no máximo ${maximo} opções em '${campo}'.`)
+    .transform((lista) => [...new Set(lista)]);
+}
+
+export const gerarCapsula = z.object({
+  genero: z.enum(Object.keys(GENEROS), { error: "Campo 'genero' é obrigatório (mulher, homem ou nao-binario)." }),
+  faixaEtaria: z.enum(Object.keys(FAIXAS_ETARIAS), { error: "Campo 'faixaEtaria' é obrigatório (18a24, 25a34, 35a44, 45a54, 55a64 ou 65mais)." }),
+  estilos: listaDe(ESTILOS, "estilos", MAX_ESTILOS).refine((l) => l.length > 0, "Campo 'estilos' é obrigatório."),
+  contextos: listaDe(CONTEXTOS, "contextos", CONTEXTOS.length).refine((l) => l.length > 0, "Campo 'contextos' é obrigatório."),
+  paleta: z.enum(PALETAS, { error: "Campo 'paleta' é obrigatório (neutra, contraste ou colorida)." }),
+  consumo: listaDe(PRIORIDADES, "consumo", PRIORIDADES.length).default([])
+});
 
 export const salvarCapsula = z.object({ nome: nomeCapsula.optional() });
 

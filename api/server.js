@@ -8,6 +8,7 @@ import { prisma } from "./db/prisma.js";
 import { carregarCatalogo } from "./db/pecas.js";
 import { limparAnonimas } from "./db/capsulas.js";
 import { limparTokensVencidos } from "./db/usuarios.js";
+import { limparLimitesVencidos } from "./middlewares/limites.js";
 import { prepararCatalogo, verificarModelos, descreverModelos } from "./ia.js";
 import { lerSessao } from "./middlewares/sessao.js";
 import { exigirJson, rotaNaoEncontrada, tratarErros } from "./middlewares/erros.js";
@@ -84,7 +85,8 @@ app.listen(PORT, (erro) => {
   agendarLimpeza();
 });
 
-// apaga as cápsulas anônimas antigas e os links de redefinição vencidos
+// apaga as cápsulas anônimas antigas, os links vencidos, os cadastros nunca confirmados
+// e as contagens de tentativas antigas
 // ao subir e depois a cada 24 h (LGPD)
 function agendarLimpeza() {
   const dias = Number(process.env.DIAS_RETENCAO_ANONIMAS) || 7;
@@ -93,6 +95,7 @@ function agendarLimpeza() {
       const apagadas = await limparAnonimas(dias);
       if (apagadas > 0) console.log(`[limpeza] ${apagadas} cápsula(s) anônima(s) com mais de ${dias} dias apagada(s).`);
       await limparTokensVencidos();
+      await limparLimitesVencidos();
     } catch (erro) {
       console.error("[limpeza] falhou:", erro.message);
     }

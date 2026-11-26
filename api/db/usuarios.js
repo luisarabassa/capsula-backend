@@ -1,10 +1,12 @@
-// Acesso às tabelas "usuarios" e "tokens_redefinicao"
+// Acesso às tabelas "usuarios", "tokens_redefinicao" e "tokens_confirmacao"
 import bcrypt from "bcryptjs";
 import { prisma } from "./prisma.js";
 import { hashEmail, normalizarEmail, cifrar, decifrar, gerarTokenAleatorio, hashToken } from "./cripto.js";
 
 const CUSTO_BCRYPT = 12;
 const VALIDADE_TOKEN_MS = 30 * 60 * 1000; // link de redefinição vale 30 min
+const VALIDADE_CONFIRMACAO_MS = 24 * 60 * 60 * 1000; // link de confirmação de e-mail vale 24 h
+const DIAS_CONTA_NAO_CONFIRMADA = 7; // conta nunca confirmada é apagada depois disso
 
 // hash de uma senha qualquer, usado para o login demorar o mesmo tempo
 // quando o e-mail não existe (assim não dá para descobrir quais e-mails têm conta)
@@ -31,41 +33,115 @@ export function emailDuplicado(erro) {
   return erro?.code === "P2002";
 }
 
-export async function criarUsuario({ nome, email, telefone, senha }) {
-  return prisma.usuario.create({
-    data: {
-      nome,
-      emailHash: hashEmail(email),
-      emailCifrado: cifrar(normalizarEmail(email)),
-      telefoneCifrado: telefone ? cifrar(telefone) : null,
-      senhaHash: await gerarHashSenha(senha)
+// cria (ou apaga e recria) o link de confirmação; os anteriores da pessoa deixam de valer.
+// novoEmail: na troca de e-mail, o endereço que só vai para a conta depois do clique.
+async function criarTokenConfirmacao(usuarioId, novoEmail = null) {
+  const token = gerarTokenAleatorio();
+  await prisma.$transaction([
+    prisma.tokenConfirmacao.deleteMany({ where: { usuarioId } }),
+    prisma.tokenConfirmacao.create({
+      data: {
+        usuarioId,
+        tokenHash: hashToken(token),
+        novoEmailHash: novoEmail ? hashEmail(novoEmail) : null,
+        novoEmailCifrado: novoEmail ? cifrar(normalizarEmail(novoEmail)) : null,
+        expiraEm: new Date(Date.now() + VALIDADE_CONFIRMACAO_MS)
+      }
+    })
+  ]);
+  return token;
+}
+
+// Cadastro sem revelar se o e-mail já tem conta: a rota responde sempre a mesma coisa e
+// quem decide o que acontece é o e-mail que chega na caixa de entrada. Devolve:
+// - { tipo: "nova", usuario, token }: conta criada, ainda sem poder entrar (falta o link);
+// - { tipo: "pendente", usuario, token }: já havia cadastro nunca confirmado com este e-mail;
+//   os dados são trocados pelos novos e um link novo é enviado (quem confirma é a dona do e-mail);
+// - { tipo: "existente", usuario }: a conta já existe e está confirmada; nada muda nela.
+// O hash da senha é calculado nos três casos, para a resposta demorar o mesmo tempo.
+export async function registrarCadastro({ nome, email, telefone, senha }) {
+  const senhaHash = await gerarHashSenha(senha);
+  const emailHash = hashEmail(email);
+  const dados = { nome, telefoneCifrado: telefone ? cifrar(telefone) : null, senhaHash };
+
+  const existente = await prisma.usuario.findUnique({ where: { emailHash } });
+  if (existente?.emailConfirmadoEm) return { tipo: "existente", usuario: existente };
+
+  let usuario;
+  let tipo;
+  if (existente) {
+    tipo = "pendente";
+    usuario = await prisma.usuario.update({ where: { id: existente.id }, data: dados });
+  } else {
+    tipo = "nova";
+    try {
+      usuario = await prisma.usuario.create({
+        data: { ...dados, emailHash, emailCifrado: cifrar(normalizarEmail(email)) }
+      });
+    } catch (erro) {
+      // duas requisições com o mesmo e-mail ao mesmo tempo: a outra criou primeiro
+      if (emailDuplicado(erro)) return registrarCadastro({ nome, email, telefone, senha });
+      throw erro;
     }
-  });
+  }
+  return { tipo, usuario, token: await criarTokenConfirmacao(usuario.id) };
+}
+
+// usa o link de confirmação (uma vez só). No cadastro, libera a conta; na troca de e-mail,
+// grava o e-mail novo. Devolve o usuário atualizado ou null (link inválido, vencido, ou o
+// e-mail novo foi usado por outra conta enquanto isso).
+export async function confirmarEmailComToken(token) {
+  const registro = await prisma.tokenConfirmacao.findUnique({ where: { tokenHash: hashToken(token) } });
+  if (!registro || registro.expiraEm < new Date()) return null;
+
+  // apaga antes de usar: se duas requisições chegarem juntas, só uma passa
+  const { count } = await prisma.tokenConfirmacao.deleteMany({ where: { id: registro.id } });
+  if (count === 0) return null;
+
+  const data = { emailConfirmadoEm: new Date() };
+  if (registro.novoEmailHash) {
+    data.emailHash = registro.novoEmailHash;
+    data.emailCifrado = registro.novoEmailCifrado;
+  }
+  try {
+    return await prisma.usuario.update({ where: { id: registro.usuarioId }, data });
+  } catch (erro) {
+    if (emailDuplicado(erro)) return null;
+    throw erro;
+  }
+}
+
+// troca de e-mail na conta: o e-mail novo só entra depois do clique no link enviado a ele.
+// Se o e-mail já for de outra conta, nada é enviado, mas quem pediu não fica sabendo (a rota
+// responde igual). Devolve o token para enviar ou null.
+export async function pedirTrocaDeEmail(usuario, novoEmail) {
+  const emailHash = hashEmail(novoEmail);
+  if (emailHash === usuario.emailHash) return null;
+  const dono = await prisma.usuario.findUnique({ where: { emailHash }, select: { id: true } });
+  if (dono) return null;
+  return criarTokenConfirmacao(usuario.id, novoEmail);
 }
 
 export function buscarPorId(id) {
   return prisma.usuario.findUnique({ where: { id } });
 }
 
-// devolve o usuário só se o e-mail existir E a senha estiver certa; senão, null
+// devolve o usuário só se o e-mail existir, estiver confirmado E a senha estiver certa; senão, null
 export async function conferirCredenciais(email, senha) {
   const usuario = await prisma.usuario.findUnique({ where: { emailHash: hashEmail(email) } });
   const confere = await bcrypt.compare(senha, usuario?.senhaHash ?? HASH_FALSO);
-  return usuario && confere ? usuario : null;
+  return usuario?.emailConfirmadoEm && confere ? usuario : null;
 }
 
 export function senhaConfere(usuario, senha) {
   return bcrypt.compare(senha, usuario.senhaHash);
 }
 
-// atualiza só os campos enviados; telefone null ou vazio apaga o telefone
-export function atualizarPerfil(id, { nome, email, telefone, faixaEtaria }) {
+// atualiza só os campos enviados; telefone null ou vazio apaga o telefone.
+// O e-mail não muda aqui: passa por pedirTrocaDeEmail e pelo link de confirmação.
+export function atualizarPerfil(id, { nome, telefone, faixaEtaria }) {
   const data = {};
   if (nome !== undefined) data.nome = nome;
-  if (email !== undefined) {
-    data.emailHash = hashEmail(email);
-    data.emailCifrado = cifrar(normalizarEmail(email));
-  }
   if (telefone !== undefined) data.telefoneCifrado = telefone ? cifrar(telefone) : null;
   if (faixaEtaria !== undefined) data.faixaEtaria = faixaEtaria;
   return prisma.usuario.update({ where: { id }, data });
@@ -130,13 +206,21 @@ export async function redefinirSenhaComToken(token, novaSenha) {
   if (count === 0) return false;
 
   await trocarSenha(registro.usuarioId, novaSenha);
+  // o link chegou no e-mail e foi aberto: isso também confirma o e-mail de uma conta pendente
+  await prisma.usuario.updateMany({ where: { id: registro.usuarioId, emailConfirmadoEm: null }, data: { emailConfirmadoEm: new Date() } });
   return true;
 }
 
-// apaga links vencidos ou já usados (chamado junto com a limpeza das cápsulas anônimas)
+// apaga links vencidos ou já usados e cadastros nunca confirmados (chamado junto com a
+// limpeza das cápsulas anônimas)
 export async function limparTokensVencidos() {
-  const { count } = await prisma.tokenRedefinicao.deleteMany({
-    where: { OR: [{ expiraEm: { lt: new Date() } }, { usadoEm: { not: null } }] }
-  });
+  const agora = new Date();
+  const [{ count }] = await prisma.$transaction([
+    prisma.tokenRedefinicao.deleteMany({ where: { OR: [{ expiraEm: { lt: agora } }, { usadoEm: { not: null } }] } }),
+    prisma.tokenConfirmacao.deleteMany({ where: { expiraEm: { lt: agora } } }),
+    prisma.usuario.deleteMany({
+      where: { emailConfirmadoEm: null, criadoEm: { lt: new Date(agora.getTime() - DIAS_CONTA_NAO_CONFIRMADA * 24 * 60 * 60 * 1000) } }
+    })
+  ]);
   return count;
 }

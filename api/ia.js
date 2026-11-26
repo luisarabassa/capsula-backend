@@ -135,6 +135,7 @@ REGRAS OBRIGATÓRIAS:
 - Considere a faixa etária para escolher modelagens e propostas coerentes com a fase de vida e a rotina típica dessa idade, sem estereótipos: a idade ajusta a escolha, mas o estilo declarado tem prioridade.${faixa35Mais(faixaEtaria) ? `
 - Para esta faixa etária (35 anos ou mais): não escolha saias nem vestidos curtos (comprimento "curto" ou "mini"); prefira midi e longos. ${genero === "mulher" ? (estilos.includes("esportivo") ? "Use camisa de time só em último caso e evite camisetas oversize (a não ser as clássicas, de estilo tradicional). " : "Não escolha camisas de time e evite camisetas oversize (a não ser as clássicas, de estilo tradicional). ") : ""}${estilos.includes("criativo") ? "" : "Evite peças conceituais ou de tendência jovem (marcantes, estampadas, cropped, camisa de time, cargo, barrel)" + (estilos.includes("basico") || estilos.includes("tradicional") ? ", principalmente porque a pessoa escolheu um estilo básico ou tradicional: priorize peças atemporais e bem cortadas." : ", a menos que sejam do estilo que a pessoa escolheu.")}` : ""}
 - Cite as prioridades de consumo na explicação, em linguagem natural, sem citar nomes de tags entre aspas.
+- Na explicação, fale só da cápsula: nunca escreva links, endereços de sites, e-mails, telefones nem código.
 - Não pense alto. Não explique seu raciocínio antes da resposta.
 - Responda EXCLUSIVAMENTE um objeto JSON estrito, começando com { e terminando com }.
 
@@ -259,10 +260,21 @@ export async function obterEscolhaDaIA(prompt) {
       if (ids.length === 0) {
         throw new Error("A IA não escolheu nenhuma peça válida do catálogo.");
       }
-      return { ids, explicacao: json.explicacao || null };
+      return { ids, explicacao: textoSeguro(json.explicacao, 800) };
     }
   });
   return { ...resultado, uso, modelo };
+}
+
+// texto da IA que vai para a tela (e para o link compartilhado): se trouxer link, e-mail,
+// telefone ou HTML, é descartado e o sistema usa o texto padrão. Segunda barreira contra
+// injeção de prompt, além das regras do prompt.
+const SUSPEITO = /(https?:\/\/|www\.|[\w.-]+@[\w-]+\.|<[a-z\/!]|\b[\w-]+\.(com|net|org|br|io|xyz|app|site|link|ly)\b|\d{4,}[\s-]?\d{4})/i;
+
+export function textoSeguro(texto, maximo) {
+  if (typeof texto !== "string") return null;
+  const limpo = texto.trim().slice(0, maximo);
+  return limpo && !SUSPEITO.test(limpo) ? limpo : null;
 }
 
 export function explicacaoFallback({ estilos, contextos, paleta }) {

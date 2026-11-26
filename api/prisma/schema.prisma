@@ -36,10 +36,13 @@ model Usuario {
   faixaEtaria       String?
   // vai dentro do token da sessão; trocar ou redefinir a senha soma 1 e derruba as outras sessões
   versaoSessao      Int                @default(0)
+  // null = conta criada mas o e-mail ainda não foi confirmado pelo link (não consegue entrar)
+  emailConfirmadoEm DateTime?
   criadoEm          DateTime           @default(now())
   atualizadoEm      DateTime           @updatedAt
   capsulas          Capsula[]
   tokensRedefinicao TokenRedefinicao[]
+  tokensConfirmacao TokenConfirmacao[]
 
   @@map("usuarios")
 }
@@ -57,6 +60,32 @@ model TokenRedefinicao {
 
   @@index([usuarioId])
   @@map("tokens_redefinicao")
+}
+
+// link de confirmação de e-mail (cadastro ou troca de e-mail), uso único, válido por 24 h.
+// Na troca de e-mail, o novo endereço fica aqui até o clique no link; só então vai para a conta.
+model TokenConfirmacao {
+  id               String   @id @default(uuid()) @db.Uuid
+  usuarioId        String   @db.Uuid
+  usuario          Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tokenHash        String   @unique
+  novoEmailHash    String?
+  novoEmailCifrado String?
+  expiraEm         DateTime
+  criadoEm         DateTime @default(now())
+
+  @@index([usuarioId])
+  @@map("tokens_confirmacao")
+}
+
+// contagem de tentativas por rede (login, cadastro, chat...) para os limites valerem
+// em todas as instâncias da Vercel; a chave é "<limite>:<hash do IP>"
+model LimiteTentativa {
+  chave    String   @id
+  inicio   DateTime
+  contagem Int      @default(0)
+
+  @@map("limites_tentativas")
 }
 
 // catálogo (preenchido pelo seed a partir de data/catalogo.json)
