@@ -20,8 +20,11 @@ export default async function prepararBanco() {
   try {
     await cliente.connect();
   } catch (erro) {
+    // no Windows, "localhost" tenta IPv6 e IPv4 e o erro vem agrupado, sem mensagem: mostra o código
+    const motivo = erro.message || erro.code || erro.errors?.map((e) => e.code || e.message).join(", ") || String(erro);
     throw new Error(
-      `Não consegui conectar no banco de teste (${erro.message}). Suba o contêiner com: docker compose up -d postgres-teste`
+      `Não consegui conectar no banco de teste em ${new URL(URL_TESTE).host} (${motivo}). ` +
+        "Suba o contêiner com: docker compose up -d postgres-teste (na pasta api) e confira com: docker ps"
     );
   }
 
