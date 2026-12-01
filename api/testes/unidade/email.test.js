@@ -10,6 +10,23 @@ describe("sem SMTP configurado", () => {
   });
 });
 
+describe("em produção sem SMTP", () => {
+  it("não mostra o e-mail nem o link no log (só avisa) e a falha chega a quem chamou", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.resetModules();
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    const erro = vi.spyOn(console, "error").mockImplementation(() => {});
+    const real = await vi.importActual("../../email.js");
+    vi.unstubAllEnvs();
+    await expect(real.enviarLinkRedefinicao({ para: "ana@teste.com", nome: "Ana", link: "http://x/redefinir-senha?token=segredo" }))
+      .rejects.toThrow("SMTP não configurado");
+    const tudo = [...log.mock.calls, ...erro.mock.calls].flat().join(" ");
+    expect(tudo).not.toContain("token=segredo");
+    expect(tudo).not.toContain("ana@teste.com");
+    expect(tudo).toContain("SMTP_USER e SMTP_PASS não configurados");
+  });
+});
+
 describe("com SMTP", () => {
   it("envia texto e HTML, com o nome escapado (sem script no e-mail)", async () => {
     const sendMail = vi.fn(async () => {});

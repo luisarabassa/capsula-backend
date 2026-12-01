@@ -1,10 +1,17 @@
 // Envio de e-mails: redefinição de senha, confirmação de e-mail (cadastro e troca de e-mail)
 // e o aviso para quem tenta criar uma conta com um e-mail que já tem conta.
 // Com SMTP_USER e SMTP_PASS no .env, envia de verdade (ex.: Gmail com senha de app).
-// Sem eles, só mostra o e-mail no terminal, para testar no computador.
+// Sem eles, só mostra o e-mail no terminal, para testar no computador. Em produção, sem SMTP
+// o e-mail não é mostrado: o texto tem links de uso único (confirmação, senha) e o endereço da
+// pessoa, que não podem parar nos logs da hospedagem.
 import nodemailer from "nodemailer";
 
 const configurado = Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+const PRODUCAO = process.env.NODE_ENV === "production";
+
+if (PRODUCAO && !configurado) {
+  console.error("[e-mail] AVISO: SMTP_USER e SMTP_PASS não configurados. Nenhum e-mail será enviado (cadastro, troca de e-mail e de senha não vão funcionar).");
+}
 
 const transporte = configurado
   ? nodemailer.createTransport({
@@ -19,6 +26,7 @@ const REMETENTE = process.env.EMAIL_REMETENTE || `Cápsula <${process.env.SMTP_U
 
 async function enviar({ para, assunto, texto, html }) {
   if (!transporte) {
+    if (PRODUCAO) throw new Error(`SMTP não configurado: "${assunto}" não foi enviado.`);
     console.log(`\n[e-mail] (SMTP não configurado, só no terminal)\nPara: ${para}\nAssunto: ${assunto}\n${texto}\n`);
     return;
   }
