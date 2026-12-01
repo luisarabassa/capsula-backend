@@ -14,6 +14,8 @@ export function paraCatalogo(peca) {
       contexto: peca.contextos,
       paleta: peca.paletas
     },
+    // link da loja onde a peça pode ser comprada: base do plano de monetização (links de
+    // afiliados/parceiros). Ainda não aparece na tela, mas faz parte do produto: não remover.
     linkCompra: peca.linkCompra,
     tipo: peca.tipo,
     cor: peca.cor,

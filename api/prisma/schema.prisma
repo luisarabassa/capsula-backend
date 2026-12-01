@@ -113,7 +113,7 @@ model Peca {
   // feminino, masculino ou unissex (ver generos.js): define para quem a peça pode ser escolhida
   genero      String        @default("feminino")
   imageUrl   String
-  linkCompra  String?
+  linkCompra  String? // link da loja (plano de monetização: afiliados/parceiros). Ainda não aparece na tela; não remover
   // o que a peça é de fato (saia, blusa, regata, bota, scarpin...); a categoria é o grupo
   // da composição da cápsula (ex.: saia fica na categoria calca, bota na categoria tenis)
   tipo        String?

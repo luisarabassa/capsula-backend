@@ -70,7 +70,7 @@ No dia a dia, basta o Docker estar ligado e rodar `npm run dev`.
 | `LIMITE_GERACAO_DIA` | Não | Gerações por rede por dia (padrão: `20`) |
 | `LIMITE_IA_DIA` | Não | Chamadas à IA por dia, somando todas as pessoas (padrão: `1000`). Protege a conta do OpenRouter |
 | `DIAS_RETENCAO_ANONIMAS` | Não | Dias que uma cápsula não salva fica no banco (padrão: `7`) |
-| `LIMITE_CAPSULAS_SALVAS` | Não | Máximo de cápsulas salvas por conta (padrão: `50`) |
+| `LIMITE_CAPSULAS_SALVAS` | Não | Máximo de cápsulas salvas por conta (padrão: `10`) |
 | `LIMITE_CHAT_HORA` | Não | Mensagens para o chatbot por rede por hora (padrão: `40`) |
 | `TRUST_PROXY` | Não | Quantos proxies existem na frente da API: `0` local, `1` atrás do proxy da hospedagem. Um valor alto demais permite forjar o IP e fugir do limite |
 | `JWT_SECRET` | Sim | Segredo (mín. 32 caracteres) que assina o token da sessão. Trocar derruba todos os logins |

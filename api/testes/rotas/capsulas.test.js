@@ -155,6 +155,15 @@ describe("salvar e Minhas cápsulas", () => {
     const quarta = await gerarCapsula(agente);
     expect((await chamar(agente, "post", `/api/capsulas/${quarta.id}/salvar`, {})).status).toBe(409);
   });
+
+  it("ataque: vários 'Salvar' ao mesmo tempo não passam do máximo", async () => {
+    const { agente, usuario } = await criarConta(app);
+    const geradas = [];
+    for (let i = 0; i < 5; i++) geradas.push(await gerarCapsula(agente));
+    const rs = await Promise.all(geradas.map((r) => chamar(agente, "post", `/api/capsulas/${r.id}/salvar`, {})));
+    expect(rs.every((r) => [200, 409].includes(r.status))).toBe(true);
+    expect(await prisma.capsula.count({ where: { usuarioId: usuario.id } })).toBeLessThanOrEqual(3);
+  });
 });
 
 describe("mudar o id na URL (IDOR)", () => {

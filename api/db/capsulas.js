@@ -43,7 +43,7 @@ export async function limparAnonimas(dias) {
 }
 
 // máximo de cápsulas salvas por conta (evita uma conta encher o banco); ajustável no .env
-export const LIMITE_CAPSULAS_SALVAS = Number(process.env.LIMITE_CAPSULAS_SALVAS) || 50;
+export const LIMITE_CAPSULAS_SALVAS = Number(process.env.LIMITE_CAPSULAS_SALVAS) || 10;
 
 // liga uma cápsula anônima à conta da pessoa. Só vale para cápsula ainda não salva e
 // gerada há menos de 24 h, a partir da mesma rede (ipHash) de quem está salvando. Devolve "salva", "ja-salva" (já era desta pessoa),
@@ -54,14 +54,20 @@ export async function salvarNaConta(capsulaId, usuarioId, nome, ipHash) {
   if (existente?.usuarioId === usuarioId) return "ja-salva";
   if (!existente) return "nao-encontrada";
 
-  const salvas = await prisma.capsula.count({ where: { usuarioId } });
-  if (salvas >= LIMITE_CAPSULAS_SALVAS) return "limite";
+  if ((await prisma.capsula.count({ where: { usuarioId } })) >= LIMITE_CAPSULAS_SALVAS) return "limite";
 
   const { count } = await prisma.capsula.updateMany({
     where: { id: capsulaId, usuarioId: null, ipHash, criadoEm: { gte: new Date(Date.now() - DIA_MS) } },
     data: { usuarioId, salvaEm: new Date(), nome: nome ?? null }
   });
   if (count === 0) return "nao-encontrada";
+
+  // confere de novo depois de salvar: vários "Salvar" disparados ao mesmo tempo passariam todos
+  // pela conferência de cima. Se passou do limite, esta volta a ser anônima.
+  if ((await prisma.capsula.count({ where: { usuarioId } })) > LIMITE_CAPSULAS_SALVAS) {
+    await prisma.capsula.updateMany({ where: { id: capsulaId, usuarioId }, data: { usuarioId: null, salvaEm: null, nome: null } });
+    return "limite";
+  }
 
   // a faixa respondida nesta cápsula vira a do perfil (vem preenchida no próximo questionário)
   const { faixaEtaria } = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { faixaEtaria: true } });
