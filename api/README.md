@@ -7,7 +7,7 @@ Projeto desenvolvido para a disciplina de Projeto de Desenvolvimento 2 (Análise
 ## Como funciona
 
 1. O front-end envia o perfil para `POST /api/capsula/gerar`. A faixa etária é a primeira pergunta do questionário: a IA usa para ajustar modelagens e propostas, mas o estilo declarado tem prioridade. Para quem está logado, a faixa fica no perfil e vem preenchida na próxima vez.
-2. Antes de gerar, a API confere o **limite de gerações por IP** (padrão: 5 por hora e 20 por dia). Passou do limite, a resposta é `429` com o tempo de espera.
+2. Antes de gerar, a API confere o **limite de gerações por rede** (o IP; no IPv6, o bloco /64; padrão: 5 por hora e 20 por dia). Passou do limite, a resposta é `429` com o tempo de espera. Além disso, toda chamada à IA passa por um **teto diário somando todo mundo** (`LIMITE_IA_DIA`): passou dele, a cápsula sai pelas regras e o chat usa as palavras-chave.
 3. A API monta um prompt com o perfil e o catálogo de peças e consulta um modelo de linguagem pelo [OpenRouter](https://openrouter.ai).
 4. A resposta da IA é validada: só são aceitos ids que existem no catálogo.
 5. O motor de regras (`capsula.js`) monta a cápsula final. A escolha da IA ganha um bônus, mas a cápsula sempre respeita as regras de composição, variedade e combinação de cores.
@@ -66,11 +66,12 @@ No dia a dia, basta o Docker estar ligado e rodar `npm run dev`.
 | `DATABASE_URL` | Sim | Endereço do PostgreSQL usado pela API. Local: `postgresql://capsula:capsula@localhost:5433/capsula?schema=public`. No Neon (Vercel), use a URL com pooler (`-pooler` no endereço), que aguenta muitas conexões curtas |
 | `DIRECT_URL` | Não | Conexão direta com o banco, usada só pelo Prisma CLI (`db:migrate`, `db:deploy`, `db:studio`) e pelo seed. No Neon, é a URL sem `-pooler`. Vazia: usa `DATABASE_URL` |
 | `IP_SALT` | Sim | Segredo aleatório (mín. 32 caracteres) usado no hash do IP. Não compartilhe |
-| `LIMITE_GERACAO_HORA` | Não | Gerações por IP por hora (padrão: `5`) |
-| `LIMITE_GERACAO_DIA` | Não | Gerações por IP por dia (padrão: `20`) |
+| `LIMITE_GERACAO_HORA` | Não | Gerações por rede por hora (padrão: `5`) |
+| `LIMITE_GERACAO_DIA` | Não | Gerações por rede por dia (padrão: `20`) |
+| `LIMITE_IA_DIA` | Não | Chamadas à IA por dia, somando todas as pessoas (padrão: `1000`). Protege a conta do OpenRouter |
 | `DIAS_RETENCAO_ANONIMAS` | Não | Dias que uma cápsula não salva fica no banco (padrão: `7`) |
 | `LIMITE_CAPSULAS_SALVAS` | Não | Máximo de cápsulas salvas por conta (padrão: `50`) |
-| `LIMITE_CHAT_HORA` | Não | Mensagens para o chatbot por IP por hora (padrão: `40`) |
+| `LIMITE_CHAT_HORA` | Não | Mensagens para o chatbot por rede por hora (padrão: `40`) |
 | `TRUST_PROXY` | Não | Quantos proxies existem na frente da API: `0` local, `1` atrás do proxy da hospedagem. Um valor alto demais permite forjar o IP e fugir do limite |
 | `JWT_SECRET` | Sim | Segredo (mín. 32 caracteres) que assina o token da sessão. Trocar derruba todos os logins |
 | `EMAIL_HASH_KEY` | Sim | Segredo (mín. 32 caracteres) do hash do e-mail usado no login. **Não troque depois de ter contas** |
@@ -90,7 +91,7 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 |---|---|---|
 | `POST /api/capsula/gerar` | Não | Gera uma cápsula (detalhes abaixo) |
 | `POST /api/auth/cadastro` | Não | `nome`, `email`, `telefone` (opcional), `senha` → `202` com a mesma mensagem sempre ("enviamos um link"); a conta só entra depois da confirmação |
-| `POST /api/auth/confirmar-email` | Não | `token` (do link do e-mail) → confirma o cadastro ou a troca de e-mail e já entra; `capsulaSalva` é a cápsula que a pessoa tinha clicado em Salvar antes do cadastro (o cadastro aceita `capsulaPendente`), salva agora mesmo se o link for aberto em outro aparelho |
+| `POST /api/auth/confirmar-email` | Não | `token` (do link do e-mail) e, no cadastro, `senha` (a escolhida no cadastro; sem ela a resposta é `{ precisaSenha: true }`) → confirma o cadastro ou a troca de e-mail e já entra; `capsulaSalva` é a cápsula que a pessoa tinha clicado em Salvar antes do cadastro (o cadastro aceita `capsulaPendente`), salva agora mesmo se o link for aberto em outro aparelho |
 | `POST /api/auth/login` | Não | `email`, `senha` → entra |
 | `POST /api/auth/logout` | Não | Sai (apaga o cookie) |
 | `GET /api/auth/eu` | Não | `{ usuario }` da pessoa logada, ou `{ usuario: null }` |
@@ -114,7 +115,7 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 | `POST /api/capsulas/:id/ajustes` | Dona* | `acao`, `trocas: [{ sai, entra }]` → aplica a mudança confirmada |
 | `POST /api/capsulas/:id/ajustes/desfazer` | Dona* | Desfaz a última mudança (de novo, desfaz a anterior) |
 
-\* Cápsula salva: só a dona logada. Cápsula recém-gerada (ainda não salva): quem a gerou, pelo mesmo IP, por até 24 h. Os outros recebem `404`.
+\* Cápsula salva: só a dona logada. Cápsula recém-gerada (ainda não salva): quem a gerou, pela mesma rede (IP ou /64), por até 24 h. Os outros recebem `404`.
 
 Todas as requisições que enviam dados (`POST`, `PATCH`, `DELETE`) precisam do cabeçalho `Content-Type: application/json`, mesmo sem corpo (mande `{}`); sem ele, a resposta é `415`.
 
@@ -125,9 +126,10 @@ Todas as requisições que enviam dados (`POST`, `PATCH`, `DELETE`) precisam do 
 - **Senha:** bcrypt (custo 12), de 8 a 72 caracteres.
 - **E-mail e telefone (RNF005):** o e-mail é guardado como HMAC-SHA256 (`emailHash`, usado no login) e cifrado com AES-256-GCM (`emailCifrado`, para exibir na conta). O telefone é guardado só cifrado.
 - **Esqueci a senha:** link com token aleatório de uso único, válido por 30 min. O banco guarda só o hash do token. Pedir um link novo invalida o anterior.
-- **Confirmação de e-mail:** o cadastro cria a conta sem poder entrar (`emailConfirmadoEm` nulo) e envia um link de uso único, válido por 2 h (tabela `tokens_confirmacao`, só o hash). Se o e-mail já tem conta confirmada, nada muda nela e a dona recebe um aviso no lugar do link; se havia um cadastro nunca confirmado, os dados são trocados e vai um link novo. Cadastros nunca confirmados são apagados depois de 24 h (na limpeza diária). Abrir o link de "esqueci a senha" também confirma o e-mail.
+- **Confirmação de e-mail:** o cadastro cria a conta sem poder entrar (`emailConfirmadoEm` nulo) e envia um link de uso único, válido por 2 h (tabela `tokens_confirmacao`, só o hash). Se o e-mail já tem conta confirmada, nada muda nela e a dona recebe um aviso no lugar do link; se havia um cadastro nunca confirmado, os dados são trocados e vai um link novo. O link do cadastro só ativa a conta junto com a senha escolhida no cadastro: sem isso, quem soubesse o e-mail de outra pessoa podia se cadastrar de novo com ele antes do clique e ficar com a conta. A rota responde na hora (o cadastro e o e-mail acontecem em segundo plano), então nem o tempo da resposta revela quem tem conta. O nome só aceita letras (ele aparece nos e-mails; um nome como "www.golpe.com" viraria phishing com o nosso remetente). Cadastros nunca confirmados são apagados depois de 24 h (na limpeza diária). Abrir o link de "esqueci a senha" também confirma o e-mail.
 - **Mensagens (ninguém descobre quem tem conta):** o login responde sempre "E-mail ou senha incorretos…" (e-mail inexistente, conta não confirmada ou senha errada, com o mesmo tempo de resposta); o cadastro e o "esqueci a senha" respondem sempre a mesma mensagem; trocar o e-mail na conta para um e-mail de outra conta responde igual (só não envia o link).
-- **Limites por IP** (contados no banco, tabela `limites_tentativas`, para valerem em todas as instâncias da Vercel): login 10 tentativas erradas a cada 15 min (as rotas de trocar senha e excluir conta entram na mesma conta), cadastro 5 por hora, esqueci a senha 3 por hora. Passou do limite: `429` com `tenteNovamenteEmSegundos`.
+- **Limites por rede** (IP; no IPv6, o bloco /64, porque cada casa recebe milhões de endereços), contados no banco (tabela `limites_tentativas`, para valerem em todas as instâncias da Vercel) com uma instrução só (`INSERT ... ON CONFLICT ... RETURNING`), para que pedidos disparados ao mesmo tempo não passem juntos: login 10 tentativas erradas a cada 15 min (as rotas de trocar senha e excluir conta entram na mesma conta), links dos e-mails 20 falhas a cada 15 min, cadastro 5 por hora, esqueci a senha 3 por hora. Passou do limite: `429` com `tenteNovamenteEmSegundos`.
+- **E-mails para o mesmo endereço:** no máximo 3 por hora de cada tipo (cadastro, esqueci a senha, troca de e-mail), venham de quantas redes vierem. Passou disso, o e-mail não sai e a resposta é a mesma de sempre.
 - **Erros de validação** voltam com `400` e uma mensagem por campo:
 
 ```json
@@ -243,7 +245,7 @@ Só esses valores são aceitos (`opcoes.js`, até 2 estilos); qualquer outro tex
 | Status | Quando |
 |---|---|
 | 400 | Campo obrigatório ausente ou com formato inválido |
-| 429 | Limite de gerações do IP atingido. Traz o cabeçalho `Retry-After` e o campo `tenteNovamenteEmSegundos` |
+| 429 | Limite de gerações da rede atingido. Traz o cabeçalho `Retry-After` e o campo `tenteNovamenteEmSegundos` |
 | 503 | Banco indisponível na hora de conferir o limite |
 | 500 | Erro interno do servidor |
 
@@ -387,10 +389,10 @@ npm run test:cobertura                # + relatório de cobertura (abra cobertur
 
 | Pasta | O que testa |
 |---|---|
-| `testes/unidade/` | Funções sem banco: motor da cápsula, chatbot (interpretação, conferência do pedido da IA, validação de ajustes e, em `chat-cenarios.test.js`, cada caminho da escolha de peças com um catálogo pequeno e controlado), IA (prompt, rodízio de modelos, `textoSeguro`), esquemas do Zod, criptografia, e-mails, faixas, gêneros, tons e configuração (a API não sobe sem os segredos; limite de gerações com o banco fora do ar e com pedidos ao mesmo tempo) |
+| `testes/unidade/` | Funções sem banco: motor da cápsula, chatbot (interpretação, conferência do pedido da IA, validação de ajustes e, em `chat-cenarios.test.js`, cada caminho da escolha de peças com um catálogo pequeno e controlado), IA (prompt, rodízio de modelos, `textoSeguro`), esquemas do Zod, criptografia, e-mails, faixas, gêneros, tons e configuração (a API não sobe sem os segredos; limites com o banco fora do ar) |
 | `testes/rotas/` | Rotas com o banco: cadastro com confirmação por e-mail, login e limites, esqueci a senha, conta (troca de e-mail e de senha pelo e-mail), geração, Minhas cápsulas, compartilhamento por link, chatbot, limpeza e falhas (e-mail que não sai, duas abas mexendo na mesma cápsula, links usados fora de ordem) |
 
-Testes de segurança incluídos: mudar o id na URL (IDOR), link compartilhado sem dados da dona, nenhuma resposta revela quem tem conta, links de uso único e com prazo, limites de tentativa, injeção de prompt (geração e chatbot), campos extras ignorados (`admin: true`), escrita só em JSON (CSRF), rotas inexistentes (`/api/admin`) e cabeçalhos de segurança.
+Testes de segurança incluídos (vários vieram do pentest de 01/12): pedidos ao mesmo tempo contra os limites, IPv6 trocando de endereço, cadastro de novo com o e-mail de outra pessoa, nome com link, muitos e-mails para o mesmo endereço, teto diário da IA, histórico do chat forjado, mudar o id na URL (IDOR), link compartilhado sem dados da dona, nenhuma resposta revela quem tem conta, links de uso único e com prazo, limites de tentativa, injeção de prompt (geração e chatbot), campos extras ignorados (`admin: true`), escrita só em JSON (CSRF), rotas inexistentes (`/api/admin`) e cabeçalhos de segurança.
 
 ## Estrutura
 
@@ -405,6 +407,7 @@ api/
 ├── tons.js                   # tons das peças (pastel, terroso, neutro, vibrante, escuro)
 ├── faixas.js                 # faixas etárias aceitas no questionário
 ├── generos.js                # respostas de gênero e quais peças servem para cada uma
+├── config.js                 # FRONT_URL e PRODUCAO (usados em vários arquivos)
 ├── email.js                  # envio de e-mail (confirmação, troca de e-mail/senha, redefinição)
 ├── routes/
 │   ├── auth.js               # cadastro, login, logout, eu, esqueci/redefinir senha
@@ -415,15 +418,15 @@ api/
 ├── db/
 │   ├── prisma.js             # conexão única com o banco
 │   ├── pecas.js              # leitura do catálogo
-│   ├── capsulas.js           # gerações, contagem por IP, cápsulas salvas, links e limpeza
+│   ├── capsulas.js           # gerações, cápsulas salvas e links de compartilhamento
+│   ├── limpeza.js            # limpeza diária dos dados vencidos (LGPD)
 │   ├── ajustes.js            # mudanças do chatbot, peças vistas e desfazer
 │   ├── usuarios.js           # contas, senhas e links de redefinição
-│   └── cripto.js             # hash do IP e do e-mail, cifra AES-256-GCM
+│   └── cripto.js             # hash da rede (IP ou /64) e do e-mail, cifra AES-256-GCM
 ├── middlewares/
-│   ├── limiteGeracao.js      # limite de gerações por IP
-│   ├── limites.js            # limites (no banco) de login, cadastro, esqueci a senha, chat e link público
+│   ├── limites.js            # limites por rede (no banco), e-mails por endereço e teto diário da IA
 │   ├── sessao.js             # cookie de sessão (JWT) e exigirLogin
-│   ├── validar.js            # aplica os esquemas do Zod
+│   ├── validar.js            # aplica os esquemas do Zod e confere o :id da cápsula
 │   └── erros.js              # JSON obrigatório, 404 e tratador de erros
 ├── prisma/
 │   ├── schema.prisma         # tabelas
@@ -486,7 +489,7 @@ São dois projetos na Vercel: a API (este repositório, pasta `api`) e o front (
 ## Limitações conhecidas e próximos passos
 
 - O catálogo masculino ainda é menor que o feminino; com o motor só de regras (sem a IA), perfis parecidos recebem cápsulas parecidas.
-- O limite de gerações é só por IP e os valores atuais são provisórios. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
+- O limite de gerações é por rede (IP ou /64) e os valores atuais são provisórios; o teto diário da IA (`LIMITE_IA_DIA`) protege a conta do OpenRouter mesmo contra muitas redes. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
 - Ainda não há testes automatizados (meta do projeto: cobertura acima de 80%).
 - Quem recebe um link ainda não pode salvar uma cópia da cápsula na própria conta.
