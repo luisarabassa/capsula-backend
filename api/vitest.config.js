@@ -24,7 +24,7 @@ export default defineConfig({
       exclude: ["server.js", "vitest.config.js", "testes/**", "scripts/**", "prisma/**"],
       reporter: ["text", "html", "json-summary"],
       reportsDirectory: "cobertura",
-      thresholds: { lines: 80, statements: 80, functions: 80, branches: 70 }
+      thresholds: { lines: 90, statements: 90, functions: 90, branches: 80 }
     }
   }
 });

@@ -383,12 +383,12 @@ npm run test:cobertura                # + relatório de cobertura (abra cobertur
 - **Variáveis:** os testes não usam o `.env` (`testes/config.js` define tudo, com segredos falsos).
 - **IA e e-mail sempre simulados** (`testes/setup.js`): nenhuma chamada ao OpenRouter e nenhum e-mail de verdade. Os testes leem os links de confirmação dos e-mails simulados.
 - **Redes diferentes:** os testes mandam o cabeçalho `X-Forwarded-For` (o app confia em 1 proxy nos testes) para simular pessoas em redes diferentes.
-- **Cobertura mínima:** 80% de linhas, comandos e funções (70% de ramificações); abaixo disso, `npm run test:cobertura` falha. `server.js` fica de fora (só abre a porta).
+- **Cobertura mínima:** 90% de linhas, comandos e funções (80% de ramificações); abaixo disso, `npm run test:cobertura` falha. `server.js` fica de fora (só abre a porta).
 
 | Pasta | O que testa |
 |---|---|
-| `testes/unidade/` | Funções sem banco: motor da cápsula, chatbot (interpretação, conferência do pedido da IA, escolha de peças, validação de ajustes), IA (prompt, rodízio de modelos, `textoSeguro`), esquemas do Zod, criptografia, e-mails, faixas, gêneros e tons |
-| `testes/rotas/` | Rotas com o banco: cadastro com confirmação por e-mail, login e limites, esqueci a senha, conta (troca de e-mail e de senha pelo e-mail), geração, Minhas cápsulas, compartilhamento por link, chatbot e limpeza |
+| `testes/unidade/` | Funções sem banco: motor da cápsula, chatbot (interpretação, conferência do pedido da IA, validação de ajustes e, em `chat-cenarios.test.js`, cada caminho da escolha de peças com um catálogo pequeno e controlado), IA (prompt, rodízio de modelos, `textoSeguro`), esquemas do Zod, criptografia, e-mails, faixas, gêneros, tons e configuração (a API não sobe sem os segredos; limite de gerações com o banco fora do ar e com pedidos ao mesmo tempo) |
+| `testes/rotas/` | Rotas com o banco: cadastro com confirmação por e-mail, login e limites, esqueci a senha, conta (troca de e-mail e de senha pelo e-mail), geração, Minhas cápsulas, compartilhamento por link, chatbot, limpeza e falhas (e-mail que não sai, duas abas mexendo na mesma cápsula, links usados fora de ordem) |
 
 Testes de segurança incluídos: mudar o id na URL (IDOR), link compartilhado sem dados da dona, nenhuma resposta revela quem tem conta, links de uso único e com prazo, limites de tentativa, injeção de prompt (geração e chatbot), campos extras ignorados (`admin: true`), escrita só em JSON (CSRF), rotas inexistentes (`/api/admin`) e cabeçalhos de segurança.
 
