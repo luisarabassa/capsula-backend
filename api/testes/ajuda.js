@@ -122,13 +122,25 @@ export async function gerarCapsula(agente, perfil = PERFIL, rede = REDE_A) {
   return res.body;
 }
 
-// cria a conta pelo caminho de verdade (cadastro + link do e-mail) e deixa o agente logado
+// cadastro: a rota responde na hora e o cadastro e o e-mail acontecem em segundo plano.
+// Devolve a resposta e o e-mail que chegou (confirmação ou aviso de conta existente; undefined se nenhum).
+export async function cadastrar(dados, rede = REDE_A, agente = request(globalThis.__appTestes), ms = 10000) {
+  const para = String(dados.email).trim().toLowerCase();
+  const doEndereco = () => enviados.filter((e) => e.para === para);
+  const antes = doEndereco().length;
+  const res = await chamar(agente, "post", "/api/auth/cadastro", dados, rede);
+  const limite = Date.now() + (res.status === 202 ? ms : 0);
+  while (doEndereco().length === antes && Date.now() < limite) await new Promise((r) => setTimeout(r, 10));
+  const email = doEndereco()[antes];
+  return { res, email, token: email?.link ? tokenDoLink(email.link) : undefined };
+}
+
+// cria a conta pelo caminho de verdade (cadastro + link do e-mail + senha) e deixa o agente logado
 export async function criarConta(app, { nome = "Ana Teste", email = "ana@teste.com", senha = "senha-boa-123" } = {}, rede = REDE_A) {
   const agente = request.agent(app);
-  const cadastro = await chamar(agente, "post", "/api/auth/cadastro", { nome, email, senha }, rede);
+  const { res: cadastro, token } = await cadastrar({ nome, email, senha }, rede, agente);
   expect(cadastro.status).toBe(202);
-  const token = tokenDoLink(ultimoEmail("confirmacao").link);
-  const confirmado = await chamar(agente, "post", "/api/auth/confirmar-email", { token }, rede);
+  const confirmado = await chamar(agente, "post", "/api/auth/confirmar-email", { token, senha }, rede);
   expect(confirmado.status).toBe(200);
   return { agente, usuario: confirmado.body.usuario, email, senha };
 }

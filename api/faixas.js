@@ -17,7 +17,3 @@ const FAIXAS_35_MAIS = ["35a44", "45a54", "55a64", "65mais"];
 export function faixa35Mais(valor) {
   return FAIXAS_35_MAIS.includes(valor);
 }
-
-export function faixaValida(valor) {
-  return typeof valor === "string" && Object.hasOwn(FAIXAS_ETARIAS, valor);
-}

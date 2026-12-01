@@ -6,13 +6,13 @@
 import { randomUUID } from "node:crypto";
 import jwt from "jsonwebtoken";
 import { prisma } from "../db/prisma.js";
+import { PRODUCAO } from "../config.js";
 import { segredoObrigatorio } from "../db/cripto.js";
 import { buscarPorId } from "../db/usuarios.js";
 
 const JWT_SECRET = segredoObrigatorio("JWT_SECRET");
 const NOME_COOKIE = "sessao";
 const VALIDADE_S = 7 * 24 * 60 * 60;
-const PRODUCAO = process.env.NODE_ENV === "production";
 
 const opcoesCookie = {
   httpOnly: true,

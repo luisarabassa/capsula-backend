@@ -4,6 +4,9 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
+import { FRONT_URL } from "./config.js";
+import { definirGuardaIA } from "./ia.js";
+import { reservarChamadaIA } from "./middlewares/limites.js";
 import { lerSessao } from "./middlewares/sessao.js";
 import { exigirJson, rotaNaoEncontrada, tratarErros } from "./middlewares/erros.js";
 import { rotasAuth } from "./routes/auth.js";
@@ -11,12 +14,12 @@ import { rotasConta } from "./routes/conta.js";
 import { rotasCapsulas } from "./routes/capsulas.js";
 import { rotasChat } from "./routes/chat.js";
 
-// endereço do front: único site que pode chamar a API com o cookie de sessão
-const FRONT_URL = process.env.FRONT_URL || "http://localhost:5173";
-
 // recebe o catálogo já carregado do banco (ver server.js)
 export function criarApp(catalogo) {
   const app = express();
+
+  // cada chamada à IA passa pelo teto do dia (LIMITE_IA_DIA), somando todas as pessoas
+  definirGuardaIA(reservarChamadaIA);
 
   // quantos proxies existem na frente do servidor (0 no seu computador, 1 no staging atrás
   // do proxy da hospedagem). Com o valor certo, req.ip é o IP real do usuário; com um valor

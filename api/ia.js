@@ -2,6 +2,7 @@
 import { TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques, cotasDo, limitesJeans, minimoMasculinas, categoriasDaVaga } from "./capsula.js";
 import { FAIXAS_ETARIAS, faixa35Mais } from "./faixas.js";
 import { GENEROS, pecasDoGenero } from "./generos.js";
+import { FRONT_URL } from "./config.js";
 
 const API_KEY = process.env.OPENROUTER_API_KEY;
 
@@ -143,14 +144,23 @@ FORMATO DE RESPOSTA (JSON puro):
 {"itens": ["id1", "id2", "id3"], "explicacao": "breve explicação de 2 a 3 frases sobre a lógica da escolha"}`;
 }
 
+// roda antes de cada chamada ao OpenRouter e lança erro se a chamada não puder acontecer
+// (o app liga aqui o teto diário de chamadas, ver reservarChamadaIA em middlewares/limites.js).
+// O erro conta como falha da IA: a geração usa as regras e o chat, as palavras-chave.
+let guardaIA = async () => {};
+export function definirGuardaIA(funcao) {
+  guardaIA = funcao;
+}
+
 // uma chamada ao OpenRouter. Lança erro se algo vier fora do esperado.
 async function consultarLLM(prompt, modelo, timeoutMs, { temperatura = 0.6, maxTokens = MAX_TOKENS } = {}) {
+  await guardaIA();
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${API_KEY}`,
       "Content-Type": "application/json",
-      "HTTP-Referer": "http://localhost:3000",
+      "HTTP-Referer": FRONT_URL,
       "X-OpenRouter-Title": "Projeto FIA ADS - Capsula"
     },
     body: JSON.stringify({

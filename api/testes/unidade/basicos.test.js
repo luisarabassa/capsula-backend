@@ -1,17 +1,13 @@
 // Módulos pequenos: faixas etárias, gêneros, tons e opções do questionário
 import { describe, it, expect } from "vitest";
-import { FAIXAS_ETARIAS, faixa35Mais, faixaValida } from "../../faixas.js";
-import { GENEROS, generoValido, pecasDoGenero } from "../../generos.js";
+import { FAIXAS_ETARIAS, faixa35Mais } from "../../faixas.js";
+import { GENEROS, pecasDoGenero } from "../../generos.js";
 import { TONS, tomValido, sugerirTons } from "../../tons.js";
-import { ESTILOS, CONTEXTOS, PALETAS, PRIORIDADES, MAX_ESTILOS } from "../../opcoes.js";
+import { ESTILOS, CONTEXTOS, PALETAS, PRIORIDADES, MAX_ESTILOS, MAX_PRIORIDADES } from "../../opcoes.js";
 
 describe("faixas etárias", () => {
   it("só aceita as faixas do questionário (18+)", () => {
     expect(Object.keys(FAIXAS_ETARIAS)).toEqual(["18a24", "25a34", "35a44", "45a54", "55a64", "65mais"]);
-    expect(faixaValida("25a34")).toBe(true);
-    expect(faixaValida("12a17")).toBe(false);
-    expect(faixaValida(25)).toBe(false);
-    expect(faixaValida("toString")).toBe(false);
   });
 
   it("marca quem tem 35 anos ou mais", () => {
@@ -29,11 +25,8 @@ describe("gêneros", () => {
     { id: "d" } // peça antiga sem gênero conta como feminina
   ];
 
-  it("valida a resposta de identidade", () => {
+  it("tem as três respostas de identidade", () => {
     expect(Object.keys(GENEROS)).toEqual(["mulher", "homem", "nao-binario"]);
-    expect(generoValido("homem")).toBe(true);
-    expect(generoValido("admin")).toBe(false);
-    expect(generoValido(null)).toBe(false);
   });
 
   it("filtra as peças de cada identidade", () => {
@@ -67,5 +60,6 @@ describe("opções do questionário", () => {
     expect(PALETAS).toEqual(["neutra", "contraste", "colorida"]);
     expect(PRIORIDADES).toEqual(["qualiDurab", "versatCusto", "identif"]);
     expect(MAX_ESTILOS).toBe(2);
+    expect(MAX_PRIORIDADES).toBe(2);
   });
 });

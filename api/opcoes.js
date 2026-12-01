@@ -5,5 +5,6 @@ export const CONTEXTOS = ["trabalho", "faculdade", "restaurantes", "shopping", "
 export const PALETAS = ["neutra", "contraste", "colorida"];
 export const PRIORIDADES = ["qualiDurab", "versatCusto", "identif"];
 
-// quantas opções a pessoa pode marcar em cada pergunta
+// quantas opções a pessoa pode marcar em cada pergunta (iguais às do front)
 export const MAX_ESTILOS = 2;
+export const MAX_PRIORIDADES = 2;

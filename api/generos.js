@@ -15,10 +15,6 @@ const GENEROS_DAS_PECAS = {
 
 export const GENEROS_PECA = ["feminino", "masculino", "unissex"];
 
-export function generoValido(valor) {
-  return typeof valor === "string" && Object.hasOwn(GENEROS, valor);
-}
-
 // só as peças que podem entrar na cápsula de quem se identifica assim
 export function pecasDoGenero(catalogo, genero) {
   const aceitos = GENEROS_DAS_PECAS[genero] ?? GENEROS_PECA;

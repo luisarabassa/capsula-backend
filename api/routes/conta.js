@@ -1,16 +1,14 @@
 // /api/conta: editar perfil, trocar senha e excluir a conta (todas exigem login)
 import { Router } from "express";
+import { FRONT_URL } from "../config.js";
 import { validar } from "../middlewares/validar.js";
 import { exigirLogin, encerrarSessao } from "../middlewares/sessao.js";
-import { limiteLogin } from "../middlewares/limites.js";
+import { limiteLogin, podeEnviarEmail } from "../middlewares/limites.js";
 import * as esquemas from "./esquemas.js";
 import {
   atualizarPerfil, pedirTrocaDeEmail, pedirTrocaDeSenha, excluirUsuario, senhaConfere, paraPublico
 } from "../db/usuarios.js";
-import { enviarLinkTrocaEmail, enviarLinkTrocaSenha } from "../email.js";
-import { waitUntil } from "@vercel/functions";
-
-const FRONT_URL = process.env.FRONT_URL || "http://localhost:5173";
+import { enviarEmSegundoPlano, enviarLinkTrocaEmail, enviarLinkTrocaSenha } from "../email.js";
 
 export const rotasConta = Router();
 rotasConta.use(exigirLogin);
@@ -38,11 +36,12 @@ rotasConta.patch("/", limiteLogin, validar(esquemas.editarPerfil), async (req, r
   let emailPendente = null;
   if (mudaEmail) {
     emailPendente = email;
-    const token = await pedirTrocaDeEmail(req.usuario, email);
+    // no máximo 3 por hora para o mesmo endereço (a conta não vira um jeito de mandar e-mail para outra pessoa)
+    const token = (await podeEnviarEmail("troca-email", email)) ? await pedirTrocaDeEmail(req.usuario, email) : null;
     if (token) {
-      waitUntil(
-        enviarLinkTrocaEmail({ para: email, nome: usuario.nome, link: `${FRONT_URL}/confirmar-email?token=${token}` })
-          .catch((erro) => console.error("[e-mail] falha ao enviar o link de troca de e-mail:", erro.message))
+      enviarEmSegundoPlano(
+        enviarLinkTrocaEmail({ para: email, nome: usuario.nome, link: `${FRONT_URL}/confirmar-email?token=${token}` }),
+        "o link de troca de e-mail"
       );
     }
   }
@@ -63,9 +62,9 @@ rotasConta.patch("/senha", limiteLogin, validar(esquemas.trocarSenha), async (re
   }
   const token = await pedirTrocaDeSenha(req.usuario, req.dados.novaSenha);
   const email = paraPublico(req.usuario).email;
-  waitUntil(
-    enviarLinkTrocaSenha({ para: email, nome: req.usuario.nome, link: `${FRONT_URL}/confirmar-senha?token=${token}` })
-      .catch((erro) => console.error("[e-mail] falha ao enviar o link de troca de senha:", erro.message))
+  enviarEmSegundoPlano(
+    enviarLinkTrocaSenha({ para: email, nome: req.usuario.nome, link: `${FRONT_URL}/confirmar-senha?token=${token}` }),
+    "o link de troca de senha"
   );
   res.json({ ok: true, mensagem: `Enviamos um link para ${email}. Sua senha só muda depois que você abrir esse link.` });
 });

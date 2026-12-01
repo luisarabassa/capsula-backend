@@ -2,10 +2,7 @@
 import "dotenv/config";
 import { prisma } from "./db/prisma.js";
 import { carregarCatalogo } from "./db/pecas.js";
-import { limparAnonimas } from "./db/capsulas.js";
-import { limparTokensVencidos } from "./db/usuarios.js";
-import { limparLimitesVencidos } from "./middlewares/limites.js";
-import { limparSessoesEncerradas } from "./middlewares/sessao.js";
+import { limparDadosVencidos, DIAS_RETENCAO_ANONIMAS } from "./db/limpeza.js";
 import { prepararCatalogo, verificarModelos, descreverModelos } from "./ia.js";
 import { criarApp } from "./app.js";
 
@@ -57,18 +54,12 @@ app.listen(PORT, (erro) => {
   agendarLimpeza();
 });
 
-// apaga as cápsulas anônimas antigas, os links vencidos, os cadastros nunca confirmados
-// e as contagens de tentativas antigas
-// ao subir e depois a cada 24 h (LGPD)
+// limpeza dos dados vencidos (db/limpeza.js) ao subir e depois a cada 24 h (LGPD)
 function agendarLimpeza() {
-  const dias = Number(process.env.DIAS_RETENCAO_ANONIMAS) || 7;
   const limpar = async () => {
     try {
-      const apagadas = await limparAnonimas(dias);
-      if (apagadas > 0) console.log(`[limpeza] ${apagadas} cápsula(s) anônima(s) com mais de ${dias} dias apagada(s).`);
-      await limparTokensVencidos();
-      await limparLimitesVencidos();
-      await limparSessoesEncerradas();
+      const apagadas = await limparDadosVencidos();
+      if (apagadas > 0) console.log(`[limpeza] ${apagadas} cápsula(s) anônima(s) com mais de ${DIAS_RETENCAO_ANONIMAS} dias apagada(s).`);
     } catch (erro) {
       console.error("[limpeza] falhou:", erro.message);
     }

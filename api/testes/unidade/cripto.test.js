@@ -1,7 +1,7 @@
 // Hash e cifra dos dados pessoais (RNF005 / LGPD)
 import { describe, it, expect } from "vitest";
 import {
-  hashIp, hashEmail, normalizarEmail, cifrar, decifrar, gerarTokenAleatorio, hashToken
+  hashIp, redeDoIp, hashEmail, normalizarEmail, cifrar, decifrar, gerarTokenAleatorio, hashToken
 } from "../../db/cripto.js";
 
 describe("cripto", () => {
@@ -12,6 +12,19 @@ describe("cripto", () => {
     expect(hashIp("203.0.113.10")).toBe(hash);
     expect(hashIp("203.0.113.11")).not.toBe(hash);
     expect(hashIp(undefined)).toBe(hashIp("desconhecido"));
+  });
+
+  it("IPv6: todos os endereços do mesmo bloco /64 contam como a mesma rede", () => {
+    expect(redeDoIp("2001:db8:abcd:12::1")).toBe("2001:db8:abcd:12::/64");
+    expect(redeDoIp("2001:0db8:abcd:0012:ffff:1:2:3")).toBe("2001:db8:abcd:12::/64");
+    expect(redeDoIp("2001:db8::1")).toBe("2001:db8:0:0::/64");
+    expect(redeDoIp("fe80::1%eth0")).toBe("fe80:0:0:0::/64");
+    expect(redeDoIp("::1")).toBe("0:0:0:0::/64");
+    expect(redeDoIp("::ffff:203.0.113.10")).toBe("203.0.113.10");
+    expect(redeDoIp("203.0.113.10")).toBe("203.0.113.10");
+    expect(redeDoIp(undefined)).toBe("desconhecido");
+    expect(hashIp("2001:db8:abcd:12::1")).toBe(hashIp("2001:db8:abcd:12::ffff"));
+    expect(hashIp("2001:db8:abcd:12::1")).not.toBe(hashIp("2001:db8:abcd:13::1"));
   });
 
   it("o e-mail é comparado sem espaços e sem diferença de maiúsculas", () => {

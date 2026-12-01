@@ -14,7 +14,7 @@ const HORAS_CONTA_NAO_CONFIRMADA = 24; // conta nunca confirmada é apagada depo
 // quando o e-mail não existe (assim não dá para descobrir quais e-mails têm conta)
 const HASH_FALSO = bcrypt.hashSync("senha-que-nao-existe", CUSTO_BCRYPT);
 
-export function gerarHashSenha(senha) {
+function gerarHashSenha(senha) {
   return bcrypt.hash(senha, CUSTO_BCRYPT);
 }
 
@@ -31,7 +31,7 @@ export function paraPublico(usuario) {
 }
 
 // e-mail já cadastrado: o Prisma lança P2002 por causa do @unique em emailHash
-export function emailDuplicado(erro) {
+function emailDuplicado(erro) {
   return erro?.code === "P2002";
 }
 
@@ -56,22 +56,20 @@ async function criarTokenConfirmacao(usuarioId, { novoEmail = null, capsulaId = 
   return token;
 }
 
-// Cadastro sem revelar se o e-mail já tem conta: a rota responde sempre a mesma coisa e
-// quem decide o que acontece é o e-mail que chega na caixa de entrada. Devolve:
+// Cadastro sem revelar se o e-mail já tem conta: a rota responde sempre a mesma coisa (antes
+// de chamar esta função) e quem decide o que acontece é o e-mail que chega na caixa de entrada. Devolve:
 // - { tipo: "nova", usuario, token }: conta criada, ainda sem poder entrar (falta o link);
 // - { tipo: "pendente", usuario, token }: já havia cadastro nunca confirmado com este e-mail;
 //   os dados são trocados pelos novos e um link novo é enviado (quem confirma é a dona do e-mail);
 // - { tipo: "existente", usuario }: a conta já existe e está confirmada; nada muda nela.
-// O hash da senha é calculado nos três casos, para a resposta demorar o mesmo tempo.
 // capsulaPendente: a cápsula que a pessoa queria salvar; só vai para o link se puder ser salva
 // por quem está cadastrando (ipHash = rede de quem gerou). Se não puder, é ignorada em silêncio.
 export async function registrarCadastro({ nome, email, telefone, senha, capsulaPendente }, ipHash) {
-  const senhaHash = await gerarHashSenha(senha);
   const emailHash = hashEmail(email);
-  const dados = { nome, telefoneCifrado: telefone ? cifrar(telefone) : null, senhaHash };
-
   const existente = await prisma.usuario.findUnique({ where: { emailHash } });
   if (existente?.emailConfirmadoEm) return { tipo: "existente", usuario: existente };
+
+  const dados = { nome, telefoneCifrado: telefone ? cifrar(telefone) : null, senhaHash: await gerarHashSenha(senha) };
 
   let usuario;
   let tipo;
@@ -95,11 +93,28 @@ export async function registrarCadastro({ nome, email, telefone, senha, capsulaP
 }
 
 // usa o link de confirmação (uma vez só). No cadastro, libera a conta; na troca de e-mail,
-// grava o e-mail novo. Devolve { usuario, capsulaId, emailAntigo } (capsulaId: cápsula a
-// salvar, do cadastro; emailAntigo: na troca de e-mail) ou null (link inválido, vencido, ou o e-mail novo foi usado por outra conta).
-export async function confirmarEmailComToken(token) {
-  const registro = await prisma.tokenConfirmacao.findUnique({ where: { tokenHash: hashToken(token) } });
+// grava o e-mail novo. Devolve:
+// - { usuario, capsulaId, emailAntigo } (capsulaId: cápsula a salvar, do cadastro;
+//   emailAntigo: na troca de e-mail);
+// - { precisaSenha: true } ou { senhaErrada: true }: link de cadastro sem a senha certa
+//   (o link continua valendo);
+// - null: link inválido, vencido, ou o e-mail novo foi usado por outra conta.
+//
+// No cadastro, o link sozinho não basta: é preciso digitar a senha escolhida no cadastro.
+// Sem isso, alguém que soubesse o e-mail de outra pessoa podia se cadastrar com ele logo depois
+// dela (o cadastro pendente fica com os dados do último pedido) e, quando a dona abrisse o link,
+// a conta nascia com a senha de quem atacou (testado em 01/12).
+export async function confirmarEmailComToken(token, senha) {
+  const registro = await prisma.tokenConfirmacao.findUnique({
+    where: { tokenHash: hashToken(token) },
+    include: { usuario: { select: { senhaHash: true, emailCifrado: true } } }
+  });
   if (!registro || registro.expiraEm < new Date()) return null;
+  const ehCadastro = !registro.novoEmailHash;
+  if (ehCadastro) {
+    if (!senha) return { precisaSenha: true };
+    if (!(await bcrypt.compare(senha, registro.usuario.senhaHash))) return { senhaErrada: true };
+  }
 
   // apaga antes de usar: se duas requisições chegarem juntas, só uma passa
   const { count } = await prisma.tokenConfirmacao.deleteMany({ where: { id: registro.id } });
@@ -108,9 +123,8 @@ export async function confirmarEmailComToken(token) {
   const data = { emailConfirmadoEm: new Date() };
   // na troca de e-mail, o endereço antigo recebe um aviso de que a troca aconteceu
   let emailAntigo = null;
-  if (registro.novoEmailHash) {
-    const antes = await prisma.usuario.findUnique({ where: { id: registro.usuarioId }, select: { emailCifrado: true } });
-    emailAntigo = antes ? decifrar(antes.emailCifrado) : null;
+  if (!ehCadastro) {
+    emailAntigo = decifrar(registro.usuario.emailCifrado);
     data.emailHash = registro.novoEmailHash;
     data.emailCifrado = registro.novoEmailCifrado;
   }
@@ -165,10 +179,6 @@ export function definirFaixaEtaria(id, faixaEtaria) {
 
 // troca a senha e soma 1 na versão da sessão: todos os tokens antigos deixam de valer.
 // Os links de redefinição pendentes também são apagados.
-export async function trocarSenha(id, novaSenha) {
-  return gravarSenhaHash(id, await gerarHashSenha(novaSenha));
-}
-
 async function gravarSenhaHash(id, senhaHash) {
   const [usuario] = await prisma.$transaction([
     prisma.usuario.update({
@@ -221,7 +231,7 @@ export async function redefinirSenhaComToken(token, novaSenha) {
   });
   if (count === 0) return false;
 
-  await trocarSenha(registro.usuarioId, novaSenha);
+  await gravarSenhaHash(registro.usuarioId, await gerarHashSenha(novaSenha));
   // o link chegou no e-mail e foi aberto: isso também confirma o e-mail de uma conta pendente
   await prisma.usuario.updateMany({ where: { id: registro.usuarioId, emailConfirmadoEm: null }, data: { emailConfirmadoEm: new Date() } });
   return true;

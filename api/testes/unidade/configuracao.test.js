@@ -15,7 +15,7 @@ function impedirSaida() {
 
 afterEach(() => {
   vi.unstubAllEnvs();
-  vi.doUnmock("../../db/capsulas.js");
+  vi.doUnmock("../../db/prisma.js");
   vi.resetModules();
 });
 
@@ -59,28 +59,22 @@ describe("configuração obrigatória (.env)", () => {
   });
 });
 
-describe("limite de gerações (middleware)", () => {
-  function resposta() {
-    const ouvintes = {};
-    const res = {
-      cabecalhos: {},
-      set: vi.fn((k, v) => { res.cabecalhos[k] = v; }),
-      status: vi.fn(() => res),
-      json: vi.fn(() => res),
-      on: vi.fn((evento, cb) => { ouvintes[evento] = cb; }),
-      fechar: () => ouvintes.close?.()
-    };
-    return res;
-  }
-
-  async function middlewareCom(contagem) {
-    vi.doMock("../../db/capsulas.js", () => ({ contarGeracoesDoIp: vi.fn(contagem) }));
+describe("limites com o banco fora do ar", () => {
+  async function limiteSemBanco(opcoes) {
+    vi.doMock("../../db/prisma.js", () => ({
+      prisma: { $queryRaw: vi.fn(async () => { throw new Error("sem conexão"); }) }
+    }));
     vi.resetModules();
-    return (await import("../../middlewares/limiteGeracao.js")).limiteGeracao;
+    const { limite } = await import("../../middlewares/limites.js");
+    return limite({ nome: "teste", janelaMs: 60000, maximo: 1, mensagem: "x", ...opcoes });
   }
+  const resposta = () => {
+    const res = { status: vi.fn(() => res), json: vi.fn(() => res), set: vi.fn() };
+    return res;
+  };
 
-  it("banco fora do ar: 503 (não deixa gerar sem conseguir contar)", async () => {
-    const limite = await middlewareCom(async () => { throw new Error("sem conexão"); });
+  it("geração (falhaFechada): 503, não deixa chamar a IA sem conseguir contar", async () => {
+    const limite = await limiteSemBanco({ falhaFechada: true });
     const res = resposta();
     const next = vi.fn();
     await limite({ ip: "1.1.1.1" }, res, next);
@@ -88,31 +82,21 @@ describe("limite de gerações (middleware)", () => {
     expect(next).not.toHaveBeenCalled();
   });
 
-  it("limite do dia: 429 com o tempo de espera", async () => {
-    const agora = Date.now();
-    const limite = await middlewareCom(async () => ({ noDia: 20, naHora: 0, liberaDiaEm: agora + 3 * 60 * 60 * 1000, liberaHoraEm: agora }));
-    const res = resposta();
-    await limite({ ip: "1.1.1.1" }, res, vi.fn());
-    expect(res.status).toHaveBeenCalledWith(429);
-    expect(Number(res.cabecalhos["Retry-After"])).toBeGreaterThan(3 * 60 * 60 - 5);
+  it("outras rotas: seguem (a rota avisa do erro do banco)", async () => {
+    const limite = await limiteSemBanco({});
+    const next = vi.fn();
+    await limite({ ip: "1.1.1.1" }, resposta(), next);
+    expect(next).toHaveBeenCalled();
   });
 
-  it("pedidos ao mesmo tempo contam antes de serem gravados", async () => {
-    const limite = await middlewareCom(async () => ({ noDia: 4, naHora: 4, liberaDiaEm: Date.now(), liberaHoraEm: Date.now() }));
-    const primeiro = resposta();
-    const next = vi.fn();
-    await limite({ ip: "1.1.1.1" }, primeiro, next);
-    expect(next).toHaveBeenCalledTimes(1);
-
-    const segundo = resposta();
-    await limite({ ip: "1.1.1.1" }, segundo, next);
-    expect(segundo.status).toHaveBeenCalledWith(429);
-
-    primeiro.fechar(); // o primeiro terminou: a vaga em andamento é liberada
-    const terceiro = resposta();
-    await limite({ ip: "1.1.1.1" }, terceiro, next);
-    expect(next).toHaveBeenCalledTimes(2);
-    terceiro.fechar();
+  it("e-mails: deixa enviar; teto da IA: a chamada falha (vira o modo sem IA)", async () => {
+    vi.doMock("../../db/prisma.js", () => ({
+      prisma: { $queryRaw: vi.fn(async () => { throw new Error("sem conexão"); }) }
+    }));
+    vi.resetModules();
+    const { podeEnviarEmail, reservarChamadaIA } = await import("../../middlewares/limites.js");
+    expect(await podeEnviarEmail("cadastro", "a@teste.com")).toBe(true);
+    await expect(reservarChamadaIA()).rejects.toThrow("sem conexão");
   });
 });
 

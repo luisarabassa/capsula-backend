@@ -13,6 +13,10 @@ vi.mock("../email.js", () => {
   });
   return {
     enviados,
+    // igual ao de verdade, sem o waitUntil da Vercel
+    enviarEmSegundoPlano: (promessa, descricao) => {
+      promessa.catch((erro) => console.error(`[e-mail] falha ao enviar ${descricao}:`, erro.message));
+    },
     enviarLinkRedefinicao: registrar("redefinicao"),
     enviarLinkConfirmacao: registrar("confirmacao"),
     enviarAvisoContaExistente: registrar("conta-existente"),

@@ -1,13 +1,13 @@
-// Apaga na hora as cápsulas anônimas antigas (o servidor já faz isso sozinho a cada 24 h).
+// Faz na hora a limpeza que o servidor já faz sozinho a cada 24 h (ver db/limpeza.js):
+// cápsulas anônimas antigas, links vencidos, cadastros não confirmados, limites e sessões antigas.
 // Uso: npm run db:limpar
 import "dotenv/config";
 import { prisma } from "../db/prisma.js";
-import { limparAnonimas } from "../db/capsulas.js";
+import { limparDadosVencidos, DIAS_RETENCAO_ANONIMAS } from "../db/limpeza.js";
 
-const dias = Number(process.env.DIAS_RETENCAO_ANONIMAS) || 7;
 try {
-  const apagadas = await limparAnonimas(dias);
-  console.log(`Limpeza ok: ${apagadas} cápsula(s) anônima(s) com mais de ${dias} dias apagada(s).`);
+  const apagadas = await limparDadosVencidos();
+  console.log(`Limpeza ok: ${apagadas} cápsula(s) anônima(s) com mais de ${DIAS_RETENCAO_ANONIMAS} dias apagada(s), além de links, cadastros, limites e sessões vencidos.`);
 } catch (erro) {
   console.error("Erro na limpeza:", erro.message);
   process.exitCode = 1;

@@ -31,9 +31,9 @@ describe("e-mail que não sai", () => {
     vi.mocked(email.enviarLinkTrocaSenha).mockRejectedValueOnce(new Error("SMTP fora"));
     expect((await chamar(agente, "patch", "/api/conta/senha", { senhaAtual: SENHA, novaSenha: "nova-senha-456" })).status).toBe(200);
 
-    await new Promise((r) => setTimeout(r, 50));
+    await new Promise((r) => setTimeout(r, 1500)); // o cadastro calcula o bcrypt antes do e-mail
     const logs = erroNoLog.mock.calls.map((c) => c.join(" ")).join("\n");
-    expect(logs).toContain("falha ao enviar o link de confirmação");
+    expect(logs).toContain("falha ao enviar o e-mail do cadastro");
     expect(logs).toContain("falha ao enviar o link de troca de e-mail");
     expect(logs).toContain("falha ao enviar o link de troca de senha");
   });

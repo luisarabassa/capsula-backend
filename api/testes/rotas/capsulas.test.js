@@ -62,6 +62,30 @@ describe("gerar cápsula", () => {
     await gerarCapsula(request(app), PERFIL, REDE_B); // outra rede continua
   });
 
+  it("ataque: IPv6 trocando de endereço dentro do mesmo /64 não fura o limite", async () => {
+    const st = [];
+    for (let i = 1; i <= 7; i++) st.push((await chamar(request(app), "post", "/api/capsula/gerar", PERFIL, `2001:db8:abcd:12::${i}`)).status);
+    expect(st.filter((s) => s === 200)).toHaveLength(5);
+    expect(st.slice(5)).toEqual([429, 429]);
+    expect((await chamar(request(app), "post", "/api/capsula/gerar", PERFIL, "2001:db8:abcd:13::1")).status).toBe(200); // outra rede
+  });
+
+  it("ataque: 20 gerações disparadas ao mesmo tempo passam só 5", async () => {
+    const rs = await Promise.all(Array.from({ length: 20 }, () => chamar(request(app), "post", "/api/capsula/gerar", PERFIL, "198.51.100.88")));
+    expect(rs.filter((r) => r.status === 200)).toHaveLength(5);
+  });
+
+  it("ataque: muitas redes diferentes param no teto diário da IA (a cápsula sai pelas regras)", async () => {
+    const { registrarTentativa } = await import("../../middlewares/limites.js");
+    await prisma.limiteTentativa.create({ data: { chave: "ia:dia", inicio: new Date(), contagem: 1000 } });
+    const fetchIA = simularIA(respostaIA({ itens: [catalogo[0].id], explicacao: "Escolha da IA." }));
+    const r = await gerarCapsula(request(app));
+    expect(fetchIA).not.toHaveBeenCalled();
+    expect(r.fallback).toBe(true);
+    expect(r.itens).toHaveLength(12);
+    expect((await registrarTentativa("outra", 1000)).contagem).toBe(1);
+  });
+
   it("quem está logado fica com a faixa etária no perfil", async () => {
     const { agente } = await criarConta(app);
     await gerarCapsula(agente, { ...PERFIL, faixaEtaria: "45a54" });

@@ -1,5 +1,5 @@
 // Proteções gerais e tratamento central de erros
-const PRODUCAO = process.env.NODE_ENV === "production";
+import { PRODUCAO } from "../config.js";
 
 // toda requisição que altera algo precisa vir como JSON. Um site de terceiros não
 // consegue enviar JSON para cá sem passar pelo CORS, então isso (junto com o cookie

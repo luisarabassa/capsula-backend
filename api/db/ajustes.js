@@ -3,11 +3,8 @@
 import { prisma } from "./prisma.js";
 import { paraCatalogo } from "./pecas.js";
 import { separarItens } from "./capsulas.js";
-import { LIMITE_COMPLEMENTOS } from "../capsula.js";
 
 const DIA_MS = 24 * 60 * 60 * 1000;
-
-export { LIMITE_COMPLEMENTOS };
 
 export class ConflitoAjuste extends Error {}
 
@@ -49,11 +46,12 @@ export async function buscarParaAjuste(capsulaId, { usuarioId, ipHash }) {
   // peças que já estiveram na cápsula e saíram, da mais recente para a mais antiga
   // (as que saíram numa troca e as que saíram ao desfazer): base do "volta aquele vestido"
   const atuais = new Set(itens.map((item) => item.peca.id));
-  const saidas = [];
+  // (Set: guarda a ordem de entrada e não repete; no máximo 30 ajustes × 12 trocas)
+  const saidas = new Set();
   for (const { trocas, desfeito } of capsula.ajustes) {
     for (const troca of trocas) {
       const saiu = desfeito ? troca.entrou : troca.saiu;
-      if (saiu && !atuais.has(saiu) && !saidas.includes(saiu)) saidas.push(saiu);
+      if (saiu && !atuais.has(saiu)) saidas.add(saiu);
     }
   }
 
@@ -70,7 +68,7 @@ export async function buscarParaAjuste(capsulaId, { usuarioId, ipHash }) {
     itens,
     // as peças atuais sempre contam como vistas (cápsulas antigas podem ter a lista vazia)
     pecasVistas: [...new Set([...capsula.pecasVistas, ...atuais])],
-    saidas
+    saidas: [...saidas]
   };
 }
 
@@ -87,12 +85,17 @@ export async function estadoDaCapsula(capsulaId) {
   return { ...separarItens(linhas), podeDesfazer: desfaziveis > 0 };
 }
 
-// guarda peças oferecidas pelo chatbot como vistas (não voltam a ser oferecidas sozinhas)
-export async function marcarVistas(capsulaId, ids) {
-  if (ids.length === 0) return;
+// guarda peças oferecidas pelo chatbot como vistas (não voltam a ser oferecidas sozinhas).
+// jaVistas: a lista atual (de buscarParaAjuste). Só entram as que ainda não estavam: antes o
+// "Outra opção" com "Rever opções" repetia as mesmas peças e a lista crescia sem parar
+// (testado: 52 itens para 13 peças diferentes).
+export async function marcarVistas(capsulaId, ids, jaVistas = []) {
+  const vistas = new Set(jaVistas);
+  const novas = [...new Set(ids)].filter((id) => !vistas.has(id));
+  if (novas.length === 0) return;
   await prisma.capsula.update({
     where: { id: capsulaId },
-    data: { pecasVistas: { push: ids } }
+    data: { pecasVistas: { push: novas } }
   });
 }
 
@@ -120,14 +123,16 @@ async function executarTrocas(tx, capsulaId, trocas) {
 }
 
 // grava um ajuste: troca as peças, registra no histórico e marca as que entraram como vistas
-export async function aplicarAjuste(capsulaId, { acao, trocas, pedido }) {
+// (jaVistas: a lista atual, para não repetir)
+export async function aplicarAjuste(capsulaId, { acao, trocas, pedido, jaVistas = [] }) {
   try {
     await prisma.$transaction(async (tx) => {
       await executarTrocas(tx, capsulaId, trocas);
       await tx.ajusteCapsula.create({
         data: { capsulaId, acao, trocas, pedido: pedido ? pedido.slice(0, 500) : null }
       });
-      const entraram = trocas.map((troca) => troca.entrou).filter(Boolean);
+      const vistas = new Set(jaVistas);
+      const entraram = trocas.map((troca) => troca.entrou).filter((id) => id && !vistas.has(id));
       if (entraram.length > 0) {
         await tx.capsula.update({ where: { id: capsulaId }, data: { pecasVistas: { push: entraram } } });
       }

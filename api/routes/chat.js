@@ -5,7 +5,7 @@
 import { Router } from "express";
 import { limiteChat, limiteAjustes } from "../middlewares/limites.js";
 import { exigirLogin } from "../middlewares/sessao.js";
-import { validar } from "../middlewares/validar.js";
+import { validar, validarIdCapsula, CAPSULA_NAO_ENCONTRADA } from "../middlewares/validar.js";
 import { hashIp } from "../db/cripto.js";
 import * as esquemas from "./esquemas.js";
 import {
@@ -19,8 +19,6 @@ import {
 import { definirCompartilharComplementosDoUsuario } from "../db/capsulas.js";
 import { interpretarComIA, interpretarSemIA, resolverPedido, sanitizarPedido, validarAjuste } from "../chat.js";
 
-const NAO_ENCONTRADA = { erro: "Cápsula não encontrada." };
-
 const TEXTO_APLICADO = {
   trocar: "Pronto, troquei.",
   voltar: "Pronto, a peça voltou para a cápsula.",
@@ -33,9 +31,8 @@ export function rotasChat(catalogo) {
 
   // carrega a cápsula se a pessoa pode mexer nela; senão, 404
   async function carregar(req, res, next) {
-    if (!esquemas.idCapsula.safeParse(req.params.id).success) return res.status(404).json(NAO_ENCONTRADA);
     const capsula = await buscarParaAjuste(req.params.id, { usuarioId: req.usuario?.id ?? null, ipHash: hashIp(req.ip) });
-    if (!capsula) return res.status(404).json(NAO_ENCONTRADA);
+    if (!capsula) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     req.capsula = capsula;
     next();
   }
@@ -43,7 +40,7 @@ export function rotasChat(catalogo) {
   // responde e guarda como vistas as peças oferecidas agora (não voltam a ser oferecidas sozinhas)
   async function responder(req, res, { resposta, vistas }, extra = {}) {
     try {
-      await marcarVistas(req.capsula.id, vistas);
+      await marcarVistas(req.capsula.id, vistas, req.capsula.pecasVistas);
     } catch (erro) {
       console.error("[banco] não foi possível marcar as peças vistas:", erro.message);
     }
@@ -52,7 +49,7 @@ export function rotasChat(catalogo) {
 
   // uma mensagem da pessoa: a IA interpreta (ou o interpretador por palavras-chave, se a IA
   // falhar) e o motor escolhe as peças. Nada muda na cápsula até a pessoa confirmar.
-  rotas.post("/capsulas/:id/chat", limiteChat, validar(esquemas.mensagemChat), carregar, async (req, res) => {
+  rotas.post("/capsulas/:id/chat", limiteChat, validarIdCapsula, validar(esquemas.mensagemChat), carregar, async (req, res) => {
     const { mensagem, historico } = req.dados;
     let pedido;
     let resposta = "";
@@ -78,14 +75,14 @@ export function rotasChat(catalogo) {
   // "Outra opção", a peça escolhida na grade e as confirmações ("Sim, quero ver"):
   // o front devolve o pedido que recebeu (com o alvo, se a pessoa tocou numa peça).
   // Não chama a IA, então responde na hora.
-  rotas.post("/capsulas/:id/chat/continuar", limiteAjustes, validar(esquemas.continuarChat), carregar, async (req, res) => {
+  rotas.post("/capsulas/:id/chat/continuar", limiteAjustes, validarIdCapsula, validar(esquemas.continuarChat), carregar, async (req, res) => {
     const pedido = sanitizarPedido(req.dados.pedido, req.capsula);
     if (pedido.intencao === "conversa") return res.status(400).json({ erro: "Pedido inválido." });
     await responder(req, res, resolverPedido({ capsula: req.capsula, catalogo, pedido }));
   });
 
   // aplica a proposta que a pessoa confirmou. Tudo é conferido de novo aqui (validarAjuste).
-  rotas.post("/capsulas/:id/ajustes", limiteAjustes, validar(esquemas.ajuste), carregar, async (req, res) => {
+  rotas.post("/capsulas/:id/ajustes", limiteAjustes, validarIdCapsula, validar(esquemas.ajuste), carregar, async (req, res) => {
     const { acao, trocas: trocasPedidas, pedido, liberarGenero } = req.dados;
     let trocas;
     try {
@@ -94,7 +91,7 @@ export function rotasChat(catalogo) {
       return res.status(409).json({ erro: erro.message });
     }
     try {
-      await aplicarAjuste(req.capsula.id, { acao, trocas, pedido });
+      await aplicarAjuste(req.capsula.id, { acao, trocas, pedido, jaVistas: req.capsula.pecasVistas });
     } catch (erro) {
       if (erro instanceof ConflitoAjuste) {
         return res.status(409).json({ erro: "A cápsula mudou enquanto isso (outra aba aberta?). Atualize a página e tente de novo." });
@@ -105,7 +102,7 @@ export function rotasChat(catalogo) {
   });
 
   // desfaz o último ajuste (pode ser chamado de novo para voltar mais um)
-  rotas.post("/capsulas/:id/ajustes/desfazer", limiteAjustes, carregar, async (req, res) => {
+  rotas.post("/capsulas/:id/ajustes/desfazer", limiteAjustes, validarIdCapsula, carregar, async (req, res) => {
     let desfeito;
     try {
       desfeito = await desfazerUltimo(req.capsula.id);
@@ -125,10 +122,9 @@ export function rotasChat(catalogo) {
   });
 
   // o link compartilhado mostra (ou não) os complementos
-  rotas.patch("/capsulas/:id/compartilhamento", exigirLogin, validar(esquemas.compartilharComplementos), async (req, res) => {
-    if (!esquemas.idCapsula.safeParse(req.params.id).success) return res.status(404).json(NAO_ENCONTRADA);
+  rotas.patch("/capsulas/:id/compartilhamento", exigirLogin, validarIdCapsula, validar(esquemas.compartilharComplementos), async (req, res) => {
     const ok = await definirCompartilharComplementosDoUsuario(req.params.id, req.usuario.id, req.dados.complementos);
-    if (!ok) return res.status(404).json(NAO_ENCONTRADA);
+    if (!ok) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json({ ok: true, compartilharComplementos: req.dados.complementos });
   });
 

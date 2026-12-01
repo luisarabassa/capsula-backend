@@ -2,14 +2,20 @@
 import { z } from "zod";
 import { FAIXAS_ETARIAS } from "../faixas.js";
 import { GENEROS } from "../generos.js";
-import { ESTILOS, CONTEXTOS, PALETAS, PRIORIDADES, MAX_ESTILOS } from "../opcoes.js";
+import { ESTILOS, CONTEXTOS, PALETAS, PRIORIDADES, MAX_ESTILOS, MAX_PRIORIDADES } from "../opcoes.js";
 
 const texto = (mensagem) => z.string({ error: mensagem });
 
+// só letras (com acento), espaço, hífen, apóstrofo e ponto de abreviação ("Maria S. Souza").
+// O nome aparece nos e-mails que a Cápsula envia: sem esta regra, alguém se cadastrava com o
+// e-mail de outra pessoa e o nome "www.golpe.com/pix", e a pessoa recebia um e-mail nosso
+// com o link do golpe (testado em 01/12). Também barra HTML e números.
 export const nome = texto("Informe seu nome.")
   .trim()
   .min(2, "O nome precisa ter pelo menos 2 letras.")
-  .max(80, "O nome pode ter no máximo 80 caracteres.");
+  .max(80, "O nome pode ter no máximo 80 caracteres.")
+  .regex(/^[\p{L}\p{M}]+(?:[ '’.-]+[\p{L}\p{M}]+)*\.?$/u, "Use só letras no nome.")
+  .refine((n) => !/\.\S/.test(n), "Use só letras no nome.");
 
 export const email = texto("Informe seu e-mail.")
   .trim()
@@ -71,18 +77,15 @@ export const excluirConta = z.object({ senha: senhaInformada });
 
 export const esqueciSenha = z.object({ email });
 
-export const confirmarTrocaSenha = z.object({
-  token: texto("Link inválido.").min(20, "Link inválido.").max(200, "Link inválido.")
-});
+// token dos links enviados por e-mail
+const tokenLink = texto("Link inválido.").min(20, "Link inválido.").max(200, "Link inválido.");
 
-export const confirmarEmail = z.object({
-  token: texto("Link inválido.").min(20, "Link inválido.").max(200, "Link inválido.")
-});
+export const confirmarTrocaSenha = z.object({ token: tokenLink });
 
-export const redefinirSenha = z.object({
-  token: texto("Link inválido.").min(20, "Link inválido.").max(200, "Link inválido."),
-  novaSenha: senhaNova
-});
+// senha: obrigatória no link do cadastro (ver confirmarEmailComToken)
+export const confirmarEmail = z.object({ token: tokenLink, senha: senhaInformada.optional() });
+
+export const redefinirSenha = z.object({ token: tokenLink, novaSenha: senhaNova });
 
 // nome da cápsula: opcional, até 60 caracteres; vazio vira null (sem nome)
 const nomeCapsula = z
@@ -106,7 +109,7 @@ export const gerarCapsula = z.object({
   estilos: listaDe(ESTILOS, "estilos", MAX_ESTILOS).refine((l) => l.length > 0, "Campo 'estilos' é obrigatório."),
   contextos: listaDe(CONTEXTOS, "contextos", CONTEXTOS.length).refine((l) => l.length > 0, "Campo 'contextos' é obrigatório."),
   paleta: z.enum(PALETAS, { error: "Campo 'paleta' é obrigatório (neutra, contraste ou colorida)." }),
-  consumo: listaDe(PRIORIDADES, "consumo", PRIORIDADES.length).default([])
+  consumo: listaDe(PRIORIDADES, "consumo", MAX_PRIORIDADES).default([])
 });
 
 export const salvarCapsula = z.object({ nome: nomeCapsula.optional() });

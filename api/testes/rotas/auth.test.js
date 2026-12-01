@@ -7,7 +7,7 @@ import { limparSessoesEncerradas } from "../../middlewares/sessao.js";
 import { prisma } from "../../db/prisma.js";
 import { hashEmail } from "../../db/cripto.js";
 import {
-  obterApp, limparBanco, enviados, ultimoEmail, tokenDoLink, chamar, criarConta, gerarCapsula, pedirRedefinicao, REDE_A, REDE_B
+  obterApp, limparBanco, enviados, ultimoEmail, tokenDoLink, chamar, criarConta, cadastrar, gerarCapsula, pedirRedefinicao, REDE_A, REDE_B
 } from "../ajuda.js";
 
 let app;
@@ -19,39 +19,56 @@ beforeEach(limparBanco);
 const DADOS = { nome: "Ana Teste", email: "ana@teste.com", senha: "senha-boa-123" };
 
 describe("cadastro", () => {
-  it("responde sempre a mesma coisa e a conta só entra depois do link", async () => {
-    const novo = await chamar(request(app), "post", "/api/auth/cadastro", DADOS);
+  it("responde sempre a mesma coisa e a conta só entra com o link + a senha do cadastro", async () => {
+    const { res: novo, email, token } = await cadastrar(DADOS);
     expect(novo.status).toBe(202);
     expect(novo.headers["set-cookie"]).toBeUndefined(); // não entra direto
 
     const login = await chamar(request(app), "post", "/api/auth/login", { email: DADOS.email, senha: DADOS.senha });
     expect(login.status).toBe(401);
 
-    const email = ultimoEmail("confirmacao");
     expect(email.para).toBe("ana@teste.com");
     expect(email.link).toMatch(/^http:\/\/localhost:5173\/confirmar-email\?token=/);
 
+    // só o link: pede a senha (o link continua valendo)
     const agente = request.agent(app);
-    const confirmado = await chamar(agente, "post", "/api/auth/confirmar-email", { token: tokenDoLink(email.link) });
+    const semSenha = await chamar(agente, "post", "/api/auth/confirmar-email", { token });
+    expect(semSenha.status).toBe(200);
+    expect(semSenha.body).toEqual({ precisaSenha: true });
+    expect(semSenha.headers["set-cookie"]).toBeUndefined();
+
+    const errada = await chamar(agente, "post", "/api/auth/confirmar-email", { token, senha: "nao-e-essa" });
+    expect(errada.status).toBe(400);
+    expect(errada.body.campos.senha).toMatch(/Senha incorreta/);
+
+    const confirmado = await chamar(agente, "post", "/api/auth/confirmar-email", { token, senha: DADOS.senha });
     expect(confirmado.status).toBe(200);
     expect(confirmado.body.usuario).toMatchObject({ nome: "Ana Teste", email: "ana@teste.com" });
     expect(confirmado.body.capsulaSalva).toBeNull();
     expect((await chamar(agente, "get", "/api/auth/eu")).body.usuario.email).toBe("ana@teste.com");
   });
 
+  it("a resposta sai antes do cadastro (mesmo tempo com ou sem conta) e não depende do banco", async () => {
+    await criarConta(app, DADOS);
+    const comConta = await chamar(request(app), "post", "/api/auth/cadastro", { ...DADOS, nome: "Outra" });
+    const semConta = await chamar(request(app), "post", "/api/auth/cadastro", { ...DADOS, email: "nova@teste.com" });
+    expect(comConta.status).toBe(202);
+    expect(comConta.body).toEqual(semConta.body);
+  });
+
   it("e-mail que já tem conta: mesma resposta, nada muda na conta e a dona recebe um aviso", async () => {
     await criarConta(app, DADOS);
     const antes = await prisma.usuario.findUnique({ where: { emailHash: hashEmail(DADOS.email) } });
 
-    const novo = await chamar(request(app), "post", "/api/auth/cadastro", { nome: "Hacker", email: "outra@teste.com", senha: "qualquer-123" });
-    const repetido = await chamar(request(app), "post", "/api/auth/cadastro", { nome: "Hacker", email: " ANA@teste.com", senha: "qualquer-123" });
+    const { res: novo } = await cadastrar({ nome: "Hacker", email: "outra@teste.com", senha: "qualquer-123" });
+    const { res: repetido, email } = await cadastrar({ nome: "Hacker", email: " ANA@teste.com", senha: "qualquer-123" });
     expect(repetido.status).toBe(novo.status);
     expect(repetido.body).toEqual(novo.body);
 
     const depois = await prisma.usuario.findUnique({ where: { emailHash: hashEmail(DADOS.email) } });
     expect(depois.nome).toBe(antes.nome);
     expect(depois.senhaHash).toBe(antes.senhaHash);
-    expect(ultimoEmail("conta-existente")).toMatchObject({ para: "ana@teste.com", nome: "Ana Teste" });
+    expect(email).toMatchObject({ tipo: "conta-existente", para: "ana@teste.com", nome: "Ana Teste" });
 
     // a senha do "hacker" não entra na conta
     const login = await chamar(request(app), "post", "/api/auth/login", { email: DADOS.email, senha: "qualquer-123" });
@@ -59,30 +76,44 @@ describe("cadastro", () => {
   });
 
   it("cadastro nunca confirmado é refeito com os dados novos e o link antigo para de valer", async () => {
-    await chamar(request(app), "post", "/api/auth/cadastro", DADOS);
-    const primeiro = tokenDoLink(ultimoEmail("confirmacao").link);
-    await chamar(request(app), "post", "/api/auth/cadastro", { ...DADOS, nome: "Ana Nova", senha: "outra-senha-9" });
-    const segundo = tokenDoLink(ultimoEmail("confirmacao").link);
+    const { token: primeiro } = await cadastrar(DADOS);
+    const { token: segundo } = await cadastrar({ ...DADOS, nome: "Ana Nova", senha: "outra-senha-9" });
 
-    expect((await chamar(request(app), "post", "/api/auth/confirmar-email", { token: primeiro })).status).toBe(400);
-    const ok = await chamar(request(app), "post", "/api/auth/confirmar-email", { token: segundo });
+    expect((await chamar(request(app), "post", "/api/auth/confirmar-email", { token: primeiro, senha: DADOS.senha })).status).toBe(400);
+    const ok = await chamar(request(app), "post", "/api/auth/confirmar-email", { token: segundo, senha: "outra-senha-9" });
     expect(ok.body.usuario.nome).toBe("Ana Nova");
     expect((await chamar(request(app), "post", "/api/auth/login", { email: DADOS.email, senha: "outra-senha-9" })).status).toBe(200);
   });
 
-  it("o link de confirmação vale uma vez só e vence em 2 h", async () => {
-    await chamar(request(app), "post", "/api/auth/cadastro", DADOS);
-    const token = tokenDoLink(ultimoEmail("confirmacao").link);
-    expect((await chamar(request(app), "post", "/api/auth/confirmar-email", { token })).status).toBe(200);
-    expect((await chamar(request(app), "post", "/api/auth/confirmar-email", { token })).status).toBe(400);
+  it("ataque: cadastrar de novo o e-mail de outra pessoa antes do clique não dá a conta para quem atacou", async () => {
+    await cadastrar({ nome: "Vitima", email: "vit@teste.com", senha: "senha-da-vitima" }, REDE_A);
+    const { token } = await cadastrar({ nome: "Vitima", email: "vit@teste.com", senha: "senha-do-atacante" }, REDE_B);
+    // a vítima abre o link que chegou e digita a senha dela: não confirma
+    const res = await chamar(request(app), "post", "/api/auth/confirmar-email", { token, senha: "senha-da-vitima" }, REDE_A);
+    expect(res.status).toBe(400);
+    expect(res.headers["set-cookie"]).toBeUndefined();
+    const atacante = await chamar(request(app), "post", "/api/auth/login", { email: "vit@teste.com", senha: "senha-do-atacante" }, REDE_B);
+    expect(atacante.status).toBe(401);
+  });
 
-    await chamar(request(app), "post", "/api/auth/cadastro", { ...DADOS, email: "bia@teste.com" });
-    const vencido = tokenDoLink(ultimoEmail("confirmacao").link);
+  it("o link de confirmação vale uma vez só e vence em 2 h", async () => {
+    const { token } = await cadastrar(DADOS);
+    expect((await chamar(request(app), "post", "/api/auth/confirmar-email", { token, senha: DADOS.senha })).status).toBe(200);
+    expect((await chamar(request(app), "post", "/api/auth/confirmar-email", { token, senha: DADOS.senha })).status).toBe(400);
+
+    const { token: vencido } = await cadastrar({ ...DADOS, email: "bia@teste.com" });
     const registro = await prisma.tokenConfirmacao.findFirst({ orderBy: { criadoEm: "desc" } });
     expect(registro.expiraEm.getTime() - registro.criadoEm.getTime()).toBeLessThanOrEqual(2 * 60 * 60 * 1000 + 1000);
     await prisma.tokenConfirmacao.update({ where: { id: registro.id }, data: { expiraEm: new Date(Date.now() - 1000) } });
-    expect((await chamar(request(app), "post", "/api/auth/confirmar-email", { token: vencido })).status).toBe(400);
+    expect((await chamar(request(app), "post", "/api/auth/confirmar-email", { token: vencido, senha: DADOS.senha })).status).toBe(400);
     expect((await chamar(request(app), "post", "/api/auth/confirmar-email", { token: "x".repeat(43) })).status).toBe(400);
+  });
+
+  it("links chutados: depois de 20 falhas em 15 min, 429", async () => {
+    const rs = [];
+    for (let i = 0; i < 21; i++) rs.push((await chamar(request(app), "post", "/api/auth/confirmar-email", { token: "x".repeat(40) + i })).status);
+    expect(rs.slice(0, 20).every((s) => s === 400)).toBe(true);
+    expect(rs[20]).toBe(429);
   });
 
   it("guarda e-mail e telefone cifrados e nunca devolve a senha", async () => {
@@ -99,13 +130,29 @@ describe("cadastro", () => {
     expect(Object.keys(res.body.campos).sort()).toEqual(["email", "nome", "senha"]);
   });
 
+  it("ataque: nome com link, HTML ou números não passa (o nome vai nos e-mails)", async () => {
+    for (const nome of ["www.golpe-pix.com/premio", "golpe.com", "<b>Ana</b>", "Ana 123", "Clique: http"]) {
+      const res = await chamar(request(app), "post", "/api/auth/cadastro", { ...DADOS, nome });
+      expect(res.status, nome).toBe(400);
+      expect(res.body.campos.nome).toBe("Use só letras no nome.");
+    }
+    for (const nome of ["Maria S. Souza", "José da Silva-Júnior", "Ana D'Ávila", "João Jr."]) {
+      expect((await chamar(request(app), "post", "/api/auth/cadastro", { ...DADOS, nome }, `10.0.0.${nome.length}`)).status, nome).toBe(202);
+    }
+  });
+
+  it("ataque: muitos cadastros para o mesmo e-mail, de redes diferentes, mandam no máximo 3 e-mails por hora", async () => {
+    for (let i = 1; i <= 6; i++) await cadastrar({ ...DADOS, email: "alvo@teste.com" }, `2001:db8:${i}::1`, undefined, i <= 3 ? 10000 : 300);
+    await new Promise((r) => setTimeout(r, 300));
+    expect(enviados.filter((e) => e.para === "alvo@teste.com")).toHaveLength(3);
+  });
+
   it("salva a cápsula do cadastro mesmo com o link aberto em outro aparelho (outra rede)", async () => {
     const capsula = await gerarCapsula(request(app), undefined, REDE_A);
-    await chamar(request(app), "post", "/api/auth/cadastro", { ...DADOS, capsulaPendente: capsula.id }, REDE_A);
-    const token = tokenDoLink(ultimoEmail("confirmacao").link);
+    const { token } = await cadastrar({ ...DADOS, capsulaPendente: capsula.id }, REDE_A);
 
     const celular = request.agent(app);
-    const res = await chamar(celular, "post", "/api/auth/confirmar-email", { token }, REDE_B);
+    const res = await chamar(celular, "post", "/api/auth/confirmar-email", { token, senha: DADOS.senha }, REDE_B);
     expect(res.body.capsulaSalva).toBe(capsula.id);
     expect(res.body.usuario.faixaEtaria).toBe("25a34");
     const lista = await chamar(celular, "get", "/api/capsulas", undefined, REDE_B);
@@ -114,9 +161,8 @@ describe("cadastro", () => {
 
   it("não salva a cápsula de outra pessoa (gerada em outra rede)", async () => {
     const alheia = await gerarCapsula(request(app), undefined, REDE_B);
-    await chamar(request(app), "post", "/api/auth/cadastro", { ...DADOS, capsulaPendente: alheia.id }, REDE_A);
-    const token = tokenDoLink(ultimoEmail("confirmacao").link);
-    const res = await chamar(request.agent(app), "post", "/api/auth/confirmar-email", { token }, REDE_A);
+    const { token } = await cadastrar({ ...DADOS, capsulaPendente: alheia.id }, REDE_A);
+    const res = await chamar(request.agent(app), "post", "/api/auth/confirmar-email", { token, senha: DADOS.senha }, REDE_A);
     expect(res.status).toBe(200);
     expect(res.body.capsulaSalva).toBeNull();
     expect((await prisma.capsula.findUnique({ where: { id: alheia.id } })).usuarioId).toBeNull();
@@ -235,7 +281,7 @@ describe("esqueci a senha", () => {
   });
 
   it("o link do 'esqueci a senha' confirma o e-mail de um cadastro pendente", async () => {
-    await chamar(request(app), "post", "/api/auth/cadastro", DADOS);
+    await cadastrar(DADOS);
     const token = tokenDoLink((await pedirRedefinicao(DADOS.email)).email.link);
     await chamar(request(app), "post", "/api/auth/redefinir-senha", { token, novaSenha: "nova-senha-456" });
     expect((await chamar(request(app), "post", "/api/auth/login", { email: DADOS.email, senha: "nova-senha-456" })).status).toBe(200);

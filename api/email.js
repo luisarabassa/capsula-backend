@@ -5,9 +5,10 @@
 // o e-mail não é mostrado: o texto tem links de uso único (confirmação, senha) e o endereço da
 // pessoa, que não podem parar nos logs da hospedagem.
 import nodemailer from "nodemailer";
+import { waitUntil } from "@vercel/functions";
+import { PRODUCAO } from "./config.js";
 
 const configurado = Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
-const PRODUCAO = process.env.NODE_ENV === "production";
 
 if (PRODUCAO && !configurado) {
   console.error("[e-mail] AVISO: SMTP_USER e SMTP_PASS não configurados. Nenhum e-mail será enviado (cadastro, troca de e-mail e de senha não vão funcionar).");
@@ -34,29 +35,17 @@ async function enviar({ para, assunto, texto, html }) {
   console.log(`[e-mail] "${assunto}" enviado.`);
 }
 
+// e-mails saem sem await nas rotas: a resposta não pode demorar mais num caso do que no outro
+// (ex.: e-mail com ou sem conta). Na Vercel, o waitUntil mantém a função viva até o envio.
+export function enviarEmSegundoPlano(promessa, descricao) {
+  waitUntil(promessa.catch((erro) => console.error(`[e-mail] falha ao enviar ${descricao}:`, erro.message)));
+}
+
 function escaparHtml(texto) {
   return String(texto).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-export function enviarLinkRedefinicao({ para, nome, link }) {
-  const primeiroNome = nome.split(" ")[0];
-  return enviar({
-    para,
-    assunto: "Redefinir sua senha da Cápsula",
-    texto:
-      `Oi, ${primeiroNome}!\n\n` +
-      `Recebemos um pedido para redefinir a senha da sua conta na Cápsula. ` +
-      `Para criar uma senha nova, abra o link abaixo (ele vale por 30 minutos e só pode ser usado uma vez):\n\n` +
-      `${link}\n\n` +
-      `Se não foi você, é só ignorar este e-mail: sua senha continua a mesma.`,
-    html:
-      `<p>Oi, ${escaparHtml(primeiroNome)}!</p>` +
-      `<p>Recebemos um pedido para redefinir a senha da sua conta na Cápsula. ` +
-      `O link abaixo vale por 30 minutos e só pode ser usado uma vez.</p>` +
-      `<p><a href="${escaparHtml(link)}">Criar uma senha nova</a></p>` +
-      `<p>Se não foi você, é só ignorar este e-mail: sua senha continua a mesma.</p>`
-  });
-}
+const primeiroNomeDe = (nome) => nome.split(" ")[0];
 
 // pedaço comum dos e-mails com botão: texto em HTML escapado + link
 function htmlComLink({ primeiroNome, paragrafo, link, botao, rodape }) {
@@ -68,9 +57,21 @@ function htmlComLink({ primeiroNome, paragrafo, link, botao, rodape }) {
   );
 }
 
+export function enviarLinkRedefinicao({ para, nome, link }) {
+  const primeiroNome = primeiroNomeDe(nome);
+  const paragrafo = "Recebemos um pedido para redefinir a senha da sua conta na Cápsula. Para criar uma senha nova, abra o link abaixo (ele vale por 30 minutos e só pode ser usado uma vez).";
+  const rodape = "Se não foi você, é só ignorar este e-mail: sua senha continua a mesma.";
+  return enviar({
+    para,
+    assunto: "Redefinir sua senha da Cápsula",
+    texto: `Oi, ${primeiroNome}!\n\n${paragrafo}\n\n${link}\n\n${rodape}`,
+    html: htmlComLink({ primeiroNome, paragrafo, link, botao: "Criar uma senha nova", rodape })
+  });
+}
+
 export function enviarLinkConfirmacao({ para, nome, link }) {
-  const primeiroNome = nome.split(" ")[0];
-  const paragrafo = "Falta só um passo para criar sua conta na Cápsula: confirme seu e-mail pelo link abaixo (ele vale por 2 horas e só pode ser usado uma vez).";
+  const primeiroNome = primeiroNomeDe(nome);
+  const paragrafo = "Falta só um passo para criar sua conta na Cápsula: abra o link abaixo e digite a senha que você escolheu no cadastro (o link vale por 2 horas e só pode ser usado uma vez).";
   const rodape = "Se não foi você que se cadastrou, é só ignorar este e-mail: nenhuma conta será criada.";
   return enviar({
     para,
@@ -83,7 +84,7 @@ export function enviarLinkConfirmacao({ para, nome, link }) {
 // alguém tentou se cadastrar com um e-mail que já tem conta: a dona do e-mail é avisada
 // (e a tela de cadastro mostrou a mesma mensagem de sempre, sem revelar nada)
 export function enviarAvisoContaExistente({ para, nome, linkEntrar, linkSenha }) {
-  const primeiroNome = nome.split(" ")[0];
+  const primeiroNome = primeiroNomeDe(nome);
   const paragrafo = "Alguém tentou criar uma conta na Cápsula com este e-mail, mas você já tem uma conta aqui. Se foi você, é só entrar. Se esqueceu a senha, crie uma nova pelo segundo link.";
   const rodape = "Se não foi você, ignore este e-mail: sua conta e sua senha continuam as mesmas.";
   return enviar({
@@ -99,7 +100,7 @@ export function enviarAvisoContaExistente({ para, nome, linkEntrar, linkSenha })
 }
 
 export function enviarLinkTrocaSenha({ para, nome, link }) {
-  const primeiroNome = nome.split(" ")[0];
+  const primeiroNome = primeiroNomeDe(nome);
   const paragrafo = "Recebemos um pedido para trocar a senha da sua conta na Cápsula. A senha nova só passa a valer depois que você abrir o link abaixo (ele vale por 30 minutos e só pode ser usado uma vez). Depois disso, sua conta é desconectada de todos os aparelhos.";
   const rodape = "Se não foi você, não abra o link: sua senha continua a mesma. Recomendamos trocar sua senha, porque alguém pode ter entrado na sua conta.";
   return enviar({
@@ -112,7 +113,7 @@ export function enviarLinkTrocaSenha({ para, nome, link }) {
 
 // depois da troca de e-mail: o endereço antigo fica sabendo (se não foi a dona, ela age rápido)
 export function enviarAvisoEmailTrocado({ para, nome }) {
-  const primeiroNome = nome.split(" ")[0];
+  const primeiroNome = primeiroNomeDe(nome);
   const paragrafo = "O e-mail da sua conta na Cápsula foi trocado e este endereço não está mais ligado a ela.";
   const rodape = "Se não foi você, responda este e-mail ou fale com a equipe da Cápsula.";
   return enviar({
@@ -124,7 +125,7 @@ export function enviarAvisoEmailTrocado({ para, nome }) {
 }
 
 export function enviarLinkTrocaEmail({ para, nome, link }) {
-  const primeiroNome = nome.split(" ")[0];
+  const primeiroNome = primeiroNomeDe(nome);
   const paragrafo = "Recebemos um pedido para usar este e-mail na sua conta da Cápsula. Para confirmar a troca, abra o link abaixo (ele vale por 2 horas e só pode ser usado uma vez).";
   const rodape = "Se não foi você, ignore este e-mail: nada muda.";
   return enviar({

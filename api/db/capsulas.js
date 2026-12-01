@@ -1,6 +1,6 @@
 // Acesso às tabelas "capsulas" e "capsula_pecas"
-import { randomBytes } from "node:crypto";
 import { prisma } from "./prisma.js";
+import { gerarTokenAleatorio } from "./cripto.js";
 import { paraCatalogo } from "./pecas.js";
 
 const HORA_MS = 60 * 60 * 1000;
@@ -223,7 +223,7 @@ export async function compartilharDoUsuario(capsulaId, usuarioId) {
   if (!atual) return null;
   if (atual.shareToken) return atual.shareToken;
 
-  const token = randomBytes(32).toString("base64url");
+  const token = gerarTokenAleatorio();
   // "shareToken: null" no filtro: se dois cliques chegarem juntos, só o primeiro grava
   const { count } = await prisma.capsula.updateMany({
     where: { id: capsulaId, usuarioId, shareToken: null },

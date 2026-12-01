@@ -1,10 +1,10 @@
 // Rotas das cápsulas: gerar (sem login); salvar, listar, ver, renomear, excluir e
 // compartilhar (com login); ver uma cápsula compartilhada pelo link (sem login)
 import { Router } from "express";
-import { limiteGeracao } from "../middlewares/limiteGeracao.js";
-import { limiteCompartilhada } from "../middlewares/limites.js";
+import { waitUntil } from "@vercel/functions";
+import { limiteGeracaoHora, limiteGeracaoDia, limiteCompartilhada } from "../middlewares/limites.js";
 import { exigirLogin } from "../middlewares/sessao.js";
-import { validar } from "../middlewares/validar.js";
+import { validar, validarIdCapsula, CAPSULA_NAO_ENCONTRADA } from "../middlewares/validar.js";
 import * as esquemas from "./esquemas.js";
 import {
   salvarGeracao,
@@ -23,23 +23,14 @@ import { montarCapsula } from "../capsula.js";
 import { definirFaixaEtaria } from "../db/usuarios.js";
 import { hashIp } from "../db/cripto.js";
 
-const NAO_ENCONTRADA = { erro: "Cápsula não encontrada." };
 const LINK_INDISPONIVEL = { erro: "Este link não está mais disponível." };
-
-// id que nem é UUID não vai ao banco: responde 404 como uma cápsula que não existe
-function idValido(req, res, next) {
-  if (!esquemas.idCapsula.safeParse(req.params.id).success) {
-    return res.status(404).json(NAO_ENCONTRADA);
-  }
-  next();
-}
 
 // recebe o catálogo carregado do banco quando o servidor sobe
 export function rotasCapsulas(catalogo) {
   const rotas = Router();
 
   // validar vem antes do limite: um pedido inválido não ocupa vaga de geração
-  rotas.post("/capsula/gerar", validar(esquemas.gerarCapsula), limiteGeracao, async (req, res) => {
+  rotas.post("/capsula/gerar", validar(esquemas.gerarCapsula), limiteGeracaoHora, limiteGeracaoDia, async (req, res) => {
     const inicio = Date.now();
     const { genero, faixaEtaria, estilos, contextos, paleta, consumo } = req.dados;
 
@@ -76,7 +67,7 @@ export function rotasCapsulas(catalogo) {
     let id = null;
     try {
       id = await salvarGeracao({
-        ipHash: req.ipHash,
+        ipHash: hashIp(req.ip),
         faixaEtaria,
         perfil,
         consumo,
@@ -93,8 +84,10 @@ export function rotasCapsulas(catalogo) {
 
     // quem está logado já fica com a faixa salva no perfil para a próxima vez
     if (req.usuario && req.usuario.faixaEtaria !== faixaEtaria) {
-      definirFaixaEtaria(req.usuario.id, faixaEtaria)
-        .catch((erro) => console.error("[banco] não foi possível atualizar a faixa etária:", erro.message));
+      waitUntil(
+        definirFaixaEtaria(req.usuario.id, faixaEtaria)
+          .catch((erro) => console.error("[banco] não foi possível atualizar a faixa etária:", erro.message))
+      );
     }
 
     res.json({ id, itens, explicacao, fallback, uso });
@@ -103,7 +96,7 @@ export function rotasCapsulas(catalogo) {
   // liga a cápsula anônima (recém-gerada) à conta de quem está logado.
   // Vale só para cápsulas geradas há menos de 24 h, ainda não salvas e na mesma rede de quem gerou
   // (o mesmo critério do chatbot): saber o id de uma cápsula alheia não basta para ficar com ela.
-  rotas.post("/capsulas/:id/salvar", exigirLogin, idValido, validar(esquemas.salvarCapsula), async (req, res) => {
+  rotas.post("/capsulas/:id/salvar", exigirLogin, validarIdCapsula, validar(esquemas.salvarCapsula), async (req, res) => {
     const resultado = await salvarNaConta(req.params.id, req.usuario.id, req.dados.nome, hashIp(req.ip));
     if (resultado === "nao-encontrada") {
       return res.status(404).json({ erro: "Esta cápsula não pode mais ser salva. Gere uma nova e salve logo em seguida." });
@@ -123,35 +116,35 @@ export function rotasCapsulas(catalogo) {
     res.json({ capsulas });
   });
 
-  rotas.get("/capsulas/:id", exigirLogin, idValido, async (req, res) => {
+  rotas.get("/capsulas/:id", exigirLogin, validarIdCapsula, async (req, res) => {
     const capsula = await buscarDoUsuario(req.params.id, req.usuario.id);
-    if (!capsula) return res.status(404).json(NAO_ENCONTRADA);
+    if (!capsula) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json(capsula);
   });
 
-  rotas.patch("/capsulas/:id", exigirLogin, idValido, validar(esquemas.renomearCapsula), async (req, res) => {
+  rotas.patch("/capsulas/:id", exigirLogin, validarIdCapsula, validar(esquemas.renomearCapsula), async (req, res) => {
     const ok = await renomearDoUsuario(req.params.id, req.usuario.id, req.dados.nome);
-    if (!ok) return res.status(404).json(NAO_ENCONTRADA);
+    if (!ok) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json({ ok: true, nome: req.dados.nome });
   });
 
-  rotas.delete("/capsulas/:id", exigirLogin, idValido, async (req, res) => {
+  rotas.delete("/capsulas/:id", exigirLogin, validarIdCapsula, async (req, res) => {
     const ok = await excluirDoUsuario(req.params.id, req.usuario.id);
-    if (!ok) return res.status(404).json(NAO_ENCONTRADA);
+    if (!ok) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json({ ok: true });
   });
 
   // compartilhar por link (RF013): cria o token (ou devolve o que já existe)
-  rotas.post("/capsulas/:id/compartilhar", exigirLogin, idValido, async (req, res) => {
+  rotas.post("/capsulas/:id/compartilhar", exigirLogin, validarIdCapsula, async (req, res) => {
     const shareToken = await compartilharDoUsuario(req.params.id, req.usuario.id);
-    if (!shareToken) return res.status(404).json(NAO_ENCONTRADA);
+    if (!shareToken) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json({ shareToken });
   });
 
   // parar de compartilhar: apaga o token e o link deixa de funcionar na hora
-  rotas.delete("/capsulas/:id/compartilhar", exigirLogin, idValido, async (req, res) => {
+  rotas.delete("/capsulas/:id/compartilhar", exigirLogin, validarIdCapsula, async (req, res) => {
     const ok = await pararDeCompartilharDoUsuario(req.params.id, req.usuario.id);
-    if (!ok) return res.status(404).json(NAO_ENCONTRADA);
+    if (!ok) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json({ ok: true });
   });
 
