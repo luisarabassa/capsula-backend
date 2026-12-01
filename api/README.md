@@ -440,7 +440,7 @@ api/
 └── .env.example
 ```
 
-Outra pasta do repositório: `ia/api-chatbot`, o primeiro protótipo de conversa com a IA (o chatbot de ajuste da cápsula está na própria API, em `chat.js`). O protótipo do classificador de peças de roupa (CNN com PyTorch, treinado com o DeepFashion2) não faz parte da versão principal e está arquivado na branch `archive/prototipo-cnn` (pasta `ia/cnn` e a API de inferência em `ia/api-cnn`).
+O chatbot de ajuste da cápsula está na própria API, em `chat.js` (o primeiro protótipo de conversa com a IA, `ia/api-chatbot`, foi apagado em 01/12/2026 por não ser usado). O protótipo do classificador de peças de roupa (CNN com PyTorch, treinado com o DeepFashion2) não faz parte da versão principal e está arquivado na branch `archive/prototipo-cnn` (pasta `ia/cnn` e a API de inferência em `ia/api-cnn`).
 
 ## Deploy na Vercel
 
