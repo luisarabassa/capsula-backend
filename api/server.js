@@ -5,6 +5,7 @@ import { carregarCatalogo } from "./db/pecas.js";
 import { limparAnonimas } from "./db/capsulas.js";
 import { limparTokensVencidos } from "./db/usuarios.js";
 import { limparLimitesVencidos } from "./middlewares/limites.js";
+import { limparSessoesEncerradas } from "./middlewares/sessao.js";
 import { prepararCatalogo, verificarModelos, descreverModelos } from "./ia.js";
 import { criarApp } from "./app.js";
 
@@ -67,6 +68,7 @@ function agendarLimpeza() {
       if (apagadas > 0) console.log(`[limpeza] ${apagadas} cápsula(s) anônima(s) com mais de ${dias} dias apagada(s).`);
       await limparTokensVencidos();
       await limparLimitesVencidos();
+      await limparSessoesEncerradas();
     } catch (erro) {
       console.error("[limpeza] falhou:", erro.message);
     }

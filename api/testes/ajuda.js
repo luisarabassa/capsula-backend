@@ -23,7 +23,9 @@ export async function obterApp() {
   pronto ??= (async () => {
     const catalogo = await carregarCatalogo();
     prepararCatalogo(catalogo);
-    return { app: criarApp(catalogo), catalogo };
+    const app = criarApp(catalogo);
+    globalThis.__appTestes = app;
+    return { app, catalogo };
   })();
   return pronto;
 }
@@ -31,7 +33,7 @@ export async function obterApp() {
 // apaga tudo o que os testes criam (o catálogo fica)
 export async function limparBanco() {
   await prisma.$executeRawUnsafe(
-    'TRUNCATE usuarios, capsulas, capsula_pecas, ajustes_capsula, tokens_redefinicao, tokens_confirmacao, limites_tentativas CASCADE'
+    'TRUNCATE usuarios, capsulas, capsula_pecas, ajustes_capsula, tokens_redefinicao, tokens_confirmacao, limites_tentativas, sessoes_encerradas CASCADE'
   );
   enviados.length = 0;
 }
@@ -42,6 +44,25 @@ export { enviados };
 export function ultimoEmail(tipo) {
   const lista = enviados.filter((e) => e.tipo === tipo);
   return lista[lista.length - 1];
+}
+
+// espera um e-mail novo daquele tipo (rotas que respondem antes de terminar o trabalho, como o
+// "esqueci a senha"). Devolve o e-mail, ou undefined se nenhum chegar em 2 s.
+export async function esperarEmail(tipo, antes = enviados.filter((e) => e.tipo === tipo).length, ms = 2000) {
+  const limite = Date.now() + ms;
+  while (Date.now() < limite) {
+    const lista = enviados.filter((e) => e.tipo === tipo);
+    if (lista.length > antes) return lista[lista.length - 1];
+    await new Promise((r) => setTimeout(r, 10));
+  }
+  return undefined;
+}
+
+// pede o link de "esqueci a senha" e espera o e-mail (undefined se a conta não existe)
+export async function pedirRedefinicao(email, rede = REDE_A, ms = 2000) {
+  const antes = enviados.filter((e) => e.tipo === "redefinicao").length;
+  const res = await chamar(request(globalThis.__appTestes), "post", "/api/auth/esqueci-senha", { email }, rede);
+  return { res, email: await esperarEmail("redefinicao", antes, ms) };
 }
 
 export function tokenDoLink(link) {

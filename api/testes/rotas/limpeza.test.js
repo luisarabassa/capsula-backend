@@ -5,7 +5,7 @@ import { prisma } from "../../db/prisma.js";
 import { limparAnonimas } from "../../db/capsulas.js";
 import { limparTokensVencidos } from "../../db/usuarios.js";
 import { limparLimitesVencidos } from "../../middlewares/limites.js";
-import { tratarErros } from "../../middlewares/erros.js";
+import { tratarErros, caminhoParaLog } from "../../middlewares/erros.js";
 import { obterApp, limparBanco, chamar, criarConta, gerarCapsula, REDE_A } from "../ajuda.js";
 
 let app;
@@ -77,6 +77,18 @@ describe("tratamento de erros", () => {
     emProducao(new Error("senha do banco: x"), { method: "GET", originalUrl: "/api/x" }, res, () => {});
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ erro: "Erro interno no servidor." });
+  });
+
+  it("o log de erro não guarda o token do link compartilhado nem tokens na query", () => {
+    const token = "A".repeat(43);
+    expect(caminhoParaLog(`/api/compartilhadas/${token}`)).toBe("/api/compartilhadas/***");
+    expect(caminhoParaLog(`/api/compartilhadas/${token}?x=1`)).toBe("/api/compartilhadas/***?x=1");
+    expect(caminhoParaLog("/api/x?token=segredo&y=2")).toBe("/api/x?token=***&y=2");
+    expect(caminhoParaLog("/api/capsulas")).toBe("/api/capsulas");
+    const res = resposta();
+    tratarErros(new Error("falhou"), { method: "GET", originalUrl: `/api/compartilhadas/${token}` }, res, () => {});
+    const log = vi.mocked(console.error).mock.calls.flat().join(" ");
+    expect(log).not.toContain(token);
   });
 
   it("fora da produção, mostra o detalhe para quem desenvolve", () => {

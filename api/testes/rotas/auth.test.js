@@ -2,10 +2,12 @@
 // Foco em segurança: nenhuma resposta revela quem tem conta.
 import { describe, it, expect, beforeEach, beforeAll } from "vitest";
 import request from "supertest";
+import jwt from "jsonwebtoken";
+import { limparSessoesEncerradas } from "../../middlewares/sessao.js";
 import { prisma } from "../../db/prisma.js";
 import { hashEmail } from "../../db/cripto.js";
 import {
-  obterApp, limparBanco, enviados, ultimoEmail, tokenDoLink, chamar, criarConta, gerarCapsula, REDE_A, REDE_B
+  obterApp, limparBanco, enviados, ultimoEmail, tokenDoLink, chamar, criarConta, gerarCapsula, pedirRedefinicao, REDE_A, REDE_B
 } from "../ajuda.js";
 
 let app;
@@ -153,6 +155,45 @@ describe("login e sessão", () => {
     expect((await chamar(agente, "get", "/api/auth/eu")).body.usuario).toBeNull();
   });
 
+  it("\"Sair\" invalida aquele login no servidor (cookie copiado não serve mais) e os outros aparelhos continuam", async () => {
+    await criarConta(app, DADOS);
+    const entrar = async (rede) => (await chamar(request(app), "post", "/api/auth/login", DADOS, rede)).headers["set-cookie"][0].split(";")[0];
+    const computador = await entrar(REDE_A);
+    const celular = await entrar(REDE_B);
+    const eu = (cookie) => request(app).get("/api/auth/eu").set("Cookie", cookie).then((r) => r.body.usuario);
+
+    // alguém copiou o cookie do computador antes de a pessoa sair
+    const copiado = computador;
+    const saida = await request(app).post("/api/auth/logout").set("Cookie", computador).send({});
+    expect(saida.headers["set-cookie"][0]).toMatch(/^sessao=;/);
+    expect(await eu(copiado)).toBeNull();
+    expect(await eu(celular)).toMatchObject({ email: "ana@teste.com" });
+    expect(await prisma.sessaoEncerrada.count()).toBe(1);
+
+    // sair de novo com o mesmo cookie, sem cookie ou com cookie inválido não dá erro
+    expect((await request(app).post("/api/auth/logout").set("Cookie", copiado).send({})).status).toBe(200);
+    expect((await request(app).post("/api/auth/logout").send({})).status).toBe(200);
+    expect((await request(app).post("/api/auth/logout").set("Cookie", "sessao=lixo").send({})).status).toBe(200);
+  });
+
+  it("token antigo, sem id de sessão, não vale (pede para entrar de novo)", async () => {
+    const { usuario } = await criarConta(app, DADOS);
+    const antigo = jwt.sign({ sub: usuario.id, v: 0 }, process.env.JWT_SECRET, { algorithm: "HS256", expiresIn: 3600 });
+    const res = await request(app).get("/api/auth/eu").set("Cookie", `sessao=${antigo}`);
+    expect(res.body.usuario).toBeNull();
+    // token sem id também não entra na lista ao sair
+    expect((await request(app).post("/api/auth/logout").set("Cookie", `sessao=${antigo}`).send({})).status).toBe(200);
+    expect(await prisma.sessaoEncerrada.count()).toBe(0);
+  });
+
+  it("a limpeza tira da lista as sessões cujo token já venceu", async () => {
+    await prisma.sessaoEncerrada.createMany({
+      data: [{ jti: "vencida", expiraEm: new Date(Date.now() - 1000) }, { jti: "valendo", expiraEm: new Date(Date.now() + 60000) }]
+    });
+    expect(await limparSessoesEncerradas()).toBe(1);
+    expect((await prisma.sessaoEncerrada.findMany()).map((s) => s.jti)).toEqual(["valendo"]);
+  });
+
   it("10 senhas erradas bloqueiam a rede por 15 min (o limite fica no banco); acertar não conta", async () => {
     await criarConta(app, DADOS);
     for (let i = 0; i < 3; i++) {
@@ -175,16 +216,17 @@ describe("esqueci a senha", () => {
   it("resposta sempre igual; o link só vai se a conta existir", async () => {
     await criarConta(app, DADOS);
     enviados.length = 0;
-    const comConta = await chamar(request(app), "post", "/api/auth/esqueci-senha", { email: DADOS.email });
-    const semConta = await chamar(request(app), "post", "/api/auth/esqueci-senha", { email: "ninguem@teste.com" });
-    expect(comConta.body).toEqual(semConta.body);
+    const comConta = await pedirRedefinicao(DADOS.email);
+    const semConta = await pedirRedefinicao("ninguem@teste.com", REDE_A, 300);
+    expect(comConta.res.body).toEqual(semConta.res.body);
+    expect(comConta.email).toBeDefined();
+    expect(semConta.email).toBeUndefined();
     expect(enviados.filter((e) => e.tipo === "redefinicao")).toHaveLength(1);
   });
 
   it("o link troca a senha uma vez só e derruba as sessões", async () => {
     const { agente } = await criarConta(app, DADOS);
-    await chamar(request(app), "post", "/api/auth/esqueci-senha", { email: DADOS.email });
-    const token = tokenDoLink(ultimoEmail("redefinicao").link);
+    const token = tokenDoLink((await pedirRedefinicao(DADOS.email)).email.link);
 
     expect((await chamar(request(app), "post", "/api/auth/redefinir-senha", { token, novaSenha: "nova-senha-456" })).status).toBe(200);
     expect((await chamar(request(app), "post", "/api/auth/redefinir-senha", { token, novaSenha: "outra-senha-789" })).status).toBe(400);
@@ -194,8 +236,7 @@ describe("esqueci a senha", () => {
 
   it("o link do 'esqueci a senha' confirma o e-mail de um cadastro pendente", async () => {
     await chamar(request(app), "post", "/api/auth/cadastro", DADOS);
-    await chamar(request(app), "post", "/api/auth/esqueci-senha", { email: DADOS.email });
-    const token = tokenDoLink(ultimoEmail("redefinicao").link);
+    const token = tokenDoLink((await pedirRedefinicao(DADOS.email)).email.link);
     await chamar(request(app), "post", "/api/auth/redefinir-senha", { token, novaSenha: "nova-senha-456" });
     expect((await chamar(request(app), "post", "/api/auth/login", { email: DADOS.email, senha: "nova-senha-456" })).status).toBe(200);
   });

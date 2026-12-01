@@ -2,7 +2,7 @@
 // esqueci/redefinir senha
 import { Router } from "express";
 import { validar } from "../middlewares/validar.js";
-import { iniciarSessao, encerrarSessao } from "../middlewares/sessao.js";
+import { iniciarSessao, encerrarSessao, sairDaSessao } from "../middlewares/sessao.js";
 import { limiteLogin, limiteCadastro, limiteEsqueciSenha } from "../middlewares/limites.js";
 import * as esquemas from "./esquemas.js";
 import {
@@ -88,8 +88,9 @@ rotasAuth.post("/login", limiteLogin, validar(esquemas.login), async (req, res) 
   res.json({ usuario: paraPublico(usuario) });
 });
 
-rotasAuth.post("/logout", (req, res) => {
-  encerrarSessao(res);
+// apaga o cookie e invalida este login no servidor (os outros aparelhos continuam logados)
+rotasAuth.post("/logout", async (req, res) => {
+  await sairDaSessao(req, res);
   res.json({ ok: true });
 });
 
@@ -99,15 +100,20 @@ rotasAuth.get("/eu", (req, res) => {
 });
 
 // a resposta é sempre a mesma, exista ou não conta com o e-mail
-rotasAuth.post("/esqueci-senha", limiteEsqueciSenha, validar(esquemas.esqueciSenha), async (req, res) => {
-  const criado = await criarTokenRedefinicao(req.dados.email);
-  if (criado) {
-    const link = `${FRONT_URL}/redefinir-senha?token=${criado.token}`;
-    // sem await: a resposta não demora mais quando a conta existe (o que entregaria quem tem conta).
-    // Na Vercel, a função pode ser congelada assim que responde; o waitUntil a mantém viva até
-    // o e-mail sair. No computador ele não muda nada (o servidor continua rodando).
-    enviarDepois(enviarLinkRedefinicao({ para: req.dados.email, nome: criado.usuario.nome, link }), "o link de redefinição");
-  }
+// Responde antes de mexer no banco: criar o link (apagar o antigo e gravar o novo) só acontece
+// quando a conta existe, e essas gravações deixavam a resposta uns 3 ms mais lenta nesse caso
+// (medido em 01/12) — dava para descobrir quem tem conta pelo tempo. Agora o tempo é o mesmo.
+// Na Vercel, o waitUntil mantém a função viva até o link ser criado e o e-mail sair.
+rotasAuth.post("/esqueci-senha", limiteEsqueciSenha, validar(esquemas.esqueciSenha), (req, res) => {
+  const { email } = req.dados;
+  enviarDepois(
+    criarTokenRedefinicao(email).then((criado) => {
+      if (!criado) return;
+      const link = `${FRONT_URL}/redefinir-senha?token=${criado.token}`;
+      return enviarLinkRedefinicao({ para: email, nome: criado.usuario.nome, link });
+    }),
+    "o link de redefinição"
+  );
   res.json({ ok: true, mensagem: "Se houver uma conta com este e-mail, enviamos um link para criar uma senha nova." });
 });
 

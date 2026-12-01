@@ -85,6 +85,16 @@ model TokenConfirmacao {
   @@map("tokens_confirmacao")
 }
 
+// logins encerrados pelo "Sair" antes de vencer: o cookie daquele aparelho deixa de valer na hora,
+// mesmo que alguém tenha copiado o token. Fica só até a data em que o token venceria sozinho.
+model SessaoEncerrada {
+  jti      String   @id
+  expiraEm DateTime
+
+  @@index([expiraEm])
+  @@map("sessoes_encerradas")
+}
+
 // contagem de tentativas por rede (login, cadastro, chat...) para os limites valerem
 // em todas as instâncias da Vercel; a chave é "<limite>:<hash do IP>"
 model LimiteTentativa {

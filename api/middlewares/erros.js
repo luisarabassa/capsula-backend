@@ -12,6 +12,14 @@ export function exigirJson(req, res, next) {
   next();
 }
 
+// endereço para o log sem segredos: o token do link compartilhado (no caminho) e qualquer
+// token na query viram "***" (quem lê o log não precisa deles e poderia abrir a cápsula)
+export function caminhoParaLog(url) {
+  return String(url)
+    .replace(/(\/compartilhadas\/)[^/?#]+/, "$1***")
+    .replace(/([?&]token=)[^&#]*/gi, "$1***");
+}
+
 export function rotaNaoEncontrada(req, res) {
   res.status(404).json({ erro: "Rota não encontrada." });
 }
@@ -26,7 +34,7 @@ export function tratarErros(erro, req, res, next) {
     return res.status(413).json({ erro: "Requisição grande demais." });
   }
 
-  console.error(`[erro] ${req.method} ${req.originalUrl}:`, erro);
+  console.error(`[erro] ${req.method} ${caminhoParaLog(req.originalUrl)}:`, erro);
   const resposta = { erro: "Erro interno no servidor." };
   if (!PRODUCAO) resposta.detalhe = erro.message; // detalhe técnico só no computador
   res.status(500).json(resposta);

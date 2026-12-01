@@ -3,7 +3,7 @@
 import { describe, it, expect, beforeEach, beforeAll } from "vitest";
 import request from "supertest";
 import { prisma } from "../../db/prisma.js";
-import { obterApp, limparBanco, enviados, ultimoEmail, tokenDoLink, chamar, criarConta, gerarCapsula } from "../ajuda.js";
+import { obterApp, limparBanco, enviados, ultimoEmail, tokenDoLink, chamar, criarConta, gerarCapsula, pedirRedefinicao } from "../ajuda.js";
 
 let app;
 beforeAll(async () => {
@@ -118,8 +118,7 @@ describe("trocar a senha", () => {
     const daTroca = tokenDoLink(ultimoEmail("troca-senha").link);
     expect((await chamar(request(app), "post", "/api/auth/redefinir-senha", { token: daTroca, novaSenha: "escolhida-789" })).status).toBe(400);
 
-    await chamar(request(app), "post", "/api/auth/esqueci-senha", { email });
-    const doEsqueci = tokenDoLink(ultimoEmail("redefinicao").link);
+    const doEsqueci = tokenDoLink((await pedirRedefinicao(email)).email.link);
     expect((await chamar(request(app), "post", "/api/auth/confirmar-troca-senha", { token: doEsqueci })).status).toBe(400);
   });
 
