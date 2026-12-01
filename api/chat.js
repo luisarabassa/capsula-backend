@@ -232,7 +232,7 @@ export function interpretarSemIA(mensagem, capsula) {
   const [daNova] = categoriasNoTexto(depois);
   if (primeira) pedido.categoria = primeira.categoria;
   else if (daNova) pedido.categoria = daNova.categoria;
-  else if (palavra("moletons?").test(texto)) pedido.categoria = "casaco";
+  else if (palavra("moletom|moletons?").test(texto)) pedido.categoria = "casaco";
 
   let daPecaQueSai = { tons: [], cores: [], termos: [], estilos: [] };
   let daPecaQueEntra;
