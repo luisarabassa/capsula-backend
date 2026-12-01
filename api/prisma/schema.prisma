@@ -180,7 +180,6 @@ model Capsula {
   itens        CapsulaPeca[]
   ajustes      AjusteCapsula[]
 
-  @@index([ipHash, criadoEm]) // contagem do limite por IP
   @@index([usuarioId, criadoEm]) // "Minhas cápsulas" e limpeza das anônimas
   @@map("capsulas")
 }
