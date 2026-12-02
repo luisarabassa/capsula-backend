@@ -112,7 +112,7 @@ function penalidadeIdade(item, perfil) {
   let pontos = 0;
   if (ehCurta(item)) pontos += PESO.curta35Mais;
 
-  const estilos = perfil.estilos ?? [];
+  const { estilos } = perfil;
   if (ehConceitual(item) && !estilos.includes("criativo")) {
     const estiloProprio = item.tags.estilo.some(
       (tag) => estilos.includes(tag) && !["basico", "tradicional", "elegante"].includes(tag)
@@ -175,7 +175,7 @@ export function pontuarCandidata(item, selecionadas, perfil, idsDaIA = new Set()
 
   // equilíbrio de estilos: quem escolheu dois estilos (ex.: criativo e esportivo) deve ver os
   // dois nas calças, nos tênis etc., e não só o que tem mais afinidade com as ocasiões
-  const estiloNovo = (perfil.estilos ?? []).some(
+  const estiloNovo = perfil.estilos.some(
     (estilo) => item.tags.estilo.includes(estilo) && !daCategoria.some((p) => p.tags.estilo.includes(estilo))
   );
   if (daCategoria.length > 0 && estiloNovo) pontos += PESO.estiloNovoNaCategoria;
@@ -259,7 +259,7 @@ export function montarCapsula(catalogo, idsEscolhidosPelaIA, perfil, sorteio = e
   // sorteio feito uma vez por cápsula (ver CHANCE_CAMISA_DE_TIME)
   perfil = {
     ...perfil,
-    camisaDeTimeLiberada: (perfil.estilos ?? []).includes("esportivo") && Math.random() < CHANCE_CAMISA_DE_TIME
+    camisaDeTimeLiberada: perfil.estilos.includes("esportivo") && Math.random() < CHANCE_CAMISA_DE_TIME
   };
   const cotas = cotasDo(perfil.genero);
   const pecas = pecasDoGenero(catalogo, perfil.genero);

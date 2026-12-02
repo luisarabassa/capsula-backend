@@ -88,7 +88,7 @@ function corDaPeca(item) {
 
 // quando nenhuma peça tem o tom pedido, a mais próxima: pastel -> claras e neutras;
 // terroso -> marrons, beges e vinhos; escuro -> pretas e marinho; vibrante -> cores fortes
-function proximidadeDoTom(item, tons) {
+export function proximidadeDoTom(item, tons) {
   const cor = corDaPeca(item);
   let pontos = 0;
   for (const tom of tons) {
@@ -368,7 +368,7 @@ function atende(item, criterios) {
 }
 
 // a peça nova precisa conversar com a peça de referência ("para usar com esse vestido")
-function harmoniaCom(item, referencia) {
+export function harmoniaCom(item, referencia) {
   if (!referencia) return 0;
   let pontos = 0;
   if (item.cor === referencia.cor) pontos += 3;
@@ -738,6 +738,5 @@ export function validarAjuste({ capsula, catalogo, acao, trocasPedidas, liberarG
     }
     if (nova) entrando.add(nova.id);
   }
-  if (trocas.length === 0) throw new Error("Pedido inválido.");
   return trocas;
 }

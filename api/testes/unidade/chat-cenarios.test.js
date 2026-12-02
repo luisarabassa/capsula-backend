@@ -1,7 +1,7 @@
 // Chatbot: cada caminho da escolha de peças (resolverPedido), com um catálogo pequeno e
 // controlado, para o resultado não depender do catálogo real
 import { describe, it, expect } from "vitest";
-import { resolverPedido, interpretarSemIA, pedidoVazio } from "../../chat.js";
+import { resolverPedido, interpretarSemIA, pedidoVazio, proximidadeDoTom, harmoniaCom, sanitizarPedido, montarPromptChat, validarAjuste } from "../../chat.js";
 
 // peça mínima no formato do catálogo
 function p(id, categoria, { genero = "feminino", cor = "preto", tons = ["escuro"], estilo = ["basico"], ...extra } = {}) {
@@ -228,5 +228,98 @@ describe("palavras-chave (sem IA)", () => {
   it("moletom sem categoria vira casaco; pedido só com características vira troca", () => {
     expect(interpretarSemIA("um moletom", c).categoria).toBe("casaco");
     expect(interpretarSemIA("calça vermelha", c).intencao).toBe("trocar");
+  });
+});
+
+describe("casos menos comuns da escolha", () => {
+  it("proximidade do tom: cada tom favorece as cores parecidas e as escuras só contam no 'escuro'", () => {
+    const peca = (cor, corDetalhe, tons = []) => p(`x-${cor}`, "vestido", { cor, corDetalhe, tons });
+    expect(proximidadeDoTom(peca("rosa", "rosa claro"), ["pastel"])).toBe(3);
+    expect(proximidadeDoTom(peca("branco"), ["pastel"])).toBe(3);
+    expect(proximidadeDoTom(peca("amarelo", "creme"), ["pastel"])).toBe(3);
+    expect(proximidadeDoTom(peca("marrom"), ["terroso"])).toBe(3);
+    expect(proximidadeDoTom(peca("vermelho", "vinho"), ["terroso"])).toBe(3);
+    expect(proximidadeDoTom(peca("laranja", "caramelo"), ["terroso"])).toBe(3);
+    expect(proximidadeDoTom(peca("preto", null, ["escuro"]), ["escuro"])).toBe(3);
+    expect(proximidadeDoTom(peca("azul", "azul-marinho"), ["escuro"])).toBe(3);
+    expect(proximidadeDoTom(peca("verde", "verde escuro"), ["escuro"])).toBe(3);
+    expect(proximidadeDoTom(peca("vermelho"), ["vibrante"])).toBe(3);
+    expect(proximidadeDoTom(peca("cinza"), ["neutro"])).toBe(3);
+    expect(proximidadeDoTom(peca("cinza"), ["vibrante"])).toBe(0);
+    expect(proximidadeDoTom(peca("vermelho"), ["neutro"])).toBe(0);
+    expect(proximidadeDoTom(peca("preto", null, ["escuro"]), ["pastel"])).toBe(-2);
+    expect(proximidadeDoTom(p("sem-cor", "vestido", { cor: null, tons: null }), ["escuro"])).toBe(0);
+  });
+
+  it("harmonia com a peça de referência: mesma cor, neutras, estilos e tons em comum", () => {
+    const ref = p("ref", "vestido", { cor: "vermelho", tons: ["vibrante"], estilo: ["romantico"] });
+    expect(harmoniaCom(p("a", "tenis"), undefined)).toBe(0);
+    expect(harmoniaCom(p("a", "tenis", { cor: "vermelho", tons: ["vibrante"], estilo: ["romantico"] }), ref)).toBe(4.5);
+    expect(harmoniaCom(p("b", "tenis", { cor: "bege", tons: [], estilo: [] }), ref)).toBe(2);
+    expect(harmoniaCom(p("c", "tenis", { cor: "bege", tons: null, estilo: [] }), p("r2", "vestido", { cor: "preto", tons: null }))).toBe(1.5);
+  });
+
+  it("pedido vindo da IA: peça anterior e 'combinar com' só valem com ids da cápsula", () => {
+    const c = capsula("mulher", { vistas: ["vestido-vermelho"] });
+    const ok = sanitizarPedido({ intencao: "voltar", pecaAnterior: "vestido-vermelho", criterios: { combinarCom: "vestido-preto" } }, c);
+    expect(ok.pecaAnterior).toBe("vestido-vermelho");
+    expect(ok.criterios.combinarCom).toBe("vestido-preto");
+    const falso = sanitizarPedido({ intencao: "voltar", pecaAnterior: "inventada", criterios: { combinarCom: "inventada" } }, c);
+    expect(falso.pecaAnterior).toBeNull();
+    expect(falso.criterios.combinarCom).toBeNull();
+    expect(sanitizarPedido(null, c).intencao).toBe("conversa");
+  });
+
+  it("palavras-chave: 'clarinho' vira pastel, 'para usar com' acha a referência e a peça que sai", () => {
+    const c = capsula();
+    expect(interpretarSemIA("quero um vestido clarinho", c).criterios.tons).toEqual(["pastel"]);
+    expect(interpretarSemIA("quero um vestido pastel clarinho", c).criterios.tons).toEqual(["pastel"]);
+    const comVestido = interpretarSemIA("troca o tênis para usar com esse vestido", c);
+    expect(comVestido.criterios.combinarCom).toBe("vestido-preto");
+    expect(comVestido.categoria).toBe("tenis");
+    // mais de uma calça: a referência fica em aberto
+    expect(interpretarSemIA("troca o tênis para usar com essa calça", c).criterios.combinarCom).toBeNull();
+    // "com" seguido de algo que não é peça
+    expect(interpretarSemIA("troca o tênis com urgência", c).categoria).toBe("tenis");
+    // só a peça nova tem categoria ("por uma saia")
+    expect(interpretarSemIA("troca por uma saia", c).categoria).toBe("calca");
+    // a característica da peça que sai identifica qual é
+    expect(interpretarSemIA("troca a calça jeans por uma de linho", c).alvo).toBe("calca-jeans-reta");
+    expect(interpretarSemIA("troca a calça bege por uma de moletom", c).alvo).toBeNull(); // duas são bege
+    // só um estilo, sem verbo: vira troca
+    expect(interpretarSemIA("um vestido romântico", c).intencao).toBe("trocar");
+  });
+
+  it("tirar uma das 12 sem ter complementos, e com complementos que não batem", () => {
+    expect(resolver(capsula(), { intencao: "remover", categoria: "bolsa", alvo: "inexistente" }).texto).toContain("ainda não tem complementos");
+    expect(resolver(capsula("mulher", { complementos: ["cinto-marrom"] }), { intencao: "remover", categoria: "vestido", alvo: "inexistente" }).texto).toContain("Não achei essa peça");
+  });
+
+  it("textos para categorias sem nome (pedido sem categoria) e termos que não são material", () => {
+    const c = capsula();
+    expect(resolver(c, { intencao: "trocar", alvo: "vestido-preto", criterios: { termos: ["cropped"], tons: ["pastel"] } }).texto).toMatch(/cropped/);
+    const gen = resolverPedido({ capsula: c, catalogo: CATALOGO, pedido: pedido({ intencao: "adicionar", categoria: "relogio" }) }).resposta;
+    expect(gen.tipo).toBe("mensagem");
+  });
+});
+
+describe("prompt do chat com dados incompletos", () => {
+  it("peças sem tipo/material/tons, perfil sem gênero e faixa, histórico com as duas falas", () => {
+    const c = capsula("mulher", { complementos: ["cinto-marrom"], saidas: ["vestido-vermelho"] });
+    c.perfil = { ...c.perfil, genero: "outro", faixaEtaria: null };
+    c.itens[0].peca = { ...c.itens[0].peca, tipo: undefined, material: undefined, tons: [], corDetalhe: undefined };
+    const prompt = montarPromptChat(c, "oi", [{ autor: "pessoa", texto: "oi" }, { autor: "estilista", texto: "olá" }], CATALOGO);
+    expect(prompt).toContain("PERFIL: não informado, idade não informada");
+    expect(prompt).toContain("Pessoa: oi\nEstilista: olá");
+    expect(prompt).toContain("- vestido-preto | vestido | preto | estilo: basico");
+    expect(prompt).toContain("- cinto-marrom |");
+    expect(prompt).toContain("- vestido-vermelho |");
+    expect(prompt).not.toContain("- nenhum");
+  });
+
+  it("ajuste 'remover' com peça entrando é recusado", () => {
+    const c = capsula("mulher", { complementos: ["cinto-marrom"] });
+    expect(() => validarAjuste({ capsula: c, catalogo: CATALOGO, acao: "remover", trocasPedidas: [{ sai: "cinto-marrom", entra: "vestido-vermelho" }] }))
+      .toThrow("Pedido inválido.");
   });
 });

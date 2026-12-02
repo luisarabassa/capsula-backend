@@ -385,12 +385,12 @@ npm run test:cobertura                # + relatório de cobertura (abra cobertur
 - **Variáveis:** os testes não usam o `.env` (`testes/config.js` define tudo, com segredos falsos).
 - **IA e e-mail sempre simulados** (`testes/setup.js`): nenhuma chamada ao OpenRouter e nenhum e-mail de verdade. Os testes leem os links de confirmação dos e-mails simulados.
 - **Redes diferentes:** os testes mandam o cabeçalho `X-Forwarded-For` (o app confia em 1 proxy nos testes) para simular pessoas em redes diferentes.
-- **Cobertura mínima:** 90% de linhas, comandos e funções (80% de ramificações); abaixo disso, `npm run test:cobertura` falha. `server.js` fica de fora (só abre a porta).
+- **Cobertura mínima:** 95% de linhas, comandos, funções e ramificações (cada caminho de um if/else); abaixo disso, `npm run test:cobertura` falha. `server.js` fica de fora (só abre a porta).
 
 | Pasta | O que testa |
 |---|---|
-| `testes/unidade/` | Funções sem banco: motor da cápsula, chatbot (interpretação, conferência do pedido da IA, validação de ajustes e, em `chat-cenarios.test.js`, cada caminho da escolha de peças com um catálogo pequeno e controlado), IA (prompt, rodízio de modelos, `textoSeguro`), esquemas do Zod, criptografia, e-mails, faixas, gêneros, tons e configuração (a API não sobe sem os segredos; limites com o banco fora do ar) |
-| `testes/rotas/` | Rotas com o banco: cadastro com confirmação por e-mail, login e limites, esqueci a senha, conta (troca de e-mail e de senha pelo e-mail), geração, Minhas cápsulas, compartilhamento por link, chatbot, limpeza e falhas (e-mail que não sai, duas abas mexendo na mesma cápsula, links usados fora de ordem) |
+| `testes/unidade/` | Funções sem banco: motor da cápsula, chatbot (interpretação, conferência do pedido da IA, validação de ajustes e, em `chat-cenarios.test.js`, cada caminho da escolha de peças com um catálogo pequeno e controlado), IA (prompt, rodízio de modelos, `textoSeguro`), esquemas do Zod, criptografia, e-mails, faixas, gêneros, tons e configuração (a API não sobe sem os segredos; limites com o banco fora do ar; valores padrão sem o `.env`). Em `casos-raros.test.js`, peças com campos faltando e respostas da IA incompletas |
+| `testes/rotas/` | Rotas com o banco: cadastro com confirmação por e-mail, login e limites, esqueci a senha, conta (troca de e-mail e de senha pelo e-mail), geração, Minhas cápsulas, compartilhamento por link, chatbot, limpeza e falhas (e-mail que não sai, duas abas mexendo na mesma cápsula, links usados fora de ordem). Em `casos-raros.test.js`, corridas entre dois pedidos e erros inesperados do banco |
 
 Testes de segurança incluídos (vários vieram do pentest de 01/12): pedidos ao mesmo tempo contra os limites, IPv6 trocando de endereço, cadastro de novo com o e-mail de outra pessoa, nome com link, muitos e-mails para o mesmo endereço, teto diário da IA, histórico do chat forjado, mudar o id na URL (IDOR), link compartilhado sem dados da dona, nenhuma resposta revela quem tem conta, links de uso único e com prazo, limites de tentativa, injeção de prompt (geração e chatbot), campos extras ignorados (`admin: true`), escrita só em JSON (CSRF), rotas inexistentes (`/api/admin`) e cabeçalhos de segurança.
 
@@ -491,7 +491,6 @@ São dois projetos na Vercel: a API (este repositório, pasta `api`) e o front (
 - O catálogo masculino ainda é menor que o feminino; com o motor só de regras (sem a IA), perfis parecidos recebem cápsulas parecidas.
 - O limite de gerações é por rede (IP ou /64) e os valores atuais são provisórios; o teto diário da IA (`LIMITE_IA_DIA`) protege a conta do OpenRouter mesmo contra muitas redes. Para o lançamento, a ideia é um limite maior para quem está logado e limite por conta.
 - Os modelos gratuitos têm cota e disponibilidade variáveis.
-- Ainda não há testes automatizados (meta do projeto: cobertura acima de 80%).
 - Quem recebe um link ainda não pode salvar uma cópia da cápsula na própria conta.
 - O catálogo tem poucas peças de alguns tons (só 2 vestidos pastéis, poucas calças de moletom femininas); como o chatbot não repete peças, essas opções acabam rápido.
 - Planejado: validar a rota de geração com Zod.

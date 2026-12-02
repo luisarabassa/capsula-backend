@@ -115,7 +115,8 @@ async function executarTrocas(tx, capsulaId, trocas) {
       const ocupada = await tx.capsulaPeca.findUnique({ where: { capsulaId_posicao: { capsulaId, posicao } } });
       if (ocupada) throw new ConflitoAjuste();
       await tx.capsulaPeca.create({ data: { capsulaId, posicao, pecaId: entrou, complemento: Boolean(complemento) } });
-    } else if (saiu) {
+    } else {
+      // só saiu (validarAjuste nunca manda troca sem peça nenhuma)
       const { count } = await tx.capsulaPeca.deleteMany({ where: { capsulaId, posicao, pecaId: saiu } });
       if (count !== 1) throw new ConflitoAjuste();
     }

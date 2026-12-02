@@ -130,7 +130,7 @@ REGRAS OBRIGATÓRIAS:
 - Um guarda-roupa cápsula é feito de peças que se combinam entre si. Monte uma base com cores neutras (${CORES_NEUTRAS.join(", ")}) e use no máximo ${limiteDestaques(paleta)} peças de destaque (cor forte ou estampada).
 - Dentro da mesma categoria, escolha modelos DIFERENTES (campo "modelo"). Nunca escolha duas peças do mesmo modelo, nem a mesma peça em outra cor.
 - Peças "marcantes" ou estampadas contam como peças de destaque. ${acabamento}
-- Evite excesso de jeans: no máximo ${jeans.total} peças jeans na cápsula inteira e no máximo ${jeans.calcas} ${jeans.calcas === 1 ? "calça jeans" : "calças jeans"}.
+- Evite excesso de jeans: no máximo ${jeans.total} peças jeans na cápsula inteira e no máximo ${jeans.calcas} calça(s) jeans.
 - ${combinacao}${mistura}
 - O catálogo não tem preço nem qualidade, então use o estilo como indicador das prioridades: peças "basico" e de paleta neutra tendem a ser mais versáteis; "tradicional" e "elegante" tendem a ser mais duráveis; "criativo" e "romantico" tendem a gerar identificação imediata.
 - Considere a faixa etária para escolher modelagens e propostas coerentes com a fase de vida e a rotina típica dessa idade, sem estereótipos: a idade ajusta a escolha, mas o estilo declarado tem prioridade.${faixa35Mais(faixaEtaria) ? `

@@ -59,6 +59,20 @@ describe("configuração obrigatória (.env)", () => {
   });
 });
 
+describe("valores padrão (variável ausente no .env)", () => {
+  it("cada limite e configuração tem um padrão seguro", async () => {
+    for (const nome of ["FRONT_URL", "TRUST_PROXY", "LIMITE_CAPSULAS_SALVAS", "DIAS_RETENCAO_ANONIMAS",
+      "LIMITE_GERACAO_HORA", "LIMITE_GERACAO_DIA", "LIMITE_CHAT_HORA", "LIMITE_IA_DIA"]) vi.stubEnv(nome, "");
+    vi.resetModules();
+    expect((await import("../../config.js")).FRONT_URL).toBe("http://localhost:5173");
+    expect((await import("../../db/capsulas.js")).LIMITE_CAPSULAS_SALVAS).toBe(10);
+    expect((await import("../../db/limpeza.js")).DIAS_RETENCAO_ANONIMAS).toBe(7);
+    await import("../../middlewares/limites.js"); // 5 e 20 gerações, 40 mensagens, 1000 chamadas à IA
+    const { criarApp } = await import("../../app.js");
+    expect(criarApp([]).get("trust proxy")).toBe(0); // sem proxy: ninguém forja o IP pelo cabeçalho
+  });
+});
+
 describe("limites com o banco fora do ar", () => {
   async function limiteSemBanco(opcoes) {
     vi.doMock("../../db/prisma.js", () => ({
