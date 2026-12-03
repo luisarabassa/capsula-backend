@@ -193,6 +193,26 @@ export async function excluirDoUsuario(capsulaId, usuarioId) {
   return count === 1;
 }
 
+// cápsula recém-gerada que a pessoa quer abrir de novo (ex.: atingiu o limite de gerações e
+// quer voltar para a última que gerou, que não salvou). As mesmas condições do "salvar" e do
+// chatbot: ainda anônima, gerada há menos de 24 h e a partir da mesma rede. O id fica só no
+// navegador de quem gerou, então a rede sozinha não basta (ninguém da mesma rede vê a cápsula
+// de outra pessoa). Devolve só o que a tela mostra: nada das respostas do questionário.
+export async function buscarRecente(capsulaId, ipHash) {
+  const capsula = await prisma.capsula.findFirst({
+    where: { id: capsulaId, usuarioId: null, ipHash, criadoEm: { gte: new Date(Date.now() - DIA_MS) } },
+    select: {
+      id: true,
+      explicacao: true,
+      itens: SELECT_ITENS,
+      _count: { select: { ajustes: { where: { desfeito: false } } } }
+    }
+  });
+  if (!capsula) return null;
+  const { itens, _count, ...resto } = capsula;
+  return { ...resto, ...separarItens(itens), podeDesfazer: _count.ajustes > 0 };
+}
+
 // --- Compartilhar por link (RF013, RNF006) ---
 // O link leva um token aleatório de 256 bits (43 caracteres em base64url), e não o id da
 // cápsula: ninguém consegue adivinhar o link de outra cápsula nem chegar nela pelo id.

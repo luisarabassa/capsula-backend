@@ -262,3 +262,47 @@ describe("compartilhar por link", () => {
     expect(res.status).toBe(429);
   });
 });
+
+describe("abrir de novo a última cápsula gerada (sem salvar)", () => {
+  const recente = (id, rede = REDE_A, agente = request(app)) => chamar(agente, "get", `/api/capsulas/${id}/recente`, undefined, rede);
+
+  it("quem gerou abre de novo depois de atingir o limite e ainda consegue salvar", async () => {
+    const r = await gerarCapsula(request(app));
+    for (let i = 0; i < 4; i++) await gerarCapsula(request(app));
+    expect((await chamar(request(app), "post", "/api/capsula/gerar", PERFIL)).status).toBe(429);
+
+    const res = await recente(r.id);
+    expect(res.status).toBe(200);
+    expect(res.headers["cache-control"]).toBe("no-store");
+    expect(res.body.id).toBe(r.id);
+    expect(res.body.itens.map((p) => p.id)).toEqual(r.itens.map((p) => p.id));
+    expect(res.body).toMatchObject({ explicacao: r.explicacao, complementos: [], podeDesfazer: false });
+    // só o que a tela mostra: nada da rede nem das respostas do questionário
+    expect(Object.keys(res.body).sort()).toEqual(["complementos", "explicacao", "id", "itens", "podeDesfazer"]);
+    // e dá para salvar e conversar com a estilista
+    const { agente } = await criarConta(app);
+    expect((await chamar(agente, "post", `/api/capsulas/${r.id}/salvar`, {})).status).toBe(200);
+  });
+
+  it("outra rede, cápsula já salva, com mais de 24 h ou id inválido: 404 igual ao de quem não existe", async () => {
+    const r = await gerarCapsula(request(app));
+    const naoExiste = await recente("3f1c2a4e-1b2c-4d5e-8f90-123456789abc");
+    expect(naoExiste.status).toBe(404);
+    expect((await recente(r.id, REDE_B)).body).toEqual(naoExiste.body);
+    expect((await recente("nao-e-uuid")).status).toBe(404);
+
+    await prisma.capsula.update({ where: { id: r.id }, data: { criadoEm: new Date(Date.now() - 25 * 60 * 60 * 1000) } });
+    expect((await recente(r.id)).status).toBe(404);
+
+    const outra = await gerarCapsula(request(app));
+    const { agente } = await criarConta(app);
+    await chamar(agente, "post", `/api/capsulas/${outra.id}/salvar`, {});
+    expect((await recente(outra.id)).status).toBe(404); // salva: fica em Minhas cápsulas, só para a dona
+  });
+
+  it("limite contra robôs tentando ids", async () => {
+    const { hashIp } = await import("../../db/cripto.js");
+    await prisma.limiteTentativa.create({ data: { chave: `recente:${hashIp(REDE_A)}`, inicio: new Date(), contagem: 60 } });
+    expect((await recente("3f1c2a4e-1b2c-4d5e-8f90-123456789abc")).status).toBe(429);
+  });
+});

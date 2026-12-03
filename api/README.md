@@ -101,6 +101,7 @@ Os modelos gratuitos mudam com frequência. Para ver os que existem hoje, rode `
 | `PATCH /api/conta/senha` | Sim | `senhaAtual`, `novaSenha` → manda um link (30 min) para o e-mail da conta; a senha só muda no clique |
 | `POST /api/auth/confirmar-troca-senha` | Não | `token` (do link) → grava a senha nova e derruba todas as sessões |
 | `DELETE /api/conta` | Sim | `senha` → apaga a conta e as cápsulas salvas |
+| `GET /api/capsulas/:id/recente` | Não | Abre de novo a última cápsula gerada e não salva (ex.: depois de atingir o limite de gerações): só para quem a gerou (o id fica no navegador dessa pessoa + mesma rede, até 24 h). Devolve `id`, `explicacao`, `itens`, `complementos` e `podeDesfazer`, sem as respostas do questionário; nos outros casos, `404`. Limite: 60 a cada 15 min por rede |
 | `POST /api/capsulas/:id/salvar` | Sim | `nome` (opcional) → salva na conta uma cápsula gerada há menos de 24 h (`409` se a conta já tem o máximo de salvas) |
 | `GET /api/capsulas` | Sim | Lista as cápsulas salvas da pessoa, da mais recente para a mais antiga |
 | `GET /api/capsulas/:id` | Sim | Uma cápsula salva, com as respostas do questionário e as peças |

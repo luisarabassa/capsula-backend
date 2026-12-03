@@ -2,7 +2,7 @@
 // compartilhar (com login); ver uma cápsula compartilhada pelo link (sem login)
 import { Router } from "express";
 import { waitUntil } from "@vercel/functions";
-import { limiteGeracaoHora, limiteGeracaoDia, limiteCompartilhada } from "../middlewares/limites.js";
+import { limiteGeracaoHora, limiteGeracaoDia, limiteCompartilhada, limiteRecente } from "../middlewares/limites.js";
 import { exigirLogin } from "../middlewares/sessao.js";
 import { validar, validarIdCapsula, CAPSULA_NAO_ENCONTRADA } from "../middlewares/validar.js";
 import * as esquemas from "./esquemas.js";
@@ -16,6 +16,7 @@ import {
   compartilharDoUsuario,
   pararDeCompartilharDoUsuario,
   buscarCompartilhada,
+  buscarRecente,
   LIMITE_CAPSULAS_SALVAS
 } from "../db/capsulas.js";
 import { montarPrompt, obterEscolhaDaIA, explicacaoFallback } from "../ia.js";
@@ -91,6 +92,16 @@ export function rotasCapsulas(catalogo) {
     }
 
     res.json({ id, itens, explicacao, fallback, uso });
+  });
+
+  // abre de novo a última cápsula gerada e não salva (ex.: depois de atingir o limite de gerações),
+  // para salvar ou ajustar com a estilista. Só quem gerou (id guardado no navegador + mesma rede,
+  // até 24 h); para os outros, 404 como uma cápsula que não existe.
+  rotas.get("/capsulas/:id/recente", limiteRecente, validarIdCapsula, async (req, res) => {
+    res.set("Cache-Control", "no-store");
+    const capsula = await buscarRecente(req.params.id, hashIp(req.ip));
+    if (!capsula) return res.status(404).json({ erro: "Esta cápsula não está mais disponível. Ela fica guardada por 24 h depois de gerada." });
+    res.json(capsula);
   });
 
   // liga a cápsula anônima (recém-gerada) à conta de quem está logado.

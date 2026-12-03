@@ -174,6 +174,15 @@ export const limiteAjustes = limite({
   mensagem: "Muitas mudanças na cápsula a partir desta rede."
 });
 
+// abrir de novo a última cápsula gerada (sem login): folgado para quem volta à tela, mas segura
+// um robô tentando ids
+export const limiteRecente = limite({
+  nome: "recente",
+  janelaMs: 15 * MINUTO,
+  maximo: 60,
+  mensagem: "Muitas tentativas de abrir cápsulas a partir desta rede."
+});
+
 // página pública da cápsula compartilhada: folgado para quem abre o link várias vezes,
 // mas segura um robô tentando adivinhar links
 export const limiteCompartilhada = limite({
