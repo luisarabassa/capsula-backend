@@ -4,6 +4,9 @@ import { prisma } from "./db/prisma.js";
 import { carregarCatalogo } from "./db/pecas.js";
 import { limparDadosVencidos, DIAS_RETENCAO_ANONIMAS } from "./db/limpeza.js";
 import { prepararCatalogo, verificarModelos, descreverModelos } from "./ia.js";
+// a Vercel procura o ponto de entrada da API pelo arquivo que importa o express:
+// por isso o express() é criado aqui e entregue ao criarApp
+import express from "express";
 import { criarApp } from "./aplicacao.js";
 
 const PORT = process.env.PORT || 3000;
@@ -34,7 +37,7 @@ if (!porGenero.masculino) {
 }
 
 // middlewares e rotas ficam em aplicacao.js (o mesmo app é usado pelos testes)
-const app = criarApp(catalogo);
+const app = criarApp(catalogo, express());
 
 // no Express 5, se a porta não abrir (ex.: já tem outro servidor nela), o erro chega
 // aqui no callback em vez de derrubar o processo; sem esta checagem ele "sobe" e fecha calado

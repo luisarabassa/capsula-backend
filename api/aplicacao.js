@@ -14,9 +14,9 @@ import { rotasConta } from "./routes/conta.js";
 import { rotasCapsulas } from "./routes/capsulas.js";
 import { rotasChat } from "./routes/chat.js";
 
-// recebe o catálogo já carregado do banco (ver server.js)
-export function criarApp(catalogo) {
-  const app = express();
+// recebe o catálogo já carregado do banco (ver server.js). O server.js passa o próprio
+// express(): a Vercel só aceita como ponto de entrada um arquivo que importe o express.
+export function criarApp(catalogo, app = express()) {
 
   // cada chamada à IA passa pelo teto do dia (LIMITE_IA_DIA), somando todas as pessoas
   definirGuardaIA(reservarChamadaIA);
