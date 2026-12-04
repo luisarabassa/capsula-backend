@@ -7,7 +7,7 @@ import request from "supertest";
 import { prisma } from "../db/prisma.js";
 import { carregarCatalogo } from "../db/pecas.js";
 import { prepararCatalogo } from "../ia.js";
-import { criarApp } from "../app.js";
+import { criarApp } from "../aplicacao.js";
 import { enviados } from "../email.js";
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,7 +18,7 @@ export function catalogoDoJson() {
 }
 
 let pronto;
-// o app de verdade (app.js) com o catálogo lido do banco de teste
+// o app de verdade (aplicacao.js) com o catálogo lido do banco de teste
 export async function obterApp() {
   pronto ??= (async () => {
     const catalogo = await carregarCatalogo();

@@ -20,7 +20,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["*.js", "db/**/*.js", "routes/**/*.js", "middlewares/**/*.js"],
-      // server.js só sobe a porta (o app testado é o de app.js)
+      // server.js só sobe a porta (o app testado é o de aplicacao.js)
       exclude: ["server.js", "vitest.config.js", "testes/**", "scripts/**", "prisma/**"],
       reporter: ["text", "html", "json-summary"],
       reportsDirectory: "cobertura",

@@ -4,7 +4,7 @@ import { prisma } from "./db/prisma.js";
 import { carregarCatalogo } from "./db/pecas.js";
 import { limparDadosVencidos, DIAS_RETENCAO_ANONIMAS } from "./db/limpeza.js";
 import { prepararCatalogo, verificarModelos, descreverModelos } from "./ia.js";
-import { criarApp } from "./app.js";
+import { criarApp } from "./aplicacao.js";
 
 const PORT = process.env.PORT || 3000;
 
@@ -33,7 +33,7 @@ if (!porGenero.masculino) {
   console.warn("AVISO: nenhuma peça masculina no catálogo. Pare a API, rode npm run db:generate e npm run db:seed e suba de novo.");
 }
 
-// middlewares e rotas ficam em app.js (o mesmo app é usado pelos testes)
+// middlewares e rotas ficam em aplicacao.js (o mesmo app é usado pelos testes)
 const app = criarApp(catalogo);
 
 // no Express 5, se a porta não abrir (ex.: já tem outro servidor nela), o erro chega

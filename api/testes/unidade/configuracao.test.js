@@ -68,7 +68,7 @@ describe("valores padrão (variável ausente no .env)", () => {
     expect((await import("../../db/capsulas.js")).LIMITE_CAPSULAS_SALVAS).toBe(10);
     expect((await import("../../db/limpeza.js")).DIAS_RETENCAO_ANONIMAS).toBe(7);
     await import("../../middlewares/limites.js"); // 5 e 20 gerações, 40 mensagens, 1000 chamadas à IA
-    const { criarApp } = await import("../../app.js");
+    const { criarApp } = await import("../../aplicacao.js");
     expect(criarApp([]).get("trust proxy")).toBe(0); // sem proxy: ninguém forja o IP pelo cabeçalho
   });
 });

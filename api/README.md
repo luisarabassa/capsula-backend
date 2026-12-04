@@ -374,7 +374,7 @@ Comandos do Docker: `docker compose stop` / `start` para desligar e ligar o banc
 
 ## Testes automatizados (RNF012)
 
-Vitest + Supertest, com o app de verdade (`app.js`) e um **banco de teste separado** do banco de desenvolvimento.
+Vitest + Supertest, com o app de verdade (`aplicacao.js`) e um **banco de teste separado** do banco de desenvolvimento.
 
 ```bash
 docker compose up -d postgres-teste   # banco de teste (porta 5434, fica na memória do contêiner)
@@ -400,7 +400,7 @@ Testes de segurança incluídos (vários vieram do pentest de 01/12): pedidos ao
 ```
 api/
 ├── server.js                 # sobe a API: carrega o catálogo, abre a porta e agenda a limpeza
-├── app.js                    # app do Express: middlewares e rotas (usado também pelos testes)
+├── aplicacao.js              # app do Express: middlewares e rotas (usado também pelos testes)
 ├── opcoes.js                 # respostas aceitas no questionário
 ├── ia.js                     # prompt, comunicação com o OpenRouter e rodízio de modelos
 ├── capsula.js                # motor de regras que monta a cápsula
