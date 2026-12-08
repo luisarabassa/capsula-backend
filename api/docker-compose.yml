@@ -2,7 +2,7 @@
 # Subir:   docker compose up -d
 # Parar:   docker compose down        (os dados continuam no volume)
 # Zerar:   docker compose down -v     (apaga o banco; depois rode migrate + seed de novo)
-# Usuário e senha abaixo são só para o banco local, nunca para staging/produção.
+# Usuário e senha abaixo são só para o banco local, nunca para a produção.
 services:
   postgres:
     image: postgres:17-alpine

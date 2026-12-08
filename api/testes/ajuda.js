@@ -30,8 +30,16 @@ export async function obterApp() {
   return pronto;
 }
 
-// apaga tudo o que os testes criam (o catálogo fica)
+// espera terminar o que a API deixou rodando depois de responder (ver testes/setup.js)
+export async function esperarSegundoPlano() {
+  const pendentes = globalThis.__segundoPlano;
+  while (pendentes.length) await Promise.allSettled(pendentes.splice(0));
+}
+
+// apaga tudo o que os testes criam (o catálogo fica). Antes, espera o segundo plano do teste
+// anterior, que senão gravaria no banco já limpo do teste seguinte.
 export async function limparBanco() {
+  await esperarSegundoPlano();
   await prisma.$executeRawUnsafe(
     'TRUNCATE usuarios, capsulas, capsula_pecas, ajustes_capsula, tokens_redefinicao, tokens_confirmacao, limites_tentativas, sessoes_encerradas CASCADE'
   );

@@ -6,6 +6,17 @@
 import { vi, beforeEach, afterAll } from "vitest";
 import { prisma } from "../db/prisma.js";
 
+// trabalho que a API deixa rodando depois de responder (e-mails, waitUntil da Vercel). Os testes
+// esperam por ele com esperarSegundoPlano() (testes/ajuda.js) em vez de esperar um tempo fixo,
+// e a limpeza do banco espera também: nada de um teste continua rodando dentro do próximo.
+const segundoPlano = vi.hoisted(() => (globalThis.__segundoPlano = []));
+
+vi.mock("@vercel/functions", () => ({
+  waitUntil: (promessa) => {
+    segundoPlano.push(Promise.resolve(promessa).catch(() => {}));
+  }
+}));
+
 vi.mock("../email.js", () => {
   const enviados = [];
   const registrar = (tipo) => vi.fn(async (dados) => {
@@ -15,7 +26,7 @@ vi.mock("../email.js", () => {
     enviados,
     // igual ao de verdade, sem o waitUntil da Vercel
     enviarEmSegundoPlano: (promessa, descricao) => {
-      promessa.catch((erro) => console.error(`[e-mail] falha ao enviar ${descricao}:`, erro.message));
+      segundoPlano.push(promessa.catch((erro) => console.error(`[e-mail] falha ao enviar ${descricao}:`, erro.message)));
     },
     enviarLinkRedefinicao: registrar("redefinicao"),
     enviarLinkConfirmacao: registrar("confirmacao"),

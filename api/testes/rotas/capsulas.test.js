@@ -4,7 +4,7 @@ import { describe, it, expect, beforeEach, beforeAll } from "vitest";
 import request from "supertest";
 import { prisma } from "../../db/prisma.js";
 import {
-  obterApp, limparBanco, chamar, criarConta, gerarCapsula, simularIA, respostaIA, PERFIL, REDE_A, REDE_B
+  obterApp, limparBanco, chamar, criarConta, gerarCapsula, simularIA, respostaIA, esperarSegundoPlano, PERFIL, REDE_A, REDE_B
 } from "../ajuda.js";
 
 let app;
@@ -34,7 +34,8 @@ describe("gerar cápsula", () => {
     const r = await gerarCapsula(request(app));
     expect(r.fallback).toBe(false);
     expect(r.explicacao).toBe("Uma base neutra e versátil para o trabalho.");
-    expect(r.uso).toEqual({ total_tokens: 42 });
+    expect(r.uso).toBeUndefined(); // os tokens usados ficam só no banco
+    expect((await prisma.capsula.findUnique({ where: { id: r.id } })).tokensUsados).toBe(42);
   });
 
   it("explicação da IA com link é trocada pelo texto padrão (vai para o link compartilhado)", async () => {
@@ -89,7 +90,7 @@ describe("gerar cápsula", () => {
   it("quem está logado fica com a faixa etária no perfil", async () => {
     const { agente } = await criarConta(app);
     await gerarCapsula(agente, { ...PERFIL, faixaEtaria: "45a54" });
-    await new Promise((r) => setTimeout(r, 100));
+    await esperarSegundoPlano();
     expect((await chamar(agente, "get", "/api/auth/eu")).body.usuario.faixaEtaria).toBe("45a54");
   });
 

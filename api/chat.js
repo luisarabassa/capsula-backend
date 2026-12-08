@@ -469,120 +469,130 @@ const SUGESTOES = ["Trocar uma peça", "Adicionar um complemento", "Quero uma pe
 // Também devolve "vistas": ids oferecidos agora, que a rota grava em pecasVistas.
 // Função pura (sem banco), para poder ser testada.
 export function resolverPedido({ capsula, catalogo, pedido, resposta = "" }) {
-  const principais = capsula.itens.filter((item) => !item.complemento);
-  const complementos = capsula.itens.filter((item) => item.complemento);
-  const atuais = new Set(capsula.itens.map((item) => item.peca.id));
-  const semVistas = (r) => ({ resposta: r, vistas: [] });
+  const contexto = {
+    capsula, catalogo, pedido, resposta,
+    principais: capsula.itens.filter((item) => !item.complemento),
+    complementos: capsula.itens.filter((item) => item.complemento),
+    atuais: new Set(capsula.itens.map((item) => item.peca.id))
+  };
 
   if (pedido.intencao === "conversa") {
     return semVistas(mensagem(resposta || "Posso trocar uma peça da sua cápsula, adicionar um complemento ou tirar um complemento. O que você gostaria de mudar?", resposta ? undefined : SUGESTOES));
   }
 
-  // ---- remover: só complementos saem; nas 12, vira troca
-  if (pedido.intencao === "remover") {
-    const doComplemento = complementos.filter((item) =>
-      pedido.alvo ? item.peca.id === pedido.alvo : !pedido.categoria || item.peca.categoria === pedido.categoria
-    );
-    if (doComplemento.length === 1) {
-      const [alvo] = doComplemento;
-      return semVistas({
-        tipo: "proposta",
-        texto: `Posso tirar ${alvo.peca.nome} dos seus complementos?`,
-        acao: "remover",
-        trocas: [{ sai: alvo.peca, entra: null }],
-        pedido: { ...pedido, alvo: alvo.peca.id },
-        haMais: false
-      });
-    }
-    if (doComplemento.length > 1) {
-      return semVistas({ tipo: "escolher", texto: "Qual complemento você quer tirar? Toque na peça.", opcoes: doComplemento.map((item) => item.peca), pedido });
-    }
-    const nasPrincipais = principais.some((item) => (pedido.alvo ? item.peca.id === pedido.alvo : item.peca.categoria === pedido.categoria));
-    if (!nasPrincipais) {
-      return semVistas(mensagem(complementos.length ? "Não achei essa peça nos seus complementos. Qual delas você quer tirar?" : "Você ainda não tem complementos. Quer trocar alguma das 12 peças?"));
-    }
-    // a cápsula precisa fechar as 12: oferece a troca
-    const troca = resolverPedido({ capsula, catalogo, pedido: { ...pedido, intencao: "trocar" }, resposta: "" });
-    if (troca.resposta.tipo === "proposta" || troca.resposta.tipo === "escolher") {
-      troca.resposta.texto = `As 12 peças da cápsula precisam continuar completas, então em vez de tirar eu posso trocar. ${troca.resposta.texto}`;
-    }
-    return troca;
-  }
+  const resolver = { remover: resolverRemover, adicionar: resolverAdicionar, voltar: resolverVoltar }[pedido.intencao] ?? resolverTrocar;
+  return resolver(contexto);
+}
 
-  // ---- adicionar: vai para os complementos
-  if (pedido.intencao === "adicionar") {
-    if (complementos.length >= LIMITE_COMPLEMENTOS) {
-      return semVistas(mensagem(`Seus complementos já estão completos (${LIMITE_COMPLEMENTOS} peças). Quer trocar ou tirar algum deles?`));
-    }
-    if (!pedido.categoria) {
-      return semVistas(mensagem("Que tipo de peça você quer adicionar aos complementos? Por exemplo: um cinto, uma bolsa, um tênis ou um casaco."));
-    }
-    const { ordenadas, aproximado, esgotou, soOutroGenero } = buscarCandidatas({
-      capsula, catalogo, pedido,
-      categorias: [pedido.categoria],
-      outras: capsula.itens.map((item) => item.peca),
-      excluir: atuais
-    });
-    if (soOutroGenero) return semVistas(confirmarGenero(pedido, capsula));
-    if (ordenadas.length === 0) {
-      if (esgotou) return semVistas(confirmarRever(pedido));
-      return semVistas(mensagem(`Não tenho ${PLURAL[pedido.categoria]} no catálogo para adicionar agora.`));
-    }
-    const [entra] = ordenadas;
-    return {
-      resposta: {
-        tipo: "proposta",
-        texto: aproximado
-          ? `Não encontrei exatamente ${UMA[pedido.categoria]} ${descreverCriterios(pedido.criterios)}, mas esta é a opção mais próxima para os seus complementos:`
-          : resposta || "Separei esta peça para os seus complementos:",
-        acao: "adicionar",
-        trocas: [{ sai: null, entra }],
-        pedido,
-        haMais: ordenadas.length > 1
-      },
-      vistas: [entra.id]
-    };
-  }
+// resposta sem peças novas oferecidas (nada para guardar em pecasVistas)
+const semVistas = (resposta) => ({ resposta, vistas: [] });
 
-  // ---- voltar: traz uma peça que já esteve na cápsula ou já foi mostrada
-  if (pedido.intencao === "voltar") {
-    const porId = new Map(catalogo.map((item) => [item.id, item]));
-    let anterior = pedido.pecaAnterior ? porId.get(pedido.pecaAnterior) : null;
-    if (!anterior) {
-      const candidatas = [...capsula.saidas, ...capsula.pecasVistas.slice().reverse()]
-        .filter((id) => !atuais.has(id))
-        .map((id) => porId.get(id))
-        .filter(Boolean)
-        .filter((item) => !pedido.categoria || item.categoria === pedido.categoria)
-        .filter((item) => !temCriteriosExplicitos(pedido) || atende(item, pedido.criterios).algum);
-      anterior = candidatas[0];
-    }
-    if (!anterior) return semVistas(mensagem("Não achei essa peça entre as que já passaram pela sua cápsula. Pode me dizer qual era (cor, modelo)?"));
-    const lugares = capsula.itens.filter((item) =>
-      pedido.alvo ? item.peca.id === pedido.alvo : categoriasNoLugarDe(item, capsula, pedido).includes(anterior.categoria)
-    );
-    if (lugares.length === 0) {
-      return semVistas(mensagem(`${anterior.nome} não cabe em nenhuma vaga da cápsula agora. Quer adicioná-la aos complementos?`));
-    }
-    if (lugares.length > 1) {
-      return semVistas({
-        tipo: "escolher",
-        texto: `Qual peça ${anterior.nome} deve substituir? Toque na peça.`,
-        opcoes: lugares.map((item) => item.peca),
-        pedido: { ...pedido, pecaAnterior: anterior.id, categoria: anterior.categoria }
-      });
-    }
+// ---- remover: só complementos saem; nas 12, vira troca
+function resolverRemover({ capsula, catalogo, pedido, principais, complementos }) {
+  const doComplemento = complementos.filter((item) =>
+    pedido.alvo ? item.peca.id === pedido.alvo : !pedido.categoria || item.peca.categoria === pedido.categoria
+  );
+  if (doComplemento.length === 1) {
+    const [alvo] = doComplemento;
     return semVistas({
       tipo: "proposta",
-      texto: `Trago de volta ${anterior.nome} no lugar de ${lugares[0].peca.nome}?`,
-      acao: "voltar",
-      trocas: [{ sai: lugares[0].peca, entra: anterior }],
-      pedido: { ...pedido, pecaAnterior: anterior.id, alvo: lugares[0].peca.id },
+      texto: `Posso tirar ${alvo.peca.nome} dos seus complementos?`,
+      acao: "remover",
+      trocas: [{ sai: alvo.peca, entra: null }],
+      pedido: { ...pedido, alvo: alvo.peca.id },
       haMais: false
     });
   }
+  if (doComplemento.length > 1) {
+    return semVistas({ tipo: "escolher", texto: "Qual complemento você quer tirar? Toque na peça.", opcoes: doComplemento.map((item) => item.peca), pedido });
+  }
+  const nasPrincipais = principais.some((item) => (pedido.alvo ? item.peca.id === pedido.alvo : item.peca.categoria === pedido.categoria));
+  if (!nasPrincipais) {
+    return semVistas(mensagem(complementos.length ? "Não achei essa peça nos seus complementos. Qual delas você quer tirar?" : "Você ainda não tem complementos. Quer trocar alguma das 12 peças?"));
+  }
+  // a cápsula precisa fechar as 12: oferece a troca
+  const troca = resolverPedido({ capsula, catalogo, pedido: { ...pedido, intencao: "trocar" }, resposta: "" });
+  if (troca.resposta.tipo === "proposta" || troca.resposta.tipo === "escolher") {
+    troca.resposta.texto = `As 12 peças da cápsula precisam continuar completas, então em vez de tirar eu posso trocar. ${troca.resposta.texto}`;
+  }
+  return troca;
+}
 
-  // ---- trocar (padrão)
+// ---- adicionar: vai para os complementos
+function resolverAdicionar({ capsula, catalogo, pedido, resposta, complementos, atuais }) {
+  if (complementos.length >= LIMITE_COMPLEMENTOS) {
+    return semVistas(mensagem(`Seus complementos já estão completos (${LIMITE_COMPLEMENTOS} peças). Quer trocar ou tirar algum deles?`));
+  }
+  if (!pedido.categoria) {
+    return semVistas(mensagem("Que tipo de peça você quer adicionar aos complementos? Por exemplo: um cinto, uma bolsa, um tênis ou um casaco."));
+  }
+  const { ordenadas, aproximado, esgotou, soOutroGenero } = buscarCandidatas({
+    capsula, catalogo, pedido,
+    categorias: [pedido.categoria],
+    outras: capsula.itens.map((item) => item.peca),
+    excluir: atuais
+  });
+  if (soOutroGenero) return semVistas(confirmarGenero(pedido, capsula));
+  if (ordenadas.length === 0) {
+    if (esgotou) return semVistas(confirmarRever(pedido));
+    return semVistas(mensagem(`Não tenho ${PLURAL[pedido.categoria]} no catálogo para adicionar agora.`));
+  }
+  const [entra] = ordenadas;
+  return {
+    resposta: {
+      tipo: "proposta",
+      texto: aproximado
+        ? `Não encontrei exatamente ${UMA[pedido.categoria]} ${descreverCriterios(pedido.criterios)}, mas esta é a opção mais próxima para os seus complementos:`
+        : resposta || "Separei esta peça para os seus complementos:",
+      acao: "adicionar",
+      trocas: [{ sai: null, entra }],
+      pedido,
+      haMais: ordenadas.length > 1
+    },
+    vistas: [entra.id]
+  };
+}
+
+// ---- voltar: traz uma peça que já esteve na cápsula ou já foi mostrada
+function resolverVoltar({ capsula, catalogo, pedido, atuais }) {
+  const porId = new Map(catalogo.map((item) => [item.id, item]));
+  let anterior = pedido.pecaAnterior ? porId.get(pedido.pecaAnterior) : null;
+  if (!anterior) {
+    const candidatas = [...capsula.saidas, ...capsula.pecasVistas.slice().reverse()]
+      .filter((id) => !atuais.has(id))
+      .map((id) => porId.get(id))
+      .filter(Boolean)
+      .filter((item) => !pedido.categoria || item.categoria === pedido.categoria)
+      .filter((item) => !temCriteriosExplicitos(pedido) || atende(item, pedido.criterios).algum);
+    anterior = candidatas[0];
+  }
+  if (!anterior) return semVistas(mensagem("Não achei essa peça entre as que já passaram pela sua cápsula. Pode me dizer qual era (cor, modelo)?"));
+  const lugares = capsula.itens.filter((item) =>
+    pedido.alvo ? item.peca.id === pedido.alvo : categoriasNoLugarDe(item, capsula, pedido).includes(anterior.categoria)
+  );
+  if (lugares.length === 0) {
+    return semVistas(mensagem(`${anterior.nome} não cabe em nenhuma vaga da cápsula agora. Quer adicioná-la aos complementos?`));
+  }
+  if (lugares.length > 1) {
+    return semVistas({
+      tipo: "escolher",
+      texto: `Qual peça ${anterior.nome} deve substituir? Toque na peça.`,
+      opcoes: lugares.map((item) => item.peca),
+      pedido: { ...pedido, pecaAnterior: anterior.id, categoria: anterior.categoria }
+    });
+  }
+  return semVistas({
+    tipo: "proposta",
+    texto: `Trago de volta ${anterior.nome} no lugar de ${lugares[0].peca.nome}?`,
+    acao: "voltar",
+    trocas: [{ sai: lugares[0].peca, entra: anterior }],
+    pedido: { ...pedido, pecaAnterior: anterior.id, alvo: lugares[0].peca.id },
+    haMais: false
+  });
+}
+
+// ---- trocar (padrão)
+function resolverTrocar({ capsula, catalogo, pedido, resposta, principais, complementos, atuais }) {
   let alvos;
   if (pedido.alvo) {
     alvos = capsula.itens.filter((item) => item.peca.id === pedido.alvo);

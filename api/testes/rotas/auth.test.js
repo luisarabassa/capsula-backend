@@ -7,7 +7,7 @@ import { limparSessoesEncerradas } from "../../middlewares/sessao.js";
 import { prisma } from "../../db/prisma.js";
 import { hashEmail } from "../../db/cripto.js";
 import {
-  obterApp, limparBanco, enviados, ultimoEmail, tokenDoLink, chamar, criarConta, cadastrar, gerarCapsula, pedirRedefinicao, REDE_A, REDE_B
+  obterApp, limparBanco, enviados, ultimoEmail, tokenDoLink, chamar, criarConta, cadastrar, gerarCapsula, pedirRedefinicao, esperarSegundoPlano, REDE_A, REDE_B
 } from "../ajuda.js";
 
 let app;
@@ -143,7 +143,7 @@ describe("cadastro", () => {
 
   it("ataque: muitos cadastros para o mesmo e-mail, de redes diferentes, mandam no máximo 3 e-mails por hora", async () => {
     for (let i = 1; i <= 6; i++) await cadastrar({ ...DADOS, email: "alvo@teste.com" }, `2001:db8:${i}::1`, undefined, i <= 3 ? 10000 : 300);
-    await new Promise((r) => setTimeout(r, 300));
+    await esperarSegundoPlano();
     expect(enviados.filter((e) => e.para === "alvo@teste.com")).toHaveLength(3);
   });
 

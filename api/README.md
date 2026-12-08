@@ -77,7 +77,7 @@ No dia a dia, basta o Docker estar ligado e rodar `npm run dev`.
 | `EMAIL_HASH_KEY` | Sim | Segredo (mín. 32 caracteres) do hash do e-mail usado no login. **Não troque depois de ter contas** |
 | `DADOS_CRYPTO_KEY` | Sim | Chave AES-256 (64 caracteres hexadecimais) que cifra e-mail e telefone. **Não troque depois de ter contas** |
 | `FRONT_URL` | Não | Endereço do front, para o CORS e o link do e-mail de redefinição (padrão: `http://localhost:5173`) |
-| `NODE_ENV` | Não | `production` no staging: cookie só por HTTPS e respostas de erro sem detalhe técnico |
+| `NODE_ENV` | Não | `production` na Vercel: cookie só por HTTPS e respostas de erro sem detalhe técnico |
 | `SMTP_HOST`, `SMTP_PORT` | Não | Servidor de e-mail (padrão: Gmail, `smtp.gmail.com`, porta `465`) |
 | `SMTP_USER`, `SMTP_PASS` | Não | Conta e senha de app do e-mail. Sem elas, o link de redefinição de senha só aparece no terminal |
 | `EMAIL_REMETENTE` | Não | Remetente exibido (padrão: `Cápsula <SMTP_USER>`) |
@@ -122,7 +122,7 @@ Todas as requisições que enviam dados (`POST`, `PATCH`, `DELETE`) precisam do 
 
 ### Contas e sessão
 
-- **Sessão:** cookie `sessao` (httpOnly, `SameSite=Lax`, `Secure` em produção) com um JWT válido por 7 dias. O JavaScript da página não consegue ler o token. No front, use `fetch` com `credentials: "include"`; no desenvolvimento, o proxy do Vite deixa front e API no mesmo endereço. No staging, o front precisa repassar `/api` para a API (mesmo domínio) para o cookie funcionar.
+- **Sessão:** cookie `sessao` (httpOnly, `SameSite=Lax`, `Secure` em produção) com um JWT válido por 7 dias. O JavaScript da página não consegue ler o token. No front, use `fetch` com `credentials: "include"`; no desenvolvimento, o proxy do Vite deixa front e API no mesmo endereço. Na Vercel, o front precisa repassar `/api` para a API (mesmo domínio) para o cookie funcionar.
 - **Trocar ou redefinir a senha** aumenta `versaoSessao` do usuário: os tokens emitidos antes deixam de valer (as outras sessões caem).
 - **Senha:** bcrypt (custo 12), de 8 a 72 caracteres.
 - **E-mail e telefone (RNF005):** o e-mail é guardado como HMAC-SHA256 (`emailHash`, usado no login) e cifrado com AES-256-GCM (`emailCifrado`, para exibir na conta). O telefone é guardado só cifrado.
@@ -231,15 +231,14 @@ Só esses valores são aceitos (`opcoes.js`, até 2 estilos); qualquer outro tex
     }
   ],
   "explicacao": "Texto curto explicando a lógica da escolha.",
-  "fallback": false,
-  "uso": { "total_tokens": 0 }
+  "fallback": false
 }
 ```
 
 - `id`: id da cápsula gravada no banco, ou `null` se a gravação falhou.
 - `itens`: as 12 peças da cápsula. `origem` é `ia` quando a peça foi escolhida pela IA e `preenchimento` quando veio das regras.
 - `fallback`: `true` quando a IA não respondeu e a cápsula foi montada só pelas regras (nesse caso `explicacao` é um texto padrão).
-- `uso`: consumo de tokens informado pelo OpenRouter, ou `null` no fallback.
+- Os tokens usados pela IA não vão na resposta: ficam só no banco (`capsulas.tokensUsados`).
 
 **Erros**
 
@@ -358,7 +357,7 @@ O script `npm run enriquecer:catalogo` deduz `cor`, `subtipo`, `estampa` e `marc
 |---|---|
 | `npm start` / `npm run dev` | Sobe a API |
 | `npm run db:migrate` | Cria uma migração a partir do schema e aplica no banco local |
-| `npm run db:deploy` | Aplica as migrações existentes (banco novo, staging) |
+| `npm run db:deploy` | Aplica as migrações existentes (banco novo ou o Neon de produção) |
 | `npm run db:generate` | Gera o Prisma Client (rodar depois de mudar o schema) |
 | `npm run db:seed` | Carrega o `data/catalogo.json` na tabela `pecas` |
 | `npm run db:studio` | Abre o Prisma Studio no navegador para ver as tabelas |

@@ -71,7 +71,7 @@ function agendarLimpeza() {
   setInterval(limpar, 24 * 60 * 60 * 1000).unref();
 }
 
-// fecha a conexão com o banco ao parar o servidor (Ctrl+C ou desligamento no staging)
+// fecha a conexão com o banco ao parar o servidor (Ctrl+C ou desligamento na hospedagem)
 for (const sinal of ["SIGINT", "SIGTERM"]) {
   process.on(sinal, async () => {
     await prisma.$disconnect();

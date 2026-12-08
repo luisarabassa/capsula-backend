@@ -7,7 +7,7 @@ import * as email from "../../email.js";
 import { salvarNaConta, salvarPendenteNaConta } from "../../db/capsulas.js";
 import { pedirTrocaDeEmail, buscarPorId } from "../../db/usuarios.js";
 import { aplicarAjuste, desfazerUltimo, ConflitoAjuste } from "../../db/ajustes.js";
-import { obterApp, limparBanco, chamar, criarConta, gerarCapsula, ultimoEmail, tokenDoLink } from "../ajuda.js";
+import { obterApp, limparBanco, chamar, criarConta, gerarCapsula, ultimoEmail, tokenDoLink, esperarSegundoPlano } from "../ajuda.js";
 
 let app;
 beforeAll(async () => {
@@ -31,7 +31,7 @@ describe("e-mail que não sai", () => {
     vi.mocked(email.enviarLinkTrocaSenha).mockRejectedValueOnce(new Error("SMTP fora"));
     expect((await chamar(agente, "patch", "/api/conta/senha", { senhaAtual: SENHA, novaSenha: "nova-senha-456" })).status).toBe(200);
 
-    await new Promise((r) => setTimeout(r, 1500)); // o cadastro calcula o bcrypt antes do e-mail
+    await esperarSegundoPlano(); // o cadastro calcula o bcrypt antes do e-mail
     const logs = erroNoLog.mock.calls.map((c) => c.join(" ")).join("\n");
     expect(logs).toContain("falha ao enviar o e-mail do cadastro");
     expect(logs).toContain("falha ao enviar o link de troca de e-mail");

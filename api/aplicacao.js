@@ -21,7 +21,7 @@ export function criarApp(catalogo, app = express()) {
   // cada chamada à IA passa pelo teto do dia (LIMITE_IA_DIA), somando todas as pessoas
   definirGuardaIA(reservarChamadaIA);
 
-  // quantos proxies existem na frente do servidor (0 no seu computador, 1 no staging atrás
+  // quantos proxies existem na frente do servidor (0 no seu computador, 1 na Vercel, atrás
   // do proxy da hospedagem). Com o valor certo, req.ip é o IP real do usuário; com um valor
   // alto demais, qualquer um forjaria o IP pelo cabeçalho X-Forwarded-For e fugiria do limite.
   app.set("trust proxy", Number(process.env.TRUST_PROXY) || 0);

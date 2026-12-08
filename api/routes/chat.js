@@ -1,10 +1,9 @@
 // Rotas do chatbot de ajuste da cápsula (RF010 a RF012):
-// conversar, aplicar uma mudança, desfazer e escolher se o link mostra os complementos.
+// conversar, aplicar uma mudança e desfazer.
 // Quem pode mexer: a dona da cápsula salva ou, na cápsula recém-gerada (anônima), quem a
 // gerou (mesmo IP, até 24 h). Os outros recebem 404 (RNF006).
 import { Router } from "express";
 import { limiteChat, limiteAjustes } from "../middlewares/limites.js";
-import { exigirLogin } from "../middlewares/sessao.js";
 import { validar, validarIdCapsula, CAPSULA_NAO_ENCONTRADA } from "../middlewares/validar.js";
 import { hashIp } from "../db/cripto.js";
 import * as esquemas from "./esquemas.js";
@@ -16,7 +15,6 @@ import {
   desfazerUltimo,
   ConflitoAjuste
 } from "../db/ajustes.js";
-import { definirCompartilharComplementosDoUsuario } from "../db/capsulas.js";
 import { interpretarComIA, interpretarSemIA, resolverPedido, sanitizarPedido, validarAjuste } from "../chat.js";
 
 const TEXTO_APLICADO = {
@@ -119,13 +117,6 @@ export function rotasChat(catalogo) {
       entraram: desfeito.trocas.map((t) => t.saiu).filter(Boolean),
       ...(await estadoDaCapsula(req.capsula.id))
     });
-  });
-
-  // o link compartilhado mostra (ou não) os complementos
-  rotas.patch("/capsulas/:id/compartilhamento", exigirLogin, validarIdCapsula, validar(esquemas.compartilharComplementos), async (req, res) => {
-    const ok = await definirCompartilharComplementosDoUsuario(req.params.id, req.usuario.id, req.dados.complementos);
-    if (!ok) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
-    res.json({ ok: true, compartilharComplementos: req.dados.complementos });
   });
 
   return rotas;

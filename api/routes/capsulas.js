@@ -17,6 +17,7 @@ import {
   pararDeCompartilharDoUsuario,
   buscarCompartilhada,
   buscarRecente,
+  definirCompartilharComplementosDoUsuario,
   LIMITE_CAPSULAS_SALVAS
 } from "../db/capsulas.js";
 import { montarPrompt, obterEscolhaDaIA, explicacaoFallback } from "../ia.js";
@@ -91,7 +92,7 @@ export function rotasCapsulas(catalogo) {
       );
     }
 
-    res.json({ id, itens, explicacao, fallback, uso });
+    res.json({ id, itens, explicacao, fallback });
   });
 
   // abre de novo a última cápsula gerada e não salva (ex.: depois de atingir o limite de gerações),
@@ -157,6 +158,13 @@ export function rotasCapsulas(catalogo) {
     const ok = await pararDeCompartilharDoUsuario(req.params.id, req.usuario.id);
     if (!ok) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json({ ok: true });
+  });
+
+  // o link compartilhado mostra (ou não) os complementos
+  rotas.patch("/capsulas/:id/compartilhamento", exigirLogin, validarIdCapsula, validar(esquemas.compartilharComplementos), async (req, res) => {
+    const ok = await definirCompartilharComplementosDoUsuario(req.params.id, req.usuario.id, req.dados.complementos);
+    if (!ok) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
+    res.json({ ok: true, compartilharComplementos: req.dados.complementos });
   });
 
   // página pública do link: qualquer pessoa, sem login, só leitura (RNF006: nada da dona e

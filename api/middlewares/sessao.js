@@ -17,7 +17,7 @@ const VALIDADE_S = 7 * 24 * 60 * 60;
 const opcoesCookie = {
   httpOnly: true,
   sameSite: "lax",
-  secure: PRODUCAO, // no staging (HTTPS) o cookie só trafega criptografado
+  secure: PRODUCAO, // na Vercel (HTTPS) o cookie só trafega criptografado
   path: "/"
 };
 
