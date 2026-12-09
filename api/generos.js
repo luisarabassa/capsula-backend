@@ -1,6 +1,5 @@
-// Como a pessoa se identifica (pergunta do questionário) e quais peças do catálogo
-// entram na cápsula de cada uma. A peça tem "genero" no catálogo: feminino, masculino
-// ou unissex. Unissex entra para todo mundo.
+// Como a pessoa se identifica e quais peças entram na cápsula de cada uma.
+// No catálogo a peça é feminina, masculina ou unissex (unissex entra para todo mundo).
 export const GENEROS = {
   mulher: "mulher",
   homem: "homem",

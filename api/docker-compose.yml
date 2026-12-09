@@ -14,7 +14,7 @@ services:
       POSTGRES_DB: capsula
     ports:
       # porta 5433 no Windows para não brigar com um Postgres instalado na 5432
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - capsula-pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -35,7 +35,7 @@ services:
       POSTGRES_PASSWORD: capsula
       POSTGRES_DB: capsula_teste
     ports:
-      - "5434:5432"
+      - "127.0.0.1:5434:5432"
     tmpfs:
       - /var/lib/postgresql/data
     healthcheck:

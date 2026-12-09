@@ -1,10 +1,9 @@
-// /api/auth: cadastro (com confirmação por e-mail), login, logout, quem está logado,
-// esqueci/redefinir senha e os links enviados por e-mail
+// /api/auth: cadastro, login, logout, "esqueci a senha" e os links que vão por e-mail
 import { Router } from "express";
 import { FRONT_URL } from "../config.js";
 import { validar } from "../middlewares/validar.js";
 import { iniciarSessao, encerrarSessao, sairDaSessao } from "../middlewares/sessao.js";
-import { limiteLogin, limiteLinks, limiteCadastro, limiteEsqueciSenha, podeEnviarEmail } from "../middlewares/limites.js";
+import { limiteLogin, limiteLoginPorEmail, limiteLinks, limiteCadastro, limiteEsqueciSenha, podeEnviarEmail } from "../middlewares/limites.js";
 import * as esquemas from "./esquemas.js";
 import {
   registrarCadastro, confirmarEmailComToken, confirmarTrocaDeSenha, conferirCredenciais, paraPublico, buscarPorId,
@@ -20,12 +19,9 @@ export const rotasAuth = Router();
 
 const MENSAGEM_CADASTRO = "Enviamos um link de confirmação para o seu e-mail. Abra o link para ativar sua conta (se não chegar em alguns minutos, confira a caixa de spam).";
 
-// A resposta é sempre a mesma e sai na hora, exista ou não conta com o e-mail: ninguém descobre
-// pelo cadastro (nem pelo tempo da resposta) quem tem conta na Cápsula. O cadastro em si e o
-// e-mail acontecem em segundo plano. A conta só passa a entrar depois do clique no link;
-// se o e-mail já tinha conta, a dona recebe um aviso no lugar do link.
-// No máximo 3 e-mails por hora para o mesmo endereço: ninguém usa o cadastro para lotar a caixa
-// de outra pessoa (passou disso, nada acontece).
+// cadastro: a resposta é sempre a mesma e sai na hora, então nem pela mensagem nem pelo tempo dá
+// para saber quem tem conta. O cadastro e o e-mail ficam em segundo plano. A conta só vale depois
+// do clique no link; se o e-mail já tinha conta, a dona recebe um aviso no lugar do link
 rotasAuth.post("/cadastro", limiteCadastro, validar(esquemas.cadastro), (req, res) => {
   const dados = req.dados;
   const rede = hashIp(req.ip);
@@ -49,11 +45,9 @@ rotasAuth.post("/cadastro", limiteCadastro, validar(esquemas.cadastro), (req, re
 });
 
 // clique no link do e-mail (cadastro ou troca de e-mail): confirma e já deixa a pessoa logada.
-// No cadastro, pede também a senha escolhida (ver confirmarEmailComToken): sem ela, responde
-// { precisaSenha: true } e o front mostra o campo.
-// Se a pessoa tinha clicado em "Salvar" antes do cadastro, a cápsula é salva agora, mesmo que o
-// link seja aberto em outro aparelho. capsulaSalva: o id dela, ou null se não deu (a cápsula já
-// tinha mais de 24 h ou passou do limite de salvas).
+// No cadastro pede também a senha escolhida; sem ela responde { precisaSenha: true }.
+// Se a pessoa clicou em "Salvar" antes de se cadastrar, a cápsula é salva agora
+// (capsulaSalva é o id dela, ou null se passou de 24 h ou do limite de salvas)
 rotasAuth.post("/confirmar-email", limiteLinks, validar(esquemas.confirmarEmail), async (req, res) => {
   const confirmado = await confirmarEmailComToken(req.dados.token, req.dados.senha);
   if (!confirmado) {
@@ -74,7 +68,7 @@ rotasAuth.post("/confirmar-email", limiteLinks, validar(esquemas.confirmarEmail)
       const resultado = await salvarPendenteNaConta(confirmado.capsulaId, usuario.id);
       if (resultado === "salva" || resultado === "ja-salva") {
         capsulaSalva = confirmado.capsulaId;
-        usuario = (await buscarPorId(usuario.id)) ?? usuario; // a faixa etária da cápsula vai para o perfil
+        usuario = (await buscarPorId(usuario.id)) ?? usuario; // pega a faixa etária que veio da cápsula
       }
     } catch (erro) {
       console.error("[banco] não foi possível salvar a cápsula do cadastro:", erro.message);
@@ -84,31 +78,29 @@ rotasAuth.post("/confirmar-email", limiteLinks, validar(esquemas.confirmarEmail)
   res.json({ usuario: paraPublico(usuario), capsulaSalva });
 });
 
-rotasAuth.post("/login", limiteLogin, validar(esquemas.login), async (req, res) => {
+rotasAuth.post("/login", limiteLogin, limiteLoginPorEmail, validar(esquemas.login), async (req, res) => {
   const usuario = await conferirCredenciais(req.dados.email, req.dados.senha);
   if (!usuario) {
-    // mesma mensagem para e-mail inexistente, conta ainda não confirmada e senha errada
+    // mesma mensagem para e-mail sem conta, conta não confirmada e senha errada
     return res.status(401).json({ erro: "E-mail ou senha incorretos. Se você acabou de se cadastrar, confirme seu e-mail pelo link que enviamos." });
   }
   iniciarSessao(res, usuario);
   res.json({ usuario: paraPublico(usuario) });
 });
 
-// apaga o cookie e invalida este login no servidor (os outros aparelhos continuam logados)
+// sai só deste aparelho (os outros continuam logados)
 rotasAuth.post("/logout", async (req, res) => {
   await sairDaSessao(req, res);
   res.json({ ok: true });
 });
 
-// o front chama ao abrir o site para saber se a pessoa está logada
+// o front chama ao abrir o site para saber se tem alguém logado
 rotasAuth.get("/eu", (req, res) => {
   res.json({ usuario: req.usuario ? paraPublico(req.usuario) : null });
 });
 
-// a resposta é sempre a mesma, exista ou não conta com o e-mail.
-// Responde antes de mexer no banco: criar o link (apagar o antigo e gravar o novo) só acontece
-// quando a conta existe, e essas gravações deixavam a resposta uns 3 ms mais lenta nesse caso
-// (medido em 01/12) — dava para descobrir quem tem conta pelo tempo. Agora o tempo é o mesmo.
+// "esqueci a senha": responde antes de mexer no banco. Criar o link só acontece quando a conta
+// existe e deixava a resposta um pouco mais lenta, então dava para descobrir quem tem conta pelo tempo
 rotasAuth.post("/esqueci-senha", limiteEsqueciSenha, validar(esquemas.esqueciSenha), (req, res) => {
   const { email } = req.dados;
   enviarEmSegundoPlano(
@@ -124,8 +116,7 @@ rotasAuth.post("/esqueci-senha", limiteEsqueciSenha, validar(esquemas.esqueciSen
   res.json({ ok: true, mensagem: "Se houver uma conta com este e-mail, enviamos um link para criar uma senha nova." });
 });
 
-// clique no link da troca de senha pedida na conta: a senha nova passa a valer e todas as
-// sessões caem (inclusive a deste navegador); a pessoa entra de novo com a senha nova
+// clique no link da troca de senha: a senha nova passa a valer e todas as sessões caem
 rotasAuth.post("/confirmar-troca-senha", limiteLinks, validar(esquemas.confirmarTrocaSenha), async (req, res) => {
   const ok = await confirmarTrocaDeSenha(req.dados.token);
   if (!ok) {

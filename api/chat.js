@@ -1,17 +1,15 @@
 // Chatbot de ajuste da cápsula (RF010 a RF012, RNF009, RNF011).
 //
-// A IA só interpreta o pedido (o que trocar, adicionar ou tirar, e com que características);
-// quem escolhe a peça é o motor, com os mesmos pesos da geração (pontuarCandidata). Assim a
-// peça sugerida sempre existe no catálogo e serve para a pessoa. Se a IA falhar, um
-// interpretador por palavras-chave cobre os pedidos básicos.
+// A IA só entende o pedido (o que trocar, adicionar ou tirar e como). Quem escolhe a peça é o
+// motor, com os mesmos pesos da geração, então a sugestão sempre existe no catálogo.
+// Se a IA falhar, um interpretador por palavras-chave cobre os pedidos básicos.
 //
-// Regras combinadas com a Luisa (25/11):
-// - trocar é o padrão: as 12 peças continuam 12, na mesma categoria;
+// Regras do chat:
+// - trocar é o padrão: continuam 12 peças, na mesma categoria;
 // - "adicionar" vai para os complementos (até 4);
-// - a troca nunca oferece uma peça que já apareceu nesta cápsula (pecasVistas), a não ser
-//   que a pessoa peça para voltar com ela;
-// - pedido explícito (tipo, material, cor, tom) vence os limites do motor (jeans, destaques,
-//   regras de idade) e, com confirmação, até o gênero das peças.
+// - uma peça que já apareceu não é oferecida de novo, a não ser que a pessoa peça para voltar com ela;
+// - pedido explícito (tipo, material, cor, tom) vence os limites do motor e, se a pessoa
+//   confirmar, até o gênero das peças
 import { pontuarCandidata, cotasDo, categoriasDaVaga, CORES_NEUTRAS, LIMITE_COMPLEMENTOS } from "./capsula.js";
 import { pecasDoGenero, GENEROS } from "./generos.js";
 import { FAIXAS_ETARIAS } from "./faixas.js";
@@ -28,7 +26,7 @@ const UMA = { vestido: "um vestido", calca: "uma calça", camiseta: "uma parte d
 const PLURAL = { vestido: "vestidos", calca: "calças", camiseta: "partes de cima", casaco: "casacos", tenis: "calçados", bolsa: "bolsas", acessorio: "cintos" };
 const NOME_TOM = { pastel: "tons pastéis", terroso: "tons terrosos", neutro: "tons neutros", vibrante: "cores vibrantes", escuro: "tons escuros" };
 
-// RNF002: a resposta do chat precisa chegar em menos de 30 s
+// RNF002: a resposta do chat tem que chegar em menos de 30 s
 const ORCAMENTO_CHAT_MS = 22000;
 
 // ---------------------------------------------------------------- texto
@@ -42,7 +40,7 @@ export function normalizar(texto) {
 
 const palavra = (raiz) => new RegExp(`(^|[^a-z0-9])(${raiz})(?=$|[^a-z0-9])`);
 
-// palavras (já sem acento) -> categoria
+// palavras (sem acento) de cada categoria
 const SINONIMOS_CATEGORIA = {
   vestido: ["vestidos?"],
   calca: ["calcas?", "saias?", "shorts?", "bermudas?", "pantalonas?", "leggings?"],
@@ -53,8 +51,7 @@ const SINONIMOS_CATEGORIA = {
   acessorio: ["cintos?", "acessorios?"]
 };
 
-// características que a pessoa pode pedir (procuradas em nome, tipo, modelo, material,
-// modelagem e comprimento da peça)
+// características que a pessoa pode pedir (procuradas no nome, tipo, modelo, material etc.)
 const TERMOS = [
   "moletom", "jeans", "linho", "couro", "camurca", "cetim", "trico", "malha", "alfaiataria", "sarja", "nylon", "viscose", "crepe",
   "saia", "short", "bota", "coturno", "salto", "scarpin", "mocassim", "sandalia", "mule", "regata", "blusa", "camisa", "top", "body",
@@ -62,7 +59,7 @@ const TERMOS = [
   "cropped", "oversize", "midi", "longo", "longa", "curto", "curta", "wide", "reta", "pantalona", "cargo", "mom", "barrel", "flare", "esportiv", "listrad", "estampad"
 ];
 
-// cores (raiz sem acento) -> como aparece no texto da peça
+// cores (sem acento) e como aparecem no texto da peça
 const CORES = {
   preto: "pret", branco: "branc", bege: "bege", marrom: "marrom", cinza: "cinza", azul: "azul", vermelho: "vermelh", verde: "verde",
   rosa: "rosa", amarelo: "amarel", vinho: "vinho", creme: "creme", "off-white": "off-white", marinho: "marinho", caramelo: "caramelo", laranja: "laranj", lilas: "lilas"
@@ -81,13 +78,12 @@ function textoDaPeca(item) {
   return normalizar([item.nome, item.tipo, item.subtipo, item.material, item.modelagem, item.comprimento].filter(Boolean).join(" "));
 }
 
-// cor principal: o que vem antes de "com ..." ("azul-marinho com listras brancas" é azul)
+// a cor principal é o que vem antes do "com" ("azul-marinho com listras brancas" é azul)
 function corDaPeca(item) {
   return normalizar(`${item.cor ?? ""} ${(item.corDetalhe ?? "").split(" com ")[0]}`);
 }
 
-// quando nenhuma peça tem o tom pedido, a mais próxima: pastel -> claras e neutras;
-// terroso -> marrons, beges e vinhos; escuro -> pretas e marinho; vibrante -> cores fortes
+// se nenhuma peça tem o tom pedido, vale a cor mais parecida
 export function proximidadeDoTom(item, tons) {
   const cor = corDaPeca(item);
   let pontos = 0;
@@ -104,8 +100,7 @@ export function proximidadeDoTom(item, tons) {
 
 // ---------------------------------------------------------------- pedido
 
-// pedido "limpo": o que a IA (ou o interpretador por palavras-chave) entendeu, já validado.
-// É devolvido ao front junto da proposta e volta no "Outra opção" e na escolha da peça.
+// o pedido já conferido. Vai para o front junto com a proposta e volta no "Outra opção"
 export function pedidoVazio(texto = "") {
   return {
     intencao: "conversa",
@@ -132,8 +127,8 @@ const listaDe = (valor, validos, maximo = 5) =>
     .filter((v) => v && (!validos || validos.includes(v)))
     .slice(0, maximo);
 
-// confere tudo o que veio da IA ou do front: ids só valem se forem da cápsula
-// (ou das peças que já saíram dela), categorias e tons só os conhecidos
+// confere o que veio da IA ou do front: só aceita ids da cápsula (ou que já saíram dela)
+// e categorias e tons conhecidos
 export function sanitizarPedido(bruto, capsula, texto) {
   const pedido = pedidoVazio(texto ?? bruto?.texto ?? "");
   if (!bruto || typeof bruto !== "object") return pedido;
@@ -175,7 +170,7 @@ function categoriasNoTexto(texto) {
   return achadas.sort((a, b) => a.posicao - b.posicao);
 }
 
-// tons, cores, termos e estilos citados num trecho de texto (já normalizado)
+// tons, cores, termos e estilos que aparecem num trecho do texto
 function descritoresNoTexto(texto) {
   const d = { tons: [], cores: [], termos: [], estilos: [] };
   for (const [tom, sinonimos] of Object.entries(SINONIMOS_TONS)) {
@@ -196,11 +191,10 @@ function descritoresNoTexto(texto) {
 
 const semDescritores = (d) => !d.tons.length && !d.cores.length && !d.termos.length;
 
-// interpretador por palavras-chave: usado quando a IA não responde.
-// "troca a calça jeans por uma de moletom": o que vem antes do "por" descreve a peça que sai
-// (a calça jeans) e o que vem depois, a peça que entra (de moletom). Sem "por", com um verbo
-// de troca ("troca o vestido preto"), as características descrevem a peça que sai; nos outros
-// casos ("quero uma saia midi", "adiciona um cinto marrom"), a que entra.
+// interpretador por palavras-chave, para quando a IA não responde.
+// "troca a calça jeans por uma de moletom": antes do "por" é a peça que sai e depois é a que entra.
+// Sem "por", num pedido de troca ("troca o vestido preto") o texto fala da peça que sai;
+// nos outros ("adiciona um cinto marrom"), da que entra
 export function interpretarSemIA(mensagem, capsula) {
   let texto = normalizar(mensagem);
   const pedido = pedidoVazio(mensagem);
@@ -334,7 +328,7 @@ FORMATO:
 {"intencao": "trocar", "categoria": "vestido", "alvo": null, "quantidade": "uma", "criterios": {"tons": [], "cores": [], "estilos": [], "termos": [], "combinarCom": null}, "pecaAnterior": null, "resposta": "..."}`;
 }
 
-// interpreta com a IA; devolve { pedido, resposta, modelo } ou lança erro (aí entra o fallback)
+// interpreta com a IA; se der erro, a rota usa as palavras-chave
 export async function interpretarComIA(capsula, mensagem, historico, catalogo) {
   const prompt = montarPromptChat(capsula, mensagem, historico, catalogo);
   const { resultado, modelo } = await perguntarJSON(prompt, {
@@ -355,7 +349,7 @@ export async function interpretarComIA(capsula, mensagem, historico, catalogo) {
 
 // ---------------------------------------------------------------- escolha das peças
 
-// quanto a peça atende ao que foi pedido: grupos atendidos (tons, cores, termos) e estilos em comum
+// quanto a peça atende ao pedido (tons, cores, termos e estilos)
 function atende(item, criterios) {
   const texto = textoDaPeca(item);
   const cor = corDaPeca(item);
@@ -367,7 +361,7 @@ function atende(item, criterios) {
   return { todos: grupos.every(Boolean), algum: grupos.some(Boolean), quantos: grupos.filter(Boolean).length, estilos };
 }
 
-// a peça nova precisa conversar com a peça de referência ("para usar com esse vestido")
+// a peça nova tem que combinar com a de referência ("para usar com esse vestido")
 export function harmoniaCom(item, referencia) {
   if (!referencia) return 0;
   let pontos = 0;
@@ -379,8 +373,7 @@ export function harmoniaCom(item, referencia) {
   return pontos;
 }
 
-// categorias que podem ocupar o lugar da peça: nas 12, a mesma categoria (ou bolsa/cinto, que
-// dividem a vaga de complemento); nos complementos, a mesma categoria
+// categorias que podem ocupar o lugar da peça (bolsa e cinto dividem a vaga de complemento)
 function categoriasNoLugarDe(alvo, capsula, pedido) {
   const { categoria } = alvo.peca;
   if (["bolsa", "acessorio"].includes(categoria)) {
@@ -391,11 +384,10 @@ function categoriasNoLugarDe(alvo, capsula, pedido) {
   return [categoria];
 }
 
-// ordena as candidatas de um lugar da cápsula.
-// Devolve { ordenadas, aproximado, esgotou, soOutroGenero }:
-// - aproximado: nenhuma peça nova atende ao pedido; as ordenadas são as mais próximas;
-// - esgotou: as peças que atendem ao pedido (ou todas da categoria) já foram mostradas;
-// - soOutroGenero: só há peças assim em outra parte do catálogo (precisa confirmar).
+// ordena as candidatas para um lugar da cápsula. Além da lista, avisa se:
+// - aproximado: nenhuma peça atende ao pedido, então vêm as mais parecidas;
+// - esgotou: as peças que atendem já foram todas mostradas;
+// - soOutroGenero: só tem peça assim no catálogo do outro gênero (precisa confirmar)
 function buscarCandidatas({ capsula, catalogo, pedido, categorias, outras, excluir, preferirCategoria }) {
   const explicito = temCriteriosExplicitos(pedido);
   const doGenero = pedido.liberarGenero ? catalogo : pecasDoGenero(catalogo, capsula.perfil.genero);
@@ -464,13 +456,10 @@ const SUGESTOES = ["Trocar uma peça", "Adicionar um complemento", "Quero uma pe
 
 // ---------------------------------------------------------------- resolver
 
-// transforma o pedido numa resposta para o front:
-//   proposta  -> { tipo, texto, acao, trocas: [{ sai, entra }], pedido, haMais }
-//   escolher  -> { tipo, texto, opcoes: [peça], pedido }   (a pessoa toca na peça)
-//   confirmar -> { tipo, texto, pedido, botao }           (liberar outro gênero ou rever vistas)
-//   mensagem  -> { tipo, texto, sugestoes? }
-// Também devolve "vistas": ids oferecidos agora, que a rota grava em pecasVistas.
-// Função pura (sem banco), para poder ser testada.
+// transforma o pedido na resposta para o front, de um destes tipos:
+//   proposta  (peças para trocar), escolher (a pessoa toca na peça),
+//   confirmar (liberar outro gênero ou rever as vistas) e mensagem.
+// Devolve também as "vistas" para a rota gravar. Não mexe no banco, então dá para testar fácil
 export function resolverPedido({ capsula, catalogo, pedido, resposta = "" }) {
   const contexto = {
     capsula, catalogo, pedido, resposta,
@@ -487,10 +476,10 @@ export function resolverPedido({ capsula, catalogo, pedido, resposta = "" }) {
   return resolver(contexto);
 }
 
-// resposta sem peças novas oferecidas (nada para guardar em pecasVistas)
+// resposta sem peça nova oferecida
 const semVistas = (resposta) => ({ resposta, vistas: [] });
 
-// ---- remover: só complementos saem; nas 12, vira troca
+// ---- remover: só sai dos complementos; nas 12 vira troca
 function resolverRemover({ capsula, catalogo, pedido, principais, complementos }) {
   const doComplemento = complementos.filter((item) =>
     pedido.alvo ? item.peca.id === pedido.alvo : !pedido.categoria || item.peca.categoria === pedido.categoria
@@ -711,8 +700,7 @@ function confirmarRever(pedido) {
 // ---------------------------------------------------------------- validar um ajuste
 
 // confere no servidor o que o front mandou aplicar e devolve as trocas com as posições.
-// Lança Error com mensagem para a pessoa se algo não fechar.
-// trocasPedidas: [{ sai: id|null, entra: id|null }]
+// Se algo não fechar, dá erro com uma mensagem para a pessoa
 export function validarAjuste({ capsula, catalogo, acao, trocasPedidas, liberarGenero = false }) {
   const porId = new Map(catalogo.map((item) => [item.id, item]));
   const doGenero = new Set(pecasDoGenero(catalogo, capsula.perfil.genero).map((item) => item.id));

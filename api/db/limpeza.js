@@ -1,7 +1,6 @@
-// Limpeza dos dados que não precisam mais ficar guardados (LGPD): cápsulas anônimas antigas,
-// links vencidos ou usados, cadastros nunca confirmados, contagens de limites antigas e a lista
-// de sessões encerradas que já venceriam sozinhas. Roda ao subir o servidor e a cada 24 h
-// (server.js) e também pelo comando npm run db:limpar.
+// Apaga o que não precisa mais ficar guardado (LGPD): cápsulas anônimas antigas, links vencidos,
+// cadastros nunca confirmados, contagens de limite antigas e sessões encerradas que já venceram.
+// Roda quando o servidor sobe, a cada 24 h e pelo npm run db:limpar.
 import { limparAnonimas } from "./capsulas.js";
 import { limparTokensVencidos } from "./usuarios.js";
 import { limparLimitesVencidos } from "../middlewares/limites.js";

@@ -1,8 +1,7 @@
-// Validação das entradas antes de chegar nas rotas
+// Validação do que chega antes de entrar nas rotas
 import { idCapsula } from "../routes/esquemas.js";
 
-// Valida o corpo da requisição com um esquema do Zod. Os dados já limpos
-// (sem espaços sobrando, e-mail em minúsculas etc.) ficam em req.dados.
+// valida o corpo com um esquema do Zod e deixa os dados limpos em req.dados
 export function validar(esquema) {
   return (req, res, next) => {
     const resultado = esquema.safeParse(req.body ?? {});
@@ -20,11 +19,11 @@ export function validar(esquema) {
   };
 }
 
-// resposta para cápsula que não existe, não é de quem pediu ou tem id inválido: sempre a mesma,
-// para não revelar que a cápsula de outra pessoa existe (RNF006)
+// mesma resposta para cápsula que não existe, de outra pessoa ou com id inválido,
+// para não dar pista de que a cápsula de alguém existe (RNF006)
 export const CAPSULA_NAO_ENCONTRADA = { erro: "Cápsula não encontrada." };
 
-// :id que nem é UUID não vai ao banco: responde 404 como uma cápsula que não existe
+// id que nem é UUID já responde 404, sem ir ao banco
 export function validarIdCapsula(req, res, next) {
   if (!idCapsula.safeParse(req.params.id).success) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
   next();

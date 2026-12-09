@@ -1,5 +1,5 @@
-// Ajustes do chatbot (RF012): ler a cápsula para conversar, trocar, adicionar e remover
-// peças, desfazer e guardar as peças que já apareceram (para não repetir).
+// Ajustes do chatbot no banco (RF012): trocar, adicionar, remover, desfazer e guardar as peças
+// que já apareceram (para não repetir)
 import { prisma } from "./prisma.js";
 import { paraCatalogo } from "./pecas.js";
 import { separarItens } from "./capsulas.js";
@@ -8,11 +8,8 @@ const DIA_MS = 24 * 60 * 60 * 1000;
 
 export class ConflitoAjuste extends Error {}
 
-// Quem pode ajustar (RNF006):
-// - cápsula salva: só a dona;
-// - cápsula recém-gerada (anônima): quem gerou (mesmo IP), ainda não salva e com menos de 24 h,
-//   a mesma janela do "salvar". Ao salvar, os ajustes vão junto (é o mesmo registro).
-// Devolve null para qualquer outro caso, como se a cápsula não existisse.
+// quem pode ajustar (RNF006): na cápsula salva, só a dona; na anônima, quem gerou (mesma rede e
+// menos de 24 h). Em qualquer outro caso devolve null, como se a cápsula não existisse
 export async function buscarParaAjuste(capsulaId, { usuarioId, ipHash }) {
   const capsula = await prisma.capsula.findUnique({
     where: { id: capsulaId },
@@ -72,7 +69,7 @@ export async function buscarParaAjuste(capsulaId, { usuarioId, ipHash }) {
   };
 }
 
-// estado que o front precisa depois de um ajuste: as 12 peças, os complementos e se dá para desfazer
+// o que o front precisa depois de um ajuste: as peças, os complementos e se dá para desfazer
 export async function estadoDaCapsula(capsulaId) {
   const [linhas, desfaziveis] = await prisma.$transaction([
     prisma.capsulaPeca.findMany({
@@ -85,10 +82,8 @@ export async function estadoDaCapsula(capsulaId) {
   return { ...separarItens(linhas), podeDesfazer: desfaziveis > 0 };
 }
 
-// guarda peças oferecidas pelo chatbot como vistas (não voltam a ser oferecidas sozinhas).
-// jaVistas: a lista atual (de buscarParaAjuste). Só entram as que ainda não estavam: antes o
-// "Outra opção" com "Rever opções" repetia as mesmas peças e a lista crescia sem parar
-// (testado: 52 itens para 13 peças diferentes).
+// marca como vistas as peças que o chatbot ofereceu (não voltam a ser oferecidas sozinhas).
+// Só entram as que ainda não estavam na lista (jaVistas), senão ela crescia sem parar
 export async function marcarVistas(capsulaId, ids, jaVistas = []) {
   const vistas = new Set(jaVistas);
   const novas = [...new Set(ids)].filter((id) => !vistas.has(id));
@@ -99,10 +94,9 @@ export async function marcarVistas(capsulaId, ids, jaVistas = []) {
   });
 }
 
-// aplica uma lista de trocas { posicao, saiu, entrou, complemento } dentro de uma transação:
-// saiu e entrou = troca; só entrou = adiciona; só saiu = remove.
-// Confere que cada posição ainda tem a peça esperada (dois cliques ou duas abas ao mesmo
-// tempo não bagunçam a cápsula): se não tiver, desfaz tudo com ConflitoAjuste.
+// aplica as trocas numa transação: saiu e entrou = troca; só entrou = adiciona; só saiu = remove.
+// Confere se cada posição ainda tem a peça esperada (duas abas ao mesmo tempo, por exemplo);
+// se não tiver, desfaz tudo com ConflitoAjuste
 async function executarTrocas(tx, capsulaId, trocas) {
   for (const { posicao, saiu, entrou, complemento } of trocas) {
     if (saiu && entrou) {
@@ -123,8 +117,7 @@ async function executarTrocas(tx, capsulaId, trocas) {
   }
 }
 
-// grava um ajuste: troca as peças, registra no histórico e marca as que entraram como vistas
-// (jaVistas: a lista atual, para não repetir)
+// grava um ajuste: troca as peças, guarda no histórico e marca as que entraram como vistas
 export async function aplicarAjuste(capsulaId, { acao, trocas, pedido, jaVistas = [] }) {
   try {
     await prisma.$transaction(async (tx) => {
@@ -145,9 +138,8 @@ export async function aplicarAjuste(capsulaId, { acao, trocas, pedido, jaVistas 
   }
 }
 
-// desfaz o último ajuste que ainda não foi desfeito (pode ser chamado de novo para voltar
-// mais um). A peça que sai no desfazer continua nas vistas: não volta a ser oferecida sozinha.
-// Devolve o ajuste desfeito ou null se não houver nada para desfazer.
+// desfaz o último ajuste (chamando de novo, volta mais um). Devolve o ajuste desfeito ou null.
+// A peça que sai continua nas vistas, então não volta a ser oferecida sozinha
 export async function desfazerUltimo(capsulaId) {
   try {
     return await prisma.$transaction(async (tx) => {

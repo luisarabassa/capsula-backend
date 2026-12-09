@@ -1,5 +1,5 @@
-// Monta o app Express (middlewares e rotas) sem abrir a porta. O server.js usa este app
-// para subir a API; os testes automatizados (testes/) usam o mesmo app com o Supertest.
+// Monta o app Express (middlewares e rotas) sem abrir a porta.
+// O server.js usa ele para subir a API e os testes usam o mesmo app com o Supertest.
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -14,16 +14,15 @@ import { rotasConta } from "./routes/conta.js";
 import { rotasCapsulas } from "./routes/capsulas.js";
 import { rotasChat } from "./routes/chat.js";
 
-// recebe o catálogo já carregado do banco (ver server.js). O server.js passa o próprio
-// express(): a Vercel só aceita como ponto de entrada um arquivo que importe o express.
+// recebe o catálogo já carregado do banco. O express() vem do server.js porque a Vercel
+// só aceita como entrada um arquivo que importe o express
 export function criarApp(catalogo, app = express()) {
 
-  // cada chamada à IA passa pelo teto do dia (LIMITE_IA_DIA), somando todas as pessoas
+  // toda chamada à IA passa pelo teto do dia (LIMITE_IA_DIA)
   definirGuardaIA(reservarChamadaIA);
 
-  // quantos proxies existem na frente do servidor (0 no seu computador, 1 na Vercel, atrás
-  // do proxy da hospedagem). Com o valor certo, req.ip é o IP real do usuário; com um valor
-  // alto demais, qualquer um forjaria o IP pelo cabeçalho X-Forwarded-For e fugiria do limite.
+  // quantos proxies tem na frente da API (0 no computador, 1 na Vercel). Com o valor certo o
+  // req.ip é o IP real; com um valor alto demais dava para forjar o IP pelo X-Forwarded-For
   app.set("trust proxy", Number(process.env.TRUST_PROXY) || 0);
 
   app.use(helmet());

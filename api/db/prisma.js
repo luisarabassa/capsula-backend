@@ -1,4 +1,4 @@
-// Conexão única com o Postgres, usada pelo servidor inteiro
+// Conexão com o Postgres, a mesma para a API inteira
 import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";

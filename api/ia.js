@@ -1,4 +1,4 @@
-// IA generativa (OpenRouter): monta o prompt, consulta os modelos em rodízio e valida a resposta
+// IA (OpenRouter): monta o prompt, chama os modelos em rodízio e confere a resposta
 import { TOTAL_PECAS, CORES_NEUTRAS, limiteDestaques, cotasDo, limitesJeans, minimoMasculinas, categoriasDaVaga } from "./capsula.js";
 import { FAIXAS_ETARIAS, faixa35Mais } from "./faixas.js";
 import { GENEROS, pecasDoGenero } from "./generos.js";
@@ -11,24 +11,21 @@ if (!API_KEY) {
   process.exit(1);
 }
 
-// Modelos em ordem de prioridade, separados por vírgula no .env
-// (ex.: OPENROUTER_MODELS=modelo-a:free,modelo-b:free). Cada tentativa usa um modelo
-// da lista; se um deles sair do ar, a tentativa seguinte já usa o próximo. Se não houver nada no .env,
-// usa o roteador "openrouter/free", que sorteia um modelo gratuito a cada chamada
-// (e às vezes sorteia um modelo que não serve, como um classificador de segurança).
+// modelos em ordem de prioridade, separados por vírgula no .env. Cada tentativa usa o próximo
+// da lista. Sem nada no .env, usa o "openrouter/free", que sorteia um modelo gratuito por chamada
 const MODELOS_CONFIGURADOS = (process.env.OPENROUTER_MODELS || "")
   .split(",")
   .map((m) => m.trim())
   .filter(Boolean);
 
-// modelos em uso de fato: os do .env menos os que saíram do OpenRouter (ver verificarModelos)
+// os do .env menos os que saíram do OpenRouter (ver verificarModelos)
 let MODELOS = [...MODELOS_CONFIGURADOS];
 
-// limites pensados pro RNF001 (cápsula em menos de 40 segundos no total)
-const ORCAMENTO_MS = 36000;    // tempo total que a IA pode usar; passou disso, entra o fallback
+// limites pensados no RNF001 (cápsula em menos de 40 segundos)
+const ORCAMENTO_MS = 36000;    // tempo total da IA; passou disso, entra o fallback
 const MAX_TENTATIVAS = 4;      // cada tentativa usa o próximo modelo da lista
 const TIMEOUT_MS = 18000;      // por tentativa (limitado pelo que sobrou do orçamento)
-const MAX_TOKENS = 1500;       // folga pra modelos que "pensam" antes de responder
+const MAX_TOKENS = 1500;       // folga para modelos que "pensam" antes de responder
 
 function composicaoTexto(genero) {
   return Object.entries(cotasDo(genero))
@@ -45,15 +42,13 @@ const CONSUMO = {
 };
 
 
-// preenchidos por prepararCatalogo quando o servidor sobe
+// preenchidos pelo prepararCatalogo quando o servidor sobe
 let idsValidos = new Set();
-// um texto de catálogo para cada resposta de gênero (só com as peças que servem para ela)
+// um texto do catálogo para cada gênero, só com as peças que servem para ele
 let CATALOGO_PARA_PROMPT = {};
 
-// catálogo em formato compacto (agrupado por categoria, sem imageUrl/linkCompra),
-// montado uma vez só. Gasta menos tokens que JSON, o que ajuda no tempo de resposta.
-// Vai tudo o que descreve a peça (tipo, cor e tom, material, modelagem, comprimento e a
-// descrição), para a IA entender o que é cada uma e personalizar melhor a escolha.
+// catálogo num texto compacto, montado uma vez só. Gasta menos tokens que JSON (resposta mais
+// rápida) e leva tudo que descreve a peça, para a IA entender o que é cada uma
 export function prepararCatalogo(catalogo) {
   idsValidos = new Set(catalogo.map((item) => item.id));
   CATALOGO_PARA_PROMPT = Object.fromEntries(
@@ -96,7 +91,7 @@ export function descreverModelos() {
     : "Nenhum OPENROUTER_MODELS no .env: usando o roteador openrouter/free";
 }
 
-// monta o texto que vai pra LLM, com o perfil do usuário e o catálogo
+// monta o prompt com o perfil da pessoa e o catálogo
 export function montarPrompt({ genero, faixaEtaria, estilos, contextos, paleta, consumo }) {
   const prioridades = consumo.map((id) => CONSUMO[id]).filter(Boolean);
   const jeans = limitesJeans();
@@ -144,15 +139,14 @@ FORMATO DE RESPOSTA (JSON puro):
 {"itens": ["id1", "id2", "id3"], "explicacao": "breve explicação de 2 a 3 frases sobre a lógica da escolha"}`;
 }
 
-// roda antes de cada chamada ao OpenRouter e lança erro se a chamada não puder acontecer
-// (o app liga aqui o teto diário de chamadas, ver reservarChamadaIA em middlewares/limites.js).
-// O erro conta como falha da IA: a geração usa as regras e o chat, as palavras-chave.
+// roda antes de cada chamada e dá erro se ela não puder acontecer (o app liga aqui o teto do dia,
+// reservarChamadaIA). O erro conta como falha da IA: a geração usa as regras e o chat, as palavras-chave
 let guardaIA = async () => {};
 export function definirGuardaIA(funcao) {
   guardaIA = funcao;
 }
 
-// uma chamada ao OpenRouter. Lança erro se algo vier fora do esperado.
+// uma chamada ao OpenRouter; dá erro se vier algo fora do esperado
 async function consultarLLM(prompt, modelo, timeoutMs, { temperatura = 0.6, maxTokens = MAX_TOKENS } = {}) {
   await guardaIA();
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
@@ -199,7 +193,7 @@ async function consultarLLM(prompt, modelo, timeoutMs, { temperatura = 0.6, maxT
   return { texto, data };
 }
 
-// pega o trecho entre a primeira "{" e a última "}", pra tolerar texto extra ou ```json
+// pega do primeiro "{" até o último "}", para aceitar texto a mais ou ```json em volta
 function extrairJSON(texto) {
   const inicio = texto.indexOf("{");
   const fim = texto.lastIndexOf("}");
@@ -209,16 +203,15 @@ function extrairJSON(texto) {
   return JSON.parse(texto.slice(inicio, fim + 1));
 }
 
-// modelo usado em cada tentativa: percorre a lista do .env (ou usa o roteador gratuito)
+// modelo de cada tentativa: vai rodando a lista do .env
 function modeloDaTentativa(tentativa) {
   if (MODELOS.length === 0) return "openrouter/free";
   return MODELOS[(tentativa - 1) % MODELOS.length];
 }
 
-// pergunta à IA e espera um JSON. Tenta até maxTentativas vezes (ou até acabar o orçamento
-// de tempo), trocando de modelo a cada falha. "validar" recebe o JSON e devolve o resultado
-// limpo, ou lança erro se a resposta não servir (aí vai a próxima tentativa).
-// Usado pela geração da cápsula e pelo chatbot.
+// pergunta à IA e espera um JSON. Tenta até maxTentativas vezes (ou até acabar o tempo), trocando
+// de modelo a cada falha. O "validar" devolve o resultado limpo ou dá erro, e aí vai a próxima tentativa.
+// Usado na geração e no chatbot
 export async function perguntarJSON(prompt, {
   orcamentoMs = ORCAMENTO_MS,
   maxTentativas = MAX_TENTATIVAS,
@@ -233,7 +226,7 @@ export async function perguntarJSON(prompt, {
 
   for (let tentativa = 1; tentativa <= maxTentativas; tentativa++) {
     const restante = limite - Date.now();
-    if (restante < 3000) break; // sem tempo útil para mais uma tentativa
+    if (restante < 3000) break; // não dá tempo de mais uma tentativa
 
     const modelo = modeloDaTentativa(tentativa);
     const inicio = Date.now();
@@ -261,11 +254,11 @@ export async function perguntarJSON(prompt, {
   throw ultimoErro ?? new Error("Sem tempo restante para consultar a IA.");
 }
 
-// escolha das peças da cápsula. Só devolve se vierem ids válidos do catálogo.
+// escolha das peças pela IA (só devolve se vier algum id do catálogo)
 export async function obterEscolhaDaIA(prompt) {
   const { resultado, uso, modelo } = await perguntarJSON(prompt, {
     validar: (json) => {
-      // nunca confia cegamente nos ids que a IA devolveu, filtra só os que existem no catálogo
+      // não confia nos ids da IA: fica só com os que existem no catálogo
       const ids = (json.itens || []).filter((id) => idsValidos.has(id));
       if (ids.length === 0) {
         throw new Error("A IA não escolheu nenhuma peça válida do catálogo.");
@@ -276,9 +269,8 @@ export async function obterEscolhaDaIA(prompt) {
   return { ...resultado, uso, modelo };
 }
 
-// texto da IA que vai para a tela (e para o link compartilhado): se trouxer link, e-mail,
-// telefone ou HTML, é descartado e o sistema usa o texto padrão. Segunda barreira contra
-// injeção de prompt, além das regras do prompt.
+// texto da IA que aparece na tela e no link compartilhado: se tiver link, e-mail, telefone ou HTML,
+// é descartado e entra o texto padrão (segunda barreira contra injeção de prompt)
 const SUSPEITO = /(https?:\/\/|www\.|[\w.-]+@[\w-]+\.|<[a-z\/!]|\b[\w-]+\.(com|net|org|br|io|xyz|app|site|link|ly)\b|\d{4,}[\s-]?\d{4})/i;
 
 export function textoSeguro(texto, maximo) {
@@ -291,10 +283,8 @@ export function explicacaoFallback({ estilos, contextos, paleta }) {
   return `Selecionamos as peças do catálogo com mais afinidade com o seu perfil: estilo ${estilos.join(" e ")}, ambientes como ${contextos.join(", ")} e paleta ${paleta}.`;
 }
 
-// confere no OpenRouter quais modelos do .env ainda existem (os slugs gratuitos mudam com
-// frequência) e tira da lista os que sumiram. Se nenhum sobrar, usa o roteador openrouter/free.
-// Roda ao subir e a cada 24 h; um modelo que voltar a existir volta para a lista.
-// Sem rede ou com a lista indisponível, mantém os modelos como estão.
+// confere no OpenRouter quais modelos do .env ainda existem (os gratuitos mudam muito) e tira os
+// que sumiram. Roda ao subir e a cada 24 h; se não conseguir conferir, deixa como está
 export async function verificarModelos() {
   if (MODELOS_CONFIGURADOS.length === 0) return;
   try {

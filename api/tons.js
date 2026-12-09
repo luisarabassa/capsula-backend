@@ -1,10 +1,9 @@
-// Tons das peças (campo "tons" do catálogo): servem para o chatbot entender pedidos como
-// "um vestido em tons pastéis" ou "algo mais terroso". Uma peça pode ter mais de um tom.
-// A família de cor ("cor") continua sendo o que o motor usa para harmonia e destaques.
+// Tons das peças: servem para o chatbot entender pedidos como "um vestido em tons pastéis".
+// Uma peça pode ter mais de um tom. Para harmonia e destaques o motor continua usando a "cor".
 
 export const TONS = ["pastel", "terroso", "neutro", "vibrante", "escuro"];
 
-// palavras que as pessoas usam no chat -> tom
+// palavras que as pessoas usam no chat para cada tom
 export const SINONIMOS_TONS = {
   pastel: ["pastel", "pasteis", "pastéis", "candy", "suave", "suaves", "clarinho", "clarinha", "delicado", "delicada"],
   terroso: ["terroso", "terrosa", "terrosos", "terrosas", "terra", "outonal", "caramelo", "camelo"],
@@ -19,11 +18,10 @@ export function tomValido(tom) {
 
 const tem = (texto, ...palavras) => palavras.some((p) => texto.includes(p));
 
-// sugestão automática a partir da cor, do tom exato e da estampa (usada pelo script
-// classificar:tons; o resultado é revisado à mão no catalogo.json)
+// sugere os tons pela cor e pela estampa (usado no script classificar:tons; depois revisei à mão)
 export function sugerirTons(item) {
   const detalhe = (item.corDetalhe || item.cor || "").toLowerCase();
-  // a cor principal é o que vem antes de "com ..." (ex.: "branco com logo preto")
+  // a cor principal é o que vem antes do "com" (ex.: "branco com logo preto")
   const principal = detalhe.split(" com ")[0];
   const tons = new Set();
 

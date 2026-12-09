@@ -1,9 +1,7 @@
-// Envio de e-mails: redefinição de senha, confirmação de e-mail (cadastro e troca de e-mail)
-// e o aviso para quem tenta criar uma conta com um e-mail que já tem conta.
-// Com SMTP_USER e SMTP_PASS no .env, envia de verdade (ex.: Gmail com senha de app).
-// Sem eles, só mostra o e-mail no terminal, para testar no computador. Em produção, sem SMTP
-// o e-mail não é mostrado: o texto tem links de uso único (confirmação, senha) e o endereço da
-// pessoa, que não podem parar nos logs da hospedagem.
+// Envio dos e-mails (confirmação, senha e avisos da conta).
+// Com SMTP_USER e SMTP_PASS envia de verdade (Gmail com senha de app). Sem eles, no computador o
+// e-mail só aparece no terminal para testar. Em produção ele nunca vai para o log, porque tem
+// links de uso único e o endereço da pessoa.
 import nodemailer from "nodemailer";
 import { waitUntil } from "@vercel/functions";
 import { PRODUCAO } from "./config.js";
@@ -35,8 +33,8 @@ async function enviar({ para, assunto, texto, html }) {
   console.log(`[e-mail] "${assunto}" enviado.`);
 }
 
-// e-mails saem sem await nas rotas: a resposta não pode demorar mais num caso do que no outro
-// (ex.: e-mail com ou sem conta). Na Vercel, o waitUntil mantém a função viva até o envio.
+// as rotas não esperam o e-mail sair, senão o tempo da resposta mostraria se o e-mail tem conta.
+// Na Vercel o waitUntil deixa a função viva até terminar o envio
 export function enviarEmSegundoPlano(promessa, descricao) {
   waitUntil(promessa.catch((erro) => console.error(`[e-mail] falha ao enviar ${descricao}:`, erro.message)));
 }
@@ -47,7 +45,7 @@ function escaparHtml(texto) {
 
 const primeiroNomeDe = (nome) => nome.split(" ")[0];
 
-// pedaço comum dos e-mails com botão: texto em HTML escapado + link
+// parte comum dos e-mails com link (com o texto escapado no HTML)
 function htmlComLink({ primeiroNome, paragrafo, link, botao, rodape }) {
   return (
     `<p>Oi, ${escaparHtml(primeiroNome)}!</p>` +
@@ -81,8 +79,7 @@ export function enviarLinkConfirmacao({ para, nome, link }) {
   });
 }
 
-// alguém tentou se cadastrar com um e-mail que já tem conta: a dona do e-mail é avisada
-// (e a tela de cadastro mostrou a mesma mensagem de sempre, sem revelar nada)
+// alguém tentou se cadastrar com um e-mail que já tem conta: quem é dona do e-mail recebe um aviso
 export function enviarAvisoContaExistente({ para, nome, linkEntrar, linkSenha }) {
   const primeiroNome = primeiroNomeDe(nome);
   const paragrafo = "Alguém tentou criar uma conta na Cápsula com este e-mail, mas você já tem uma conta aqui. Se foi você, é só entrar. Se esqueceu a senha, crie uma nova pelo segundo link.";
@@ -111,7 +108,7 @@ export function enviarLinkTrocaSenha({ para, nome, link }) {
   });
 }
 
-// depois da troca de e-mail: o endereço antigo fica sabendo (se não foi a dona, ela age rápido)
+// depois da troca de e-mail o endereço antigo é avisado (se não foi a dona, ela fica sabendo)
 export function enviarAvisoEmailTrocado({ para, nome }) {
   const primeiroNome = primeiroNomeDe(nome);
   const paragrafo = "O e-mail da sua conta na Cápsula foi trocado e este endereço não está mais ligado a ela.";

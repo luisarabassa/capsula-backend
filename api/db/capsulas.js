@@ -6,7 +6,7 @@ import { paraCatalogo } from "./pecas.js";
 const HORA_MS = 60 * 60 * 1000;
 const DIA_MS = 24 * HORA_MS;
 
-// grava uma geração (anônima: usuarioId fica nulo até a pessoa salvar) com as peças na ordem
+// grava uma geração como anônima (usuarioId fica nulo até a pessoa salvar)
 export async function salvarGeracao({ ipHash, faixaEtaria, perfil, consumo, explicacao, fallback, modeloIA, duracaoMs, tokensUsados, itens }) {
   const capsula = await prisma.capsula.create({
     data: {
@@ -33,7 +33,7 @@ export async function salvarGeracao({ ipHash, faixaEtaria, perfil, consumo, expl
   return capsula.id;
 }
 
-// apaga cápsulas anônimas (nunca salvas) mais velhas que N dias; as peças vão junto (cascade)
+// apaga as cápsulas anônimas com mais de N dias (as peças vão junto pelo cascade)
 export async function limparAnonimas(dias) {
   const limite = new Date(Date.now() - dias * DIA_MS);
   const { count } = await prisma.capsula.deleteMany({
@@ -42,12 +42,11 @@ export async function limparAnonimas(dias) {
   return count;
 }
 
-// máximo de cápsulas salvas por conta (evita uma conta encher o banco); ajustável no .env
+// máximo de cápsulas salvas por conta (dá para mudar no .env)
 export const LIMITE_CAPSULAS_SALVAS = Number(process.env.LIMITE_CAPSULAS_SALVAS) || 10;
 
-// liga uma cápsula anônima à conta da pessoa. Só vale para cápsula ainda não salva e
-// gerada há menos de 24 h, a partir da mesma rede (ipHash) de quem está salvando. Devolve "salva", "ja-salva" (já era desta pessoa),
-// "limite" (a conta já tem o máximo de cápsulas salvas) ou "nao-encontrada".
+// liga a cápsula anônima à conta. Só vale para cápsula não salva, de menos de 24 h e da mesma rede.
+// Devolve "salva", "ja-salva", "limite" (a conta já está cheia) ou "nao-encontrada"
 export async function salvarNaConta(capsulaId, usuarioId, nome, ipHash) {
   const existente = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { usuarioId: true } });
   // clicar em Salvar duas vezes (ou voltar do login) não deve dar erro
@@ -75,7 +74,7 @@ export async function salvarNaConta(capsulaId, usuarioId, nome, ipHash) {
   return "salva";
 }
 
-// a cápsula ainda pode ser salva por quem está nesta rede? (as mesmas condições de salvarNaConta)
+// a cápsula ainda pode ser salva por quem está nesta rede? (mesmas condições do salvarNaConta)
 export async function podeSalvar(capsulaId, ipHash) {
   const capsula = await prisma.capsula.findFirst({
     where: { id: capsulaId, usuarioId: null, ipHash, criadoEm: { gte: new Date(Date.now() - DIA_MS) } },
@@ -84,18 +83,16 @@ export async function podeSalvar(capsulaId, ipHash) {
   return Boolean(capsula);
 }
 
-// salva a cápsula guardada no link de confirmação do cadastro. A rede já foi conferida no
-// cadastro (podeSalvar), então aqui vale de qualquer aparelho; o resto das regras de
-// salvarNaConta continua (ainda anônima, menos de 24 h, limite de cápsulas).
+// salva a cápsula que veio no link do cadastro. A rede já foi conferida no cadastro, então aqui
+// vale de qualquer aparelho (o resto das regras continua)
 export async function salvarPendenteNaConta(capsulaId, usuarioId) {
   const capsula = await prisma.capsula.findUnique({ where: { id: capsulaId }, select: { ipHash: true } });
   if (!capsula) return "nao-encontrada";
   return salvarNaConta(capsulaId, usuarioId, null, capsula.ipHash);
 }
 
-// linhas de capsula_pecas -> { itens: as 12 peças, complementos: as adicionadas pelo chatbot }.
-// As peças vêm do banco (e não do catálogo em memória, que só tem as ativas), assim a
-// cápsula continua completa mesmo se uma peça sair do catálogo.
+// separa as 12 peças dos complementos. As peças vêm do banco e não do catálogo em memória,
+// então a cápsula continua completa mesmo se uma peça sair do catálogo
 export function separarItens(linhas) {
   const formatar = ({ peca }) => ({ ...paraCatalogo(peca), ativa: peca.ativa });
   return {
@@ -109,8 +106,7 @@ const SELECT_ITENS = { orderBy: { posicao: "asc" }, select: { peca: true, comple
 // ordem em que as categorias aparecem na tela
 const ORDEM_CATEGORIAS = ["vestido", "camiseta", "casaco", "calca", "bolsa", "tenis", "acessorio"];
 
-// capa da lista: até 4 imagens, uma de cada categoria na ordem da tela (vestido, camiseta,
-// casaco, calça); se faltar categoria, completa com as outras peças
+// capa da lista: até 4 imagens, uma de cada categoria; se faltar, completa com outras peças
 function montarCapa(pecas) {
   const ordenadas = [...pecas].sort(
     (a, b) => ORDEM_CATEGORIAS.indexOf(a.categoria) - ORDEM_CATEGORIAS.indexOf(b.categoria)
@@ -120,7 +116,7 @@ function montarCapa(pecas) {
   return [...primeiras, ...resto].slice(0, 4).map((p) => p.imageUrl);
 }
 
-// "Minhas cápsulas": só as da pessoa, da salva mais recente para a mais antiga
+// "Minhas cápsulas": só as da pessoa, da mais recente para a mais antiga
 export async function listarDoUsuario(usuarioId) {
   const capsulas = await prisma.capsula.findMany({
     where: { usuarioId },
@@ -141,8 +137,7 @@ export async function listarDoUsuario(usuarioId) {
   }));
 }
 
-// uma cápsula salva com as respostas, as peças e os complementos. Filtra pelo id E pela
-// dona (RNF006): cápsula de outra pessoa volta null, igual a uma que não existe.
+// uma cápsula salva completa. Filtra pelo id E pela dona (RNF006): a de outra pessoa volta null
 export async function buscarDoUsuario(capsulaId, usuarioId) {
   const capsula = await prisma.capsula.findFirst({
     where: { id: capsulaId, usuarioId },
@@ -178,7 +173,7 @@ export async function buscarDoUsuario(capsulaId, usuarioId) {
   };
 }
 
-// renomear e excluir também filtram pela dona; devolvem false se a cápsula não for dela
+// renomear e excluir também filtram pela dona (false se a cápsula não for dela)
 export async function renomearDoUsuario(capsulaId, usuarioId, nome) {
   const { count } = await prisma.capsula.updateMany({
     where: { id: capsulaId, usuarioId },
@@ -187,17 +182,14 @@ export async function renomearDoUsuario(capsulaId, usuarioId, nome) {
   return count === 1;
 }
 
-// apaga de verdade (as peças da cápsula vão junto pelo cascade)
+// apaga de verdade (as peças vão junto pelo cascade)
 export async function excluirDoUsuario(capsulaId, usuarioId) {
   const { count } = await prisma.capsula.deleteMany({ where: { id: capsulaId, usuarioId } });
   return count === 1;
 }
 
-// cápsula recém-gerada que a pessoa quer abrir de novo (ex.: atingiu o limite de gerações e
-// quer voltar para a última que gerou, que não salvou). As mesmas condições do "salvar" e do
-// chatbot: ainda anônima, gerada há menos de 24 h e a partir da mesma rede. O id fica só no
-// navegador de quem gerou, então a rede sozinha não basta (ninguém da mesma rede vê a cápsula
-// de outra pessoa). Devolve só o que a tela mostra: nada das respostas do questionário.
+// reabrir a última cápsula gerada. Mesmas condições do "salvar": anônima, menos de 24 h e mesma
+// rede. O id só fica no navegador de quem gerou, então estar na mesma rede não basta
 export async function buscarRecente(capsulaId, ipHash) {
   const capsula = await prisma.capsula.findFirst({
     where: { id: capsulaId, usuarioId: null, ipHash, criadoEm: { gte: new Date(Date.now() - DIA_MS) } },
@@ -214,11 +206,9 @@ export async function buscarRecente(capsulaId, ipHash) {
 }
 
 // --- Compartilhar por link (RF013, RNF006) ---
-// O link leva um token aleatório de 256 bits (43 caracteres em base64url), e não o id da
-// cápsula: ninguém consegue adivinhar o link de outra cápsula nem chegar nela pelo id.
+// o link usa um token aleatório de 256 bits e não o id, então não dá para adivinhar o link de outra cápsula
 
-// gera o token só quando a dona pede. Se a cápsula já está compartilhada, devolve o mesmo
-// token (clicar duas vezes não troca o link). Devolve null se a cápsula não for dela.
+// cria o token quando a dona pede. Se já existe, devolve o mesmo (null se a cápsula não for dela)
 export async function compartilharDoUsuario(capsulaId, usuarioId) {
   const atual = await prisma.capsula.findFirst({
     where: { id: capsulaId, usuarioId },
@@ -240,8 +230,7 @@ export async function compartilharDoUsuario(capsulaId, usuarioId) {
   return depois?.shareToken ?? null;
 }
 
-// apaga o token: o link para de funcionar na hora. Compartilhar de novo gera outro link.
-// Devolve false se a cápsula não for dela (já não compartilhada também devolve true).
+// apaga o token e o link para de funcionar na hora. Compartilhar de novo gera outro link
 export async function pararDeCompartilharDoUsuario(capsulaId, usuarioId) {
   const { count } = await prisma.capsula.updateMany({
     where: { id: capsulaId, usuarioId },
@@ -250,10 +239,8 @@ export async function pararDeCompartilharDoUsuario(capsulaId, usuarioId) {
   return count === 1;
 }
 
-// o que quem recebeu o link pode ver: nome, data, explicação, peças e (se a dona quis) os
-// complementos. Sem o id da cápsula, sem as respostas do questionário (faixa etária,
-// prioridades), sem o histórico do chatbot e sem nada da dona.
-// Só cápsulas salvas numa conta (usuarioId preenchido) podem ser vistas por link.
+// o que quem tem o link vê: nome, data, explicação, peças e os complementos (se a dona quis).
+// Nada do questionário nem da dona. Só cápsula salva numa conta pode ser vista pelo link
 export async function buscarCompartilhada(token) {
   const capsula = await prisma.capsula.findFirst({
     where: { shareToken: token, usuarioId: { not: null } },
@@ -276,7 +263,7 @@ export async function buscarCompartilhada(token) {
   };
 }
 
-// liga ou desliga os complementos no link compartilhado. Devolve false se a cápsula não for dela.
+// liga ou desliga os complementos no link (false se a cápsula não for dela)
 export async function definirCompartilharComplementosDoUsuario(capsulaId, usuarioId, compartilhar) {
   const { count } = await prisma.capsula.updateMany({
     where: { id: capsulaId, usuarioId },

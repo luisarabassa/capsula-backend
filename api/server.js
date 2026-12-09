@@ -1,19 +1,17 @@
-// dotenv primeiro: os outros módulos leem o .env assim que são carregados
+// o dotenv vem primeiro porque os outros arquivos leem o .env assim que são carregados
 import "dotenv/config";
 import { prisma } from "./db/prisma.js";
 import { carregarCatalogo } from "./db/pecas.js";
 import { limparDadosVencidos, DIAS_RETENCAO_ANONIMAS } from "./db/limpeza.js";
 import { prepararCatalogo, verificarModelos, descreverModelos } from "./ia.js";
-// a Vercel procura o ponto de entrada da API pelo arquivo que importa o express:
-// por isso o express() é criado aqui e entregue ao criarApp
+// a Vercel acha a entrada da API pelo arquivo que importa o express, por isso ele é criado aqui
 import express from "express";
 import { criarApp } from "./aplicacao.js";
 
 const PORT = process.env.PORT || 3000;
 
-// carrega o catálogo do banco uma única vez, quando o servidor sobe, e guarda em memória:
-// cada geração usa essa cópia e não consulta o banco (RNF010).
-// O data/catalogo.json só é usado pelo seed (npm run db:seed) para preencher a tabela.
+// o catálogo é lido do banco uma vez só, quando o servidor sobe, e fica em memória: a geração
+// não precisa consultar o banco (RNF010). O data/catalogo.json só serve para o db:seed.
 let catalogo;
 try {
   catalogo = await carregarCatalogo();
@@ -28,7 +26,7 @@ if (catalogo.length === 0) {
 }
 prepararCatalogo(catalogo);
 
-// quantas peças de cada gênero foram carregadas: sem masculinas, a cápsula de homem sai vazia
+// mostra quantas peças de cada gênero vieram (sem masculinas, a cápsula de homem sai vazia)
 const porGenero = {};
 for (const item of catalogo) porGenero[item.genero ?? "sem gênero"] = (porGenero[item.genero ?? "sem gênero"] ?? 0) + 1;
 console.log(`Catálogo: ${catalogo.length} peças (${Object.entries(porGenero).map(([g, n]) => `${n} ${g}`).join(", ")})`);
@@ -36,11 +34,9 @@ if (!porGenero.masculino) {
   console.warn("AVISO: nenhuma peça masculina no catálogo. Pare a API, rode npm run db:generate e npm run db:seed e suba de novo.");
 }
 
-// middlewares e rotas ficam em aplicacao.js (o mesmo app é usado pelos testes)
 const app = criarApp(catalogo, express());
 
-// no Express 5, se a porta não abrir (ex.: já tem outro servidor nela), o erro chega
-// aqui no callback em vez de derrubar o processo; sem esta checagem ele "sobe" e fecha calado
+// no Express 5, se a porta não abrir o erro chega aqui; sem essa checagem o servidor fechava sem avisar
 app.listen(PORT, (erro) => {
   if (erro) {
     if (erro.code === "EADDRINUSE") {
@@ -57,7 +53,7 @@ app.listen(PORT, (erro) => {
   agendarLimpeza();
 });
 
-// limpeza dos dados vencidos (db/limpeza.js) ao subir e depois a cada 24 h (LGPD)
+// limpeza dos dados vencidos ao subir e depois a cada 24 h (LGPD)
 function agendarLimpeza() {
   const limpar = async () => {
     try {
@@ -71,7 +67,7 @@ function agendarLimpeza() {
   setInterval(limpar, 24 * 60 * 60 * 1000).unref();
 }
 
-// fecha a conexão com o banco ao parar o servidor (Ctrl+C ou desligamento na hospedagem)
+// fecha a conexão com o banco quando o servidor para
 for (const sinal of ["SIGINT", "SIGTERM"]) {
   process.on(sinal, async () => {
     await prisma.$disconnect();

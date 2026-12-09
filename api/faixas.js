@@ -1,6 +1,5 @@
-// Faixas etárias do questionário (primeira pergunta). A idade exata não é pedida:
-// para a IA a faixa basta, e guardamos menos dado pessoal (LGPD).
-// Começa em 18: a plataforma é voltada a maiores de idade.
+// Faixas etárias do questionário. Não pedimos a idade exata: a faixa basta para a IA
+// e guardamos menos dado pessoal (LGPD). Começa em 18 porque a plataforma é para maiores de idade.
 export const FAIXAS_ETARIAS = {
   "18a24": "18 a 24 anos",
   "25a34": "25 a 34 anos",
@@ -10,8 +9,7 @@ export const FAIXAS_ETARIAS = {
   "65mais": "65 anos ou mais"
 };
 
-// a partir de 35 anos o motor evita peças curtas (saias e vestidos curtos) e peças muito
-// conceituais, quando não combinam com o estilo que a pessoa escolheu (ver capsula.js)
+// a partir dos 35 o motor evita saias e vestidos curtos e peças muito conceituais (ver capsula.js)
 const FAIXAS_35_MAIS = ["35a44", "45a54", "55a64", "65mais"];
 
 export function faixa35Mais(valor) {

@@ -1,11 +1,8 @@
-// Limites de uso por rede (contra robôs que testam senhas, criam contas em massa, mandam
-// e-mails para alguém sem parar ou gastam a IA). A contagem fica no banco
-// (tabela limites_tentativas): na Vercel cada instância tem a própria memória e ela zera
-// a cada "cold start", então um limite só na memória quase não valeria na produção.
-// Janela fixa: a contagem começa na primeira tentativa e zera quando a janela acaba.
-//
-// "Rede" = o IP (IPv4) ou o bloco /64 (IPv6), ver redeDoIp em db/cripto.js: quem tem IPv6
-// recebe milhões de endereços e conseguiria trocar de endereço a cada pedido.
+// Limites de uso contra robôs (testar senhas, criar contas em massa, mandar e-mail sem parar,
+// gastar a IA). A contagem fica no banco (limites_tentativas) porque na Vercel cada instância
+// tem a própria memória e ela zera a cada cold start.
+// A janela é fixa: começa na primeira tentativa e zera quando acaba.
+// Conta por rede: o IP no IPv4 ou o bloco /64 no IPv6 (ver redeDoIp em db/cripto.js).
 import { waitUntil } from "@vercel/functions";
 import { prisma } from "../db/prisma.js";
 import { hashIp, hashEmail } from "../db/cripto.js";
@@ -14,10 +11,9 @@ const MINUTO = 60 * 1000;
 const HORA = 60 * MINUTO;
 const DIA = 24 * HORA;
 
-// Soma 1 na janela atual (ou começa uma nova, se ela acabou) e devolve a contagem já somada.
-// É uma instrução só no banco: dois pedidos ao mesmo tempo nunca leem a mesma contagem
-// (antes, 100 tentativas de login disparadas juntas passavam todas pelo limite de 10).
-// Datas em UTC, como o Prisma grava (timestamp sem fuso).
+// soma 1 na janela atual (ou começa outra, se ela acabou) e devolve a contagem.
+// É uma instrução só no banco, então dois pedidos ao mesmo tempo nunca leem o mesmo número.
+// As datas vão em UTC, igual o Prisma grava
 export async function registrarTentativa(chave, janelaMs) {
   const agora = new Date();
   const desde = new Date(agora.getTime() - janelaMs).toISOString();
@@ -35,12 +31,13 @@ function descontar(chave) {
   return prisma.limiteTentativa.updateMany({ where: { chave, contagem: { gt: 0 } }, data: { contagem: { decrement: 1 } } });
 }
 
-// soFalhas (login, senha e links): toda tentativa conta antes de rodar e a que dá certo é
-// descontada depois. falhaFechada (geração): se o banco estiver fora do ar, recusa em vez de
-// liberar, porque cada geração chama a IA.
-export function limite({ nome, janelaMs, maximo, mensagem, soFalhas = false, falhaFechada = false }) {
+// soFalhas: toda tentativa conta e a que dá certo é descontada depois (login, senha e links).
+// falhaFechada: se o banco cair, recusa em vez de liberar (geração, que chama a IA).
+// porEmail: conta pelo e-mail digitado e não pela rede (login vindo de muitas redes)
+export function limite({ nome, janelaMs, maximo, mensagem, soFalhas = false, falhaFechada = false, porEmail = false }) {
   return async (req, res, next) => {
-    const chave = `${nome}:${hashIp(req.ip)}`;
+    const quem = porEmail ? hashEmail(req.body?.email ?? "") : hashIp(req.ip);
+    const chave = `${nome}:${quem}`;
     let tentativa;
     try {
       tentativa = await registrarTentativa(chave, janelaMs);
@@ -49,7 +46,7 @@ export function limite({ nome, janelaMs, maximo, mensagem, soFalhas = false, fal
       if (falhaFechada) {
         return res.status(503).json({ erro: "Serviço temporariamente indisponível. Tente novamente em instantes." });
       }
-      return next(); // banco fora do ar: as rotas avisam do erro do banco
+      return next(); // banco fora do ar: a própria rota vai dar o erro
     }
 
     if (tentativa.contagem > maximo) {
@@ -71,10 +68,9 @@ export function limite({ nome, janelaMs, maximo, mensagem, soFalhas = false, fal
   };
 }
 
-// e-mails para um mesmo endereço (cadastro, esqueci a senha, troca de e-mail): no máximo 3 por
-// hora de cada tipo, venham de quantas redes vierem. Passou disso, o e-mail não sai, mas a
-// resposta da rota é a mesma (nem quem pediu fica sabendo; a dona do e-mail não é bombardeada).
-// Banco fora do ar: deixa enviar.
+// no máximo 3 e-mails por hora de cada tipo para o mesmo endereço, de qualquer rede.
+// Passou disso o e-mail não sai, mas a resposta da rota é a mesma.
+// Se o banco cair também não envia (sem o banco o link nem seria salvo)
 const EMAILS_POR_HORA = 3;
 
 export async function podeEnviarEmail(tipo, email) {
@@ -84,13 +80,12 @@ export async function podeEnviarEmail(tipo, email) {
     return contagem <= EMAILS_POR_HORA;
   } catch (erro) {
     console.error("[limite] e-mails: não foi possível consultar o banco:", erro.message);
-    return true;
+    return false;
   }
 }
 
-// teto do dia para chamadas à IA, somando todas as pessoas (geração e chat). Protege a conta
-// do OpenRouter mesmo contra muitas redes diferentes: passou do teto, a cápsula sai pelas regras
-// e o chat usa as palavras-chave (as duas coisas continuam funcionando, só sem a IA).
+// teto do dia de chamadas à IA, somando todo mundo (protege a conta do OpenRouter).
+// Passou do teto, a cápsula sai pelas regras e o chat usa as palavras-chave
 const LIMITE_IA_DIA = Number(process.env.LIMITE_IA_DIA) || 1000;
 
 export async function reservarChamadaIA() {
@@ -100,7 +95,7 @@ export async function reservarChamadaIA() {
   }
 }
 
-// apaga as contagens de janelas que já acabaram (chamado na limpeza diária)
+// apaga as contagens antigas (limpeza diária)
 export async function limparLimitesVencidos() {
   const { count } = await prisma.limiteTentativa.deleteMany({
     where: { inicio: { lt: new Date(Date.now() - DIA) } }
@@ -116,8 +111,16 @@ export const limiteLogin = limite({
   mensagem: "Muitas tentativas de login."
 });
 
-// links dos e-mails (confirmar e-mail, redefinir e confirmar senha): só as falhas contam
-// (link inválido ou senha errada na confirmação do cadastro)
+export const limiteLoginPorEmail = limite({
+  nome: "login-email",
+  janelaMs: 15 * MINUTO,
+  maximo: 20,
+  soFalhas: true,
+  porEmail: true,
+  mensagem: "Muitas tentativas de login com este e-mail."
+});
+
+// links dos e-mails: só contam as falhas (link inválido ou senha errada na confirmação)
 export const limiteLinks = limite({
   nome: "links",
   janelaMs: 15 * MINUTO,
@@ -140,7 +143,7 @@ export const limiteEsqueciSenha = limite({
   mensagem: "Muitos pedidos de redefinição de senha."
 });
 
-// gerações da cápsula (cada uma chama a IA): por hora e por dia, valores no .env
+// gerações (cada uma chama a IA): por hora e por dia, valores no .env
 const MENSAGEM_GERACAO = "Você atingiu o limite de gerações.";
 
 export const limiteGeracaoHora = limite({
@@ -159,7 +162,7 @@ export const limiteGeracaoDia = limite({
   mensagem: MENSAGEM_GERACAO
 });
 
-// chatbot: cada mensagem pode chamar a IA, então tem um teto por rede
+// chat: cada mensagem pode chamar a IA
 export const limiteChat = limite({
   nome: "chat",
   janelaMs: HORA,
@@ -174,8 +177,7 @@ export const limiteAjustes = limite({
   mensagem: "Muitas mudanças na cápsula a partir desta rede."
 });
 
-// abrir de novo a última cápsula gerada (sem login): folgado para quem volta à tela, mas segura
-// um robô tentando ids
+// reabrir a última cápsula gerada: folgado para quem volta na tela, mas segura robô chutando ids
 export const limiteRecente = limite({
   nome: "recente",
   janelaMs: 15 * MINUTO,
@@ -183,8 +185,7 @@ export const limiteRecente = limite({
   mensagem: "Muitas tentativas de abrir cápsulas a partir desta rede."
 });
 
-// página pública da cápsula compartilhada: folgado para quem abre o link várias vezes,
-// mas segura um robô tentando adivinhar links
+// cápsula compartilhada: folgado para quem abre o link várias vezes, mas segura robô chutando links
 export const limiteCompartilhada = limite({
   nome: "compartilhada",
   janelaMs: 15 * MINUTO,

@@ -256,6 +256,16 @@ describe("login e sessão", () => {
     expect((await chamar(request(app), "post", "/api/auth/login", DADOS, REDE_B)).status).toBe(200);
     expect(await prisma.limiteTentativa.count()).toBeGreaterThan(0);
   });
+
+  it("senhas erradas vindas de muitas redes: depois de 20 o e-mail fica bloqueado por 15 min", async () => {
+    await criarConta(app, DADOS);
+    for (let i = 1; i <= 20; i++) {
+      await chamar(request(app), "post", "/api/auth/login", { ...DADOS, senha: "errada-123" }, `10.0.0.${i}`);
+    }
+    expect((await chamar(request(app), "post", "/api/auth/login", DADOS, "10.0.1.1")).status).toBe(429);
+    // outro e-mail, da mesma rede, não é afetado
+    expect((await chamar(request(app), "post", "/api/auth/login", { email: "outra@teste.com", senha: "x-123456" }, "10.0.1.1")).status).toBe(401);
+  });
 });
 
 describe("esqueci a senha", () => {

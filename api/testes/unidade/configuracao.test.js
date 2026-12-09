@@ -71,6 +71,15 @@ describe("valores padrão (variável ausente no .env)", () => {
     const { criarApp } = await import("../../aplicacao.js");
     expect(criarApp([]).get("trust proxy")).toBe(0); // sem proxy: ninguém forja o IP pelo cabeçalho
   });
+
+  it("na Vercel conta como produção mesmo se o NODE_ENV estiver errado", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    vi.resetModules();
+    expect((await import("../../config.js")).PRODUCAO).toBe(false);
+    vi.stubEnv("VERCEL", "1");
+    vi.resetModules();
+    expect((await import("../../config.js")).PRODUCAO).toBe(true);
+  });
 });
 
 describe("limites com o banco fora do ar", () => {
@@ -103,13 +112,13 @@ describe("limites com o banco fora do ar", () => {
     expect(next).toHaveBeenCalled();
   });
 
-  it("e-mails: deixa enviar; teto da IA: a chamada falha (vira o modo sem IA)", async () => {
+  it("e-mails: não envia; teto da IA: a chamada falha (vira o modo sem IA)", async () => {
     vi.doMock("../../db/prisma.js", () => ({
       prisma: { $queryRaw: vi.fn(async () => { throw new Error("sem conexão"); }) }
     }));
     vi.resetModules();
     const { podeEnviarEmail, reservarChamadaIA } = await import("../../middlewares/limites.js");
-    expect(await podeEnviarEmail("cadastro", "a@teste.com")).toBe(true);
+    expect(await podeEnviarEmail("cadastro", "a@teste.com")).toBe(false);
     await expect(reservarChamadaIA()).rejects.toThrow("sem conexão");
   });
 });

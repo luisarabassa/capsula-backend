@@ -1,5 +1,5 @@
-// Rotas das cápsulas: gerar (sem login); salvar, listar, ver, renomear, excluir e
-// compartilhar (com login); ver uma cápsula compartilhada pelo link (sem login)
+// Rotas das cápsulas: gerar e abrir pelo link sem login; salvar, listar, renomear, excluir e
+// compartilhar com login
 import { Router } from "express";
 import { waitUntil } from "@vercel/functions";
 import { limiteGeracaoHora, limiteGeracaoDia, limiteCompartilhada, limiteRecente } from "../middlewares/limites.js";
@@ -31,7 +31,7 @@ const LINK_INDISPONIVEL = { erro: "Este link não está mais disponível." };
 export function rotasCapsulas(catalogo) {
   const rotas = Router();
 
-  // validar vem antes do limite: um pedido inválido não ocupa vaga de geração
+  // validar vem antes do limite para um pedido inválido não gastar uma geração
   rotas.post("/capsula/gerar", validar(esquemas.gerarCapsula), limiteGeracaoHora, limiteGeracaoDia, async (req, res) => {
     const inicio = Date.now();
     const { genero, faixaEtaria, estilos, contextos, paleta, consumo } = req.dados;
@@ -52,20 +52,18 @@ export function rotasCapsulas(catalogo) {
       uso = escolha.uso;
       modeloIA = escolha.modelo;
     } catch (erroIA) {
-      // a IA falhou nas tentativas: monta a cápsula só pelas regras (afinidade, variedade
-      // e cores), assim o usuário nunca fica sem resultado (RNF011)
+      // a IA falhou: a cápsula sai só pelas regras e a pessoa nunca fica sem resultado (RNF011)
       console.error("[IA] indisponível, usando seleção por regras:", erroIA.message);
       fallback = true;
       explicacao = explicacaoFallback(perfil);
     }
 
-    // a escolha da IA ganha um bônus, mas a cápsula final sempre passa pelas regras
-    // de composição, variedade e harmonia de cores (capsula.js)
+    // as peças da IA ganham um bônus, mas a cápsula final sempre passa pelas regras do capsula.js
     const itens = montarCapsula(catalogo, idsDaIA, perfil);
     explicacao = explicacao || explicacaoFallback(perfil);
 
-    // grava a geração (anônima). Se o banco falhar, a pessoa recebe a cápsula mesmo assim,
-    // só não vai conseguir salvá-la depois (id nulo)
+    // grava a geração como anônima. Se o banco falhar a pessoa recebe a cápsula mesmo assim,
+    // só não consegue salvar depois (id nulo)
     let id = null;
     try {
       id = await salvarGeracao({
@@ -84,7 +82,7 @@ export function rotasCapsulas(catalogo) {
       console.error("[banco] não foi possível gravar a geração:", erroBanco.message);
     }
 
-    // quem está logado já fica com a faixa salva no perfil para a próxima vez
+    // quem está logado já fica com a faixa etária salva no perfil
     if (req.usuario && req.usuario.faixaEtaria !== faixaEtaria) {
       waitUntil(
         definirFaixaEtaria(req.usuario.id, faixaEtaria)
@@ -95,9 +93,8 @@ export function rotasCapsulas(catalogo) {
     res.json({ id, itens, explicacao, fallback });
   });
 
-  // abre de novo a última cápsula gerada e não salva (ex.: depois de atingir o limite de gerações),
-  // para salvar ou ajustar com a estilista. Só quem gerou (id guardado no navegador + mesma rede,
-  // até 24 h); para os outros, 404 como uma cápsula que não existe.
+  // reabre a última cápsula gerada e não salva (ex.: quem atingiu o limite de gerações).
+  // Só para quem gerou: id guardado no navegador, mesma rede e até 24 h
   rotas.get("/capsulas/:id/recente", limiteRecente, validarIdCapsula, async (req, res) => {
     res.set("Cache-Control", "no-store");
     const capsula = await buscarRecente(req.params.id, hashIp(req.ip));
@@ -105,9 +102,8 @@ export function rotasCapsulas(catalogo) {
     res.json(capsula);
   });
 
-  // liga a cápsula anônima (recém-gerada) à conta de quem está logado.
-  // Vale só para cápsulas geradas há menos de 24 h, ainda não salvas e na mesma rede de quem gerou
-  // (o mesmo critério do chatbot): saber o id de uma cápsula alheia não basta para ficar com ela.
+  // liga a cápsula recém-gerada à conta. Só vale para cápsula anônima de menos de 24 h e da mesma
+  // rede de quem gerou, então saber o id da cápsula de outra pessoa não basta
   rotas.post("/capsulas/:id/salvar", exigirLogin, validarIdCapsula, validar(esquemas.salvarCapsula), async (req, res) => {
     const resultado = await salvarNaConta(req.params.id, req.usuario.id, req.dados.nome, hashIp(req.ip));
     if (resultado === "nao-encontrada") {
@@ -121,8 +117,8 @@ export function rotasCapsulas(catalogo) {
     res.json({ ok: true, id: req.params.id, jaEstavaSalva: resultado === "ja-salva" });
   });
 
-  // "Minhas cápsulas" (RF008). Todas as rotas abaixo só enxergam as cápsulas de quem
-  // está logado: a de outra pessoa responde 404, sem revelar que existe (RNF006)
+  // "Minhas cápsulas" (RF008). Daqui para baixo cada rota só enxerga as cápsulas de quem está
+  // logado; a de outra pessoa responde 404 (RNF006)
   rotas.get("/capsulas", exigirLogin, async (req, res) => {
     const capsulas = await listarDoUsuario(req.usuario.id);
     res.json({ capsulas });
@@ -146,31 +142,30 @@ export function rotasCapsulas(catalogo) {
     res.json({ ok: true });
   });
 
-  // compartilhar por link (RF013): cria o token (ou devolve o que já existe)
+  // compartilhar por link (RF013): cria o token ou devolve o que já existe
   rotas.post("/capsulas/:id/compartilhar", exigirLogin, validarIdCapsula, async (req, res) => {
     const shareToken = await compartilharDoUsuario(req.params.id, req.usuario.id);
     if (!shareToken) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json({ shareToken });
   });
 
-  // parar de compartilhar: apaga o token e o link deixa de funcionar na hora
+  // parar de compartilhar: apaga o token e o link para de funcionar na hora
   rotas.delete("/capsulas/:id/compartilhar", exigirLogin, validarIdCapsula, async (req, res) => {
     const ok = await pararDeCompartilharDoUsuario(req.params.id, req.usuario.id);
     if (!ok) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json({ ok: true });
   });
 
-  // o link compartilhado mostra (ou não) os complementos
+  // escolhe se o link mostra os complementos
   rotas.patch("/capsulas/:id/compartilhamento", exigirLogin, validarIdCapsula, validar(esquemas.compartilharComplementos), async (req, res) => {
     const ok = await definirCompartilharComplementosDoUsuario(req.params.id, req.usuario.id, req.dados.complementos);
     if (!ok) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
     res.json({ ok: true, compartilharComplementos: req.dados.complementos });
   });
 
-  // página pública do link: qualquer pessoa, sem login, só leitura (RNF006: nada da dona e
-  // nenhuma resposta do questionário). Token inválido, apagado ou que nunca existiu: mesmo 404.
+  // página pública do link: sem login e só leitura, sem nada da dona nem do questionário (RNF006)
   rotas.get("/compartilhadas/:token", limiteCompartilhada, async (req, res) => {
-    // sem cache: quando a dona para de compartilhar, ninguém pode continuar vendo uma cópia guardada
+    // sem cache, para ninguém continuar vendo uma cópia depois que a dona parar de compartilhar
     res.set("Cache-Control", "no-store");
     if (!esquemas.tokenCompartilhamento.safeParse(req.params.token).success) {
       return res.status(404).json(LINK_INDISPONIVEL);

@@ -1,7 +1,7 @@
 // Acesso à tabela "pecas" (catálogo)
 import { prisma } from "./prisma.js";
 
-// linha do banco -> mesmo formato do catalogo.json, que é o que o capsula.js e o prompt usam
+// deixa a linha do banco no mesmo formato do catalogo.json (é o que o motor e o prompt usam)
 export function paraCatalogo(peca) {
   return {
     id: peca.id,
@@ -14,8 +14,7 @@ export function paraCatalogo(peca) {
       contexto: peca.contextos,
       paleta: peca.paletas
     },
-    // link da loja onde a peça pode ser comprada: base do plano de monetização (links de
-    // afiliados/parceiros). Ainda não aparece na tela, mas faz parte do produto: não remover.
+    // link da loja da peça: base da monetização (lojas parceiras). Ainda não aparece na tela, mas não remover
     linkCompra: peca.linkCompra,
     tipo: peca.tipo,
     cor: peca.cor,
@@ -31,7 +30,7 @@ export function paraCatalogo(peca) {
   };
 }
 
-// lê todas as peças ativas numa única consulta (chamado só quando o servidor sobe)
+// lê todas as peças ativas de uma vez (só quando o servidor sobe)
 export async function carregarCatalogo() {
   const pecas = await prisma.peca.findMany({
     where: { ativa: true },

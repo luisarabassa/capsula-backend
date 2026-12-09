@@ -1,7 +1,6 @@
-// Rotas do chatbot de ajuste da cápsula (RF010 a RF012):
-// conversar, aplicar uma mudança e desfazer.
-// Quem pode mexer: a dona da cápsula salva ou, na cápsula recém-gerada (anônima), quem a
-// gerou (mesmo IP, até 24 h). Os outros recebem 404 (RNF006).
+// Rotas do chatbot (RF010 a RF012): conversar, aplicar uma mudança e desfazer.
+// Só mexe na cápsula a dona (se ela está salva) ou quem gerou (anônima, mesma rede, até 24 h).
+// Os outros recebem 404 (RNF006)
 import { Router } from "express";
 import { limiteChat, limiteAjustes } from "../middlewares/limites.js";
 import { validar, validarIdCapsula, CAPSULA_NAO_ENCONTRADA } from "../middlewares/validar.js";
@@ -27,7 +26,7 @@ const TEXTO_APLICADO = {
 export function rotasChat(catalogo) {
   const rotas = Router();
 
-  // carrega a cápsula se a pessoa pode mexer nela; senão, 404
+  // carrega a cápsula se a pessoa pode mexer nela, senão 404
   async function carregar(req, res, next) {
     const capsula = await buscarParaAjuste(req.params.id, { usuarioId: req.usuario?.id ?? null, ipHash: hashIp(req.ip) });
     if (!capsula) return res.status(404).json(CAPSULA_NAO_ENCONTRADA);
@@ -35,7 +34,7 @@ export function rotasChat(catalogo) {
     next();
   }
 
-  // responde e guarda como vistas as peças oferecidas agora (não voltam a ser oferecidas sozinhas)
+  // responde e marca as peças oferecidas como vistas (para não aparecerem de novo)
   async function responder(req, res, { resposta, vistas }, extra = {}) {
     try {
       await marcarVistas(req.capsula.id, vistas, req.capsula.pecasVistas);
@@ -45,8 +44,8 @@ export function rotasChat(catalogo) {
     res.json({ ...resposta, ...extra });
   }
 
-  // uma mensagem da pessoa: a IA interpreta (ou o interpretador por palavras-chave, se a IA
-  // falhar) e o motor escolhe as peças. Nada muda na cápsula até a pessoa confirmar.
+  // mensagem da pessoa: a IA interpreta (ou as palavras-chave, se a IA falhar) e o motor escolhe
+  // as peças. Nada muda na cápsula até a pessoa confirmar
   rotas.post("/capsulas/:id/chat", limiteChat, validarIdCapsula, validar(esquemas.mensagemChat), carregar, async (req, res) => {
     const { mensagem, historico } = req.dados;
     let pedido;
@@ -70,16 +69,15 @@ export function rotasChat(catalogo) {
     await responder(req, res, resolverPedido({ capsula: req.capsula, catalogo, pedido, resposta }), { fallback });
   });
 
-  // "Outra opção", a peça escolhida na grade e as confirmações ("Sim, quero ver"):
-  // o front devolve o pedido que recebeu (com o alvo, se a pessoa tocou numa peça).
-  // Não chama a IA, então responde na hora.
+  // "Outra opção", peça escolhida na grade e confirmações: o front devolve o pedido que recebeu.
+  // Não chama a IA, então responde na hora
   rotas.post("/capsulas/:id/chat/continuar", limiteAjustes, validarIdCapsula, validar(esquemas.continuarChat), carregar, async (req, res) => {
     const pedido = sanitizarPedido(req.dados.pedido, req.capsula);
     if (pedido.intencao === "conversa") return res.status(400).json({ erro: "Pedido inválido." });
     await responder(req, res, resolverPedido({ capsula: req.capsula, catalogo, pedido }));
   });
 
-  // aplica a proposta que a pessoa confirmou. Tudo é conferido de novo aqui (validarAjuste).
+  // aplica o que a pessoa confirmou, conferindo tudo de novo (validarAjuste)
   rotas.post("/capsulas/:id/ajustes", limiteAjustes, validarIdCapsula, validar(esquemas.ajuste), carregar, async (req, res) => {
     const { acao, trocas: trocasPedidas, pedido, liberarGenero } = req.dados;
     let trocas;
@@ -99,7 +97,7 @@ export function rotasChat(catalogo) {
     res.json({ ok: true, texto: TEXTO_APLICADO[acao], entraram: trocas.map((t) => t.entrou).filter(Boolean), ...(await estadoDaCapsula(req.capsula.id)) });
   });
 
-  // desfaz o último ajuste (pode ser chamado de novo para voltar mais um)
+  // desfaz o último ajuste (chamando de novo, volta mais um)
   rotas.post("/capsulas/:id/ajustes/desfazer", limiteAjustes, validarIdCapsula, carregar, async (req, res) => {
     let desfeito;
     try {

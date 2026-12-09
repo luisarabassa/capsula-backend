@@ -5,20 +5,19 @@ import { faixa35Mais } from "./faixas.js";
 export const COTAS = { bolsa: 1, calca: 3, camiseta: 3, casaco: 2, tenis: 2, vestido: 1 };
 export const TOTAL_PECAS = Object.values(COTAS).reduce((soma, n) => soma + n, 0);
 
-// peças que o chatbot pode adicionar além das 12 (uma linha da grade de 4 colunas)
+// peças que o chatbot pode adicionar além das 12 (uma linha da grade)
 export const LIMITE_COMPLEMENTOS = 4;
 
-// "complemento" é uma vaga que aceita uma bolsa OU um acessório (cinto): o motor escolhe
-// a peça que combina mais com o perfil. As outras vagas têm o nome da própria categoria.
+// a vaga "complemento" aceita uma bolsa OU um acessório (cinto); o motor escolhe o que combina mais.
+// As outras vagas têm o nome da própria categoria
 const VAGAS = { complemento: ["bolsa", "acessorio"] };
 
 export function categoriasDaVaga(vaga) {
   return VAGAS[vaga] ?? [vaga];
 }
 
-// homem: sem vestido; a vaga da bolsa vira o complemento (bolsa ou cinto) e a do vestido,
-// mais uma camiseta. Pessoa não binária: composição de COTAS com o complemento no lugar da
-// bolsa. Mulher: COTAS. Sempre 12 peças.
+// mulher: COTAS. Homem: sem vestido (vira mais uma camiseta) e a bolsa vira o complemento.
+// Não binário: COTAS com o complemento no lugar da bolsa. Sempre 12 peças
 const COTAS_HOMEM = { calca: 3, camiseta: 4, casaco: 2, tenis: 2, complemento: 1 };
 const COTAS_NAO_BINARIO = { calca: 3, camiseta: 3, casaco: 2, tenis: 2, vestido: 1, complemento: 1 };
 
@@ -28,38 +27,36 @@ export function cotasDo(genero) {
   return COTAS;
 }
 
-// na cápsula de pessoa não binária, quantas peças masculinas cada categoria precisa ter.
-// Sem esse mínimo, perfis com estilos que só existem nas peças femininas (romântico, por
-// exemplo) recebiam uma cápsula só feminina. Vestido e bolsa não têm versão masculina.
+// não binário: mínimo de peças masculinas por categoria. Sem isso, estilos que só existem nas
+// peças femininas (romântico, por exemplo) davam uma cápsula só feminina
 const MINIMO_MASCULINAS_NAO_BINARIO = { calca: 1, camiseta: 1, casaco: 1, tenis: 1 };
 
 export function minimoMasculinas(genero) {
   return genero === "nao-binario" ? MINIMO_MASCULINAS_NAO_BINARIO : {};
 }
 
-// ordem em que as categorias são escolhidas: primeiro as peças que definem a base
-// do guarda-roupa, depois o vestido, e por último tênis e bolsa, que precisam
-// combinar com tudo o que já foi escolhido
+// ordem de escolha: primeiro a base, depois o vestido e por último tênis e bolsa,
+// que precisam combinar com tudo que já entrou
 const ORDEM_ESCOLHA = ["casaco", "calca", "camiseta", "vestido", "tenis", "bolsa", "complemento"];
 
 // peças de "acabamento": aparecem em todo look, então precisam ser versáteis
 const ACABAMENTO = ["tenis", "bolsa", "acessorio"];
 
-// no máximo 2 peças jeans na cápsula inteira, e só 1 delas pode ser calça (vale para todos)
+// no máximo 2 peças jeans na cápsula e só 1 pode ser calça
 const LIMITE_JEANS = { total: 2, calcas: 1 };
 
 export function limitesJeans() {
   return LIMITE_JEANS;
 }
 
-// cores que combinam com quase tudo; o que não está aqui conta como peça de destaque
+// cores que combinam com quase tudo (o resto conta como destaque)
 export const CORES_NEUTRAS = ["preto", "branco", "bege", "marrom", "cinza", "jeans"];
 
-// quantas peças de destaque (cor forte ou estampa) cabem nas 12, conforme a paleta escolhida
+// quantas peças de destaque cabem nas 12, conforme a paleta
 const LIMITE_DESTAQUES = { neutra: 1, contraste: 2, colorida: 4 };
 const LIMITE_PADRAO = 2;
 
-// pesos da pontuação (ajuste aqui se quiser mudar o "gosto" do algoritmo)
+// pesos da pontuação (é aqui que muda o "gosto" do algoritmo)
 const PESO = {
   estilo: 2,                  // por tag de estilo em comum com o usuário
   contexto: 1,                // por tag de contexto em comum
@@ -81,14 +78,14 @@ const PESO = {
   violacaoDeRegra: 100        // regras de combinação: na prática só quebra se não houver saída
 };
 
-// mulher 35+ que escolheu o estilo esportivo: em quantas gerações a camisa de time fica
-// liberada (0.2 = mais ou menos 1 a cada 5). Sem o estilo esportivo, ela nunca é liberada.
+// mulher 35+ com estilo esportivo: chance da camisa de time ser liberada (0.2 = 1 a cada 5).
+// Sem o estilo esportivo ela nunca entra
 const CHANCE_CAMISA_DE_TIME = 0.2;
 
 // modelos com cara de tendência jovem (camisa de time, cargo, barrel)
 const SUBTIPOS_CONCEITUAIS = ["camisa-de-time", "cargo", "barrel"];
 
-// saia ou vestido curto (comprimento "curto", "curta (mini)"...)
+// saia ou vestido curto
 export function ehCurta(item) {
   return ["calca", "vestido"].includes(item.categoria) && (item.comprimento ?? "").startsWith("curt");
 }
@@ -103,10 +100,8 @@ export function ehConceitual(item) {
   );
 }
 
-// a partir de 35 anos: evita saias e vestidos curtos e, se a pessoa não escolheu o estilo
-// criativo, evita peças conceituais que não tenham um estilo dela além de básico,
-// tradicional ou elegante (quem escolheu romântico continua recebendo peças românticas
-// marcantes, por exemplo). É penalidade, não proibição: sem alternativa, a peça entra.
+// 35+: evita saias e vestidos curtos e, se a pessoa não escolheu criativo, peças conceituais
+// fora do estilo dela. É penalidade e não proibição: sem outra opção, a peça entra
 function penalidadeIdade(item, perfil) {
   if (!faixa35Mais(perfil.faixaEtaria)) return 0;
   let pontos = 0;
@@ -123,10 +118,8 @@ function penalidadeIdade(item, perfil) {
     }
   }
 
-  // mulher 35+: camisa de time só entra para quem escolheu o estilo esportivo, e mesmo
-  // assim raramente; camisetas oversize aparecem bem menos, qualquer que seja o estilo
-  // (vale só para camisetas; casacos amplos continuam iguais).
-  // Oversize com estilo tradicional (ex.: a listrada navy) é clássica e fica de fora da regra.
+  // mulher 35+: camisa de time só com estilo esportivo, e mesmo assim raramente. Camiseta oversize
+  // aparece bem menos (menos as clássicas, de estilo tradicional)
   if (perfil.genero === "mulher" && item.categoria === "camiseta") {
     if (item.subtipo === "camisa-de-time") {
       if (!perfil.camisaDeTimeLiberada) pontos += PESO.camisaDeTimeMulher35Mais;
@@ -141,8 +134,7 @@ export function limiteDestaques(paleta) {
   return LIMITE_DESTAQUES[paleta] ?? LIMITE_PADRAO;
 }
 
-// peça de destaque = cor forte (fora das neutras), estampada ou marcada como "marcante"
-// no catálogo (franjas, rasgos, peças statement...)
+// peça de destaque: cor forte, estampada ou marcada como "marcante" no catálogo
 export function ehDestaque(item) {
   const corForte = Boolean(item.cor) && !CORES_NEUTRAS.includes(item.cor);
   return corForte || item.estampa === true || item.marcante === true;
@@ -159,10 +151,9 @@ function pontuarAfinidade(item, { estilos, contextos, paleta }) {
   return estilo * PESO.estilo + contexto * PESO.contexto + corDaPaleta * PESO.paleta;
 }
 
-// pontuação de uma candidata considerando o que já foi escolhido para a cápsula.
-// Também é usada pelo chatbot (chat.js) para escolher a peça de uma troca: aí "selecionadas"
-// são as outras peças da cápsula. ignorarLimites (pedido explícito da pessoa no chat) tira
-// as regras de idade, de destaques e de jeans: o que a pessoa pediu vence.
+// nota de uma peça candidata, olhando o que já foi escolhido. O chatbot também usa (aí
+// "selecionadas" são as outras peças da cápsula). ignorarLimites: quando a pessoa pede algo
+// explícito no chat, as regras de idade, destaque e jeans saem, porque o pedido vence
 export function pontuarCandidata(item, selecionadas, perfil, idsDaIA = new Set(), { ignorarLimites = false } = {}) {
   let pontos = pontuarAfinidade(item, perfil);
 
@@ -170,11 +161,10 @@ export function pontuarCandidata(item, selecionadas, perfil, idsDaIA = new Set()
 
   if (!ignorarLimites) pontos -= penalidadeIdade(item, perfil);
 
-  // variedade dentro da categoria (evita "a mesma peça em outra cor")
+  // variedade na categoria (evita a mesma peça em outra cor)
   const daCategoria = selecionadas.filter((p) => p.categoria === item.categoria);
 
-  // equilíbrio de estilos: quem escolheu dois estilos (ex.: criativo e esportivo) deve ver os
-  // dois nas calças, nos tênis etc., e não só o que tem mais afinidade com as ocasiões
+  // quem escolheu dois estilos tem que ver os dois nas calças, nos tênis etc.
   const estiloNovo = perfil.estilos.some(
     (estilo) => item.tags.estilo.includes(estilo) && !daCategoria.some((p) => p.tags.estilo.includes(estilo))
   );
@@ -186,7 +176,7 @@ export function pontuarCandidata(item, selecionadas, perfil, idsDaIA = new Set()
     pontos -= PESO.mesmaCorNaCategoria;
   }
 
-  // peças de destaque: limite geral, pra cápsula ter uma base combinável
+  // limite de destaques, para a cápsula ter uma base que combina
   if (ehDestaque(item) && !ignorarLimites) {
     const destaques = selecionadas.filter(ehDestaque).length;
     if (destaques >= limiteDestaques(perfil.paleta)) {
@@ -221,7 +211,7 @@ export function pontuarCandidata(item, selecionadas, perfil, idsDaIA = new Set()
     }
   }
 
-  // harmonia: repetir cores entre categorias faz as peças conversarem entre si
+  // harmonia: cores repetidas entre categorias fazem as peças conversarem
   if (item.cor) {
     const mesmaCor = selecionadas.filter(
       (p) => p.categoria !== item.categoria && p.cor === item.cor
@@ -229,7 +219,7 @@ export function pontuarCandidata(item, selecionadas, perfil, idsDaIA = new Set()
     pontos += Math.min(mesmaCor, PESO.harmoniaMaxima) * PESO.harmoniaPorPeca;
   }
 
-  // coerência de estilo: peças com estilo parecido com as já escolhidas combinam mais
+  // peças com estilo parecido com as já escolhidas combinam mais
   const estiloEmComum = selecionadas
     .filter((p) => p.categoria !== item.categoria)
     .reduce((total, p) => total + item.tags.estilo.filter((tag) => p.tags.estilo.includes(tag)).length, 0);
@@ -247,16 +237,13 @@ function embaralhar(lista) {
   return copia;
 }
 
-// Monta a cápsula com a composição do gênero (cotasDo), só com as peças que servem
-// para ele (pecasDoGenero). Escolhe peça por peça, e cada escolha
-// leva em conta o que já foi escolhido (variedade, cores e limite de destaques).
-// idsEscolhidosPelaIA ganha um bônus, mas não é aceito às cegas. Com lista vazia,
-// vira a seleção por regras usada como fallback.
-// "sorteio" só existe pra permitir testes determinísticos (empates são sorteados).
+// Monta a cápsula escolhendo peça por peça, e cada escolha olha o que já entrou (variedade,
+// cores, destaques). As peças da IA ganham bônus, mas não entram às cegas. Com a lista vazia,
+// é a seleção só por regras (fallback). O "sorteio" existe para os testes darem sempre o mesmo resultado
 export function montarCapsula(catalogo, idsEscolhidosPelaIA, perfil, sorteio = embaralhar) {
   const idsDaIA = new Set(idsEscolhidosPelaIA);
   const selecionadas = [];
-  // sorteio feito uma vez por cápsula (ver CHANCE_CAMISA_DE_TIME)
+  // sorteado uma vez por cápsula (ver CHANCE_CAMISA_DE_TIME)
   perfil = {
     ...perfil,
     camisaDeTimeLiberada: perfil.estilos.includes("esportivo") && Math.random() < CHANCE_CAMISA_DE_TIME
@@ -273,8 +260,7 @@ export function montarCapsula(catalogo, idsEscolhidosPelaIA, perfil, sorteio = e
     const minimo = minimoMasculinas(perfil.genero)[vaga] ?? 0;
 
     for (let n = 0; n < cota && candidatas.length > 0; n++) {
-      // se as vagas que sobram na categoria são só as que faltam para o mínimo de
-      // peças masculinas, a escolha fica entre as masculinas
+      // se as vagas que sobram são as que faltam para o mínimo de masculinas, só escolhe entre elas
       const masculinasEscolhidas = selecionadas.filter(
         (p) => categorias.includes(p.categoria) && p.genero === "masculino"
       ).length;
