@@ -441,7 +441,10 @@ function buscarCandidatas({ capsula, catalogo, pedido, categorias, outras, exclu
     .sort((x, y) => y.pontos - x.pontos || x.item.id.localeCompare(y.item.id))
     .map(({ item }) => item);
 
-  return { ordenadas, aproximado, esgotou: esgotou && ordenadas.length === 0, soOutroGenero: soOutroGenero && ordenadas.length === 0 || (soOutroGenero && aproximado) };
+  // só pergunta se pode mostrar outro gênero quando não sobrou opção, ou quando as que sobraram
+  // são só aproximadas (o que a pessoa pediu existe, mas na outra parte do catálogo)
+  const semOpcaoBoa = ordenadas.length === 0 || aproximado;
+  return { ordenadas, aproximado, esgotou: esgotou && ordenadas.length === 0, soOutroGenero: soOutroGenero && semOpcaoBoa };
 }
 
 const MATERIAIS = ["moletom", "jeans", "linho", "couro", "camurca", "cetim", "trico", "malha", "alfaiataria", "sarja", "nylon", "viscose", "crepe"];
